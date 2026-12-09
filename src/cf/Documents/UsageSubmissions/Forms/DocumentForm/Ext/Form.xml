@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="FormCommandBar" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">OnCreateAtServer</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Number" id="11">
+			<DataPath>Object.Number</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="NumberContextMenu" id="61"/>
+			<ExtendedTooltip name="NumberExtendedTooltip" id="62"/>
+		</InputField>
+		<InputField name="Date" id="12">
+			<DataPath>Object.Date</DataPath>
+			<ContextMenu name="DateContextMenu" id="63"/>
+			<ExtendedTooltip name="DateExtendedTooltip" id="64"/>
+		</InputField>
+		<InputField name="Project" id="13">
+			<DataPath>Object.Project</DataPath>
+			<ContextMenu name="ProjectContextMenu" id="65"/>
+			<ExtendedTooltip name="ProjectExtendedTooltip" id="66"/>
+		</InputField>
+		<InputField name="ServiceMonth" id="14">
+			<DataPath>Object.ServiceMonth</DataPath>
+			<ContextMenu name="ServiceMonthContextMenu" id="67"/>
+			<ExtendedTooltip name="ServiceMonthExtendedTooltip" id="68"/>
+		</InputField>
+		<InputField name="Service" id="15">
+			<DataPath>Object.Service</DataPath>
+			<ContextMenu name="ServiceContextMenu" id="69"/>
+			<ExtendedTooltip name="ServiceExtendedTooltip" id="70"/>
+		</InputField>
+		<InputField name="UsageQuantity" id="16">
+			<DataPath>Object.UsageQuantity</DataPath>
+			<ContextMenu name="UsageQuantityContextMenu" id="71"/>
+			<ExtendedTooltip name="UsageQuantityExtendedTooltip" id="72"/>
+		</InputField>
+		<InputField name="UsageUnit" id="17">
+			<DataPath>Object.UsageUnit</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="UsageUnitContextMenu" id="73"/>
+			<ExtendedTooltip name="UsageUnitExtendedTooltip" id="74"/>
+		</InputField>
+		<InputField name="SourceReference" id="18">
+			<DataPath>Object.SourceReference</DataPath>
+			<ContextMenu name="SourceReferenceContextMenu" id="75"/>
+			<ExtendedTooltip name="SourceReferenceExtendedTooltip" id="76"/>
+		</InputField>
+		<InputField name="Status" id="19">
+			<DataPath>Object.Status</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="StatusContextMenu" id="77"/>
+			<ExtendedTooltip name="StatusExtendedTooltip" id="78"/>
+		</InputField>
+		<InputField name="SubmittedAt" id="20">
+			<DataPath>Object.SubmittedAt</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="SubmittedAtContextMenu" id="79"/>
+			<ExtendedTooltip name="SubmittedAtExtendedTooltip" id="80"/>
+		</InputField>
+		<InputField name="ReviewedAt" id="21">
+			<DataPath>Object.ReviewedAt</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ReviewedAtContextMenu" id="81"/>
+			<ExtendedTooltip name="ReviewedAtExtendedTooltip" id="82"/>
+		</InputField>
+		<InputField name="ReviewComment" id="22">
+			<DataPath>Object.ReviewComment</DataPath>
+			<ContextMenu name="ReviewCommentContextMenu" id="83"/>
+			<ExtendedTooltip name="ReviewCommentExtendedTooltip" id="84"/>
+		</InputField>
+		<Button name="SendForReviewButton" id="41">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.SendForReview</CommandName>
+			<ExtendedTooltip name="SendForReviewButtonExtendedTooltip" id="85"/>
+		</Button>
+		<Button name="ConfirmOrApproveButton" id="42">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.ConfirmOrApprove</CommandName>
+			<ExtendedTooltip name="ConfirmOrApproveButtonExtendedTooltip" id="86"/>
+		</Button>
+		<Button name="ReturnForRevisionButton" id="43">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.ReturnForRevision</CommandName>
+			<ExtendedTooltip name="ReturnForRevisionButtonExtendedTooltip" id="87"/>
+		</Button>
+		<Button name="SaveDraftButton" id="47">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.SaveDraft</CommandName>
+			<ExtendedTooltip name="SaveDraftButtonExtendedTooltip" id="88"/>
+		</Button>
+		<Table name="Transitions" id="60">
+			<Representation>List</Representation>
+			<ReadOnly>true</ReadOnly>
+			<DataPath>Object.Transitions</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="TransitionsContextMenu" id="89"/>
+			<AutoCommandBar name="TransitionsCommandBar" id="90"/>
+			<ExtendedTooltip name="TransitionsExtendedTooltip" id="91"/>
+			<SearchStringAddition name="TransitionsSearchString" id="92">
+				<AdditionSource>
+					<Item>Transitions</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="TransitionsSearchStringContextMenu" id="93"/>
+				<ExtendedTooltip name="TransitionsSearchStringExtendedTooltip" id="94"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="TransitionsViewStatus" id="95">
+				<AdditionSource>
+					<Item>Transitions</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="TransitionsViewStatusContextMenu" id="96"/>
+				<ExtendedTooltip name="TransitionsViewStatusExtendedTooltip" id="97"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="TransitionsSearchControl" id="98">
+				<AdditionSource>
+					<Item>Transitions</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="TransitionsSearchControlContextMenu" id="99"/>
+				<ExtendedTooltip name="TransitionsSearchControlExtendedTooltip" id="100"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="FromStatusHistory" id="50">
+					<DataPath>Object.Transitions.FromStatus</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="FromStatusHistoryContextMenu" id="101"/>
+					<ExtendedTooltip name="FromStatusHistoryExtendedTooltip" id="102"/>
+				</InputField>
+				<InputField name="ToStatusHistory" id="51">
+					<DataPath>Object.Transitions.ToStatus</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ToStatusHistoryContextMenu" id="103"/>
+					<ExtendedTooltip name="ToStatusHistoryExtendedTooltip" id="104"/>
+				</InputField>
+				<InputField name="ActorIdHistory" id="52">
+					<DataPath>Object.Transitions.ActorId</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ActorIdHistoryContextMenu" id="105"/>
+					<ExtendedTooltip name="ActorIdHistoryExtendedTooltip" id="106"/>
+				</InputField>
+				<InputField name="ChangedAtHistory" id="53">
+					<DataPath>Object.Transitions.ChangedAt</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ChangedAtHistoryContextMenu" id="107"/>
+					<ExtendedTooltip name="ChangedAtHistoryExtendedTooltip" id="108"/>
+				</InputField>
+				<InputField name="ReasonHistory" id="54">
+					<DataPath>Object.Transitions.Reason</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ReasonHistoryContextMenu" id="109"/>
+					<ExtendedTooltip name="ReasonHistoryExtendedTooltip" id="110"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.UsageSubmissions</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="SendForReview" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Gửi duyệt</v8:content>
+				</v8:item>
+			</Title>
+			<Action>SendForReview</Action>
+		</Command>
+		<Command name="ConfirmOrApprove" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Xác nhận số đo</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ConfirmOrApprove</Action>
+		</Command>
+		<Command name="ReturnForRevision" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Trả lại</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ReturnForRevision</Action>
+		</Command>
+		<Command name="SaveDraft" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Lưu nháp</v8:content>
+				</v8:item>
+			</Title>
+			<Action>SaveDraft</Action>
+		</Command>
+	</Commands>
+</Form>

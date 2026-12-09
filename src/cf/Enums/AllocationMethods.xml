@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<Enum uuid="0ed27afc-b688-43bc-ac73-881b5c9b1798">
+		<InternalInfo>
+			<xr:GeneratedType name="EnumRef.AllocationMethods" category="Ref">
+				<xr:TypeId>730ed1fb-fee9-4252-9ed9-efc25ce2b2a5</xr:TypeId>
+				<xr:ValueId>929f14a6-f429-4073-9132-22285abea74d</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumManager.AllocationMethods" category="Manager">
+				<xr:TypeId>a2084dfd-2c2b-4315-a032-66b6d61629d3</xr:TypeId>
+				<xr:ValueId>14ccf09b-3759-4258-bbae-a28a51d3cece</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumList.AllocationMethods" category="List">
+				<xr:TypeId>033ed352-6c4a-4cc3-83ff-c5eb26261b92</xr:TypeId>
+				<xr:ValueId>97987829-7caf-4d38-bb22-34876530ab0a</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>AllocationMethods</Name>
+			<Synonym/>
+			<Comment/>
+			<UseStandardCommands>false</UseStandardCommands>
+			<Characteristics/>
+			<QuickChoice>true</QuickChoice>
+			<ChoiceMode>BothWays</ChoiceMode>
+			<DefaultListForm/>
+			<DefaultChoiceForm/>
+			<AuxiliaryListForm/>
+			<AuxiliaryChoiceForm/>
+			<ListPresentation/>
+			<ExtendedListPresentation/>
+			<Explanation/>
+			<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+		</Properties>
+		<ChildObjects>
+			<EnumValue uuid="f42962f9-d8a1-4d67-81fe-e24d0ada61bb">
+				<Properties>
+					<Name>Direct</Name>
+					<Synonym/>
+					<Comment/>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="b93c7350-f6be-4947-ae15-927cba1b414e">
+				<Properties>
+					<Name>ByUsage</Name>
+					<Synonym/>
+					<Comment/>
+				</Properties>
+			</EnumValue>
+		</ChildObjects>
+	</Enum>
+</MetaDataObject>

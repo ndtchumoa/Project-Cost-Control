@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<Enum uuid="20b73cb2-7943-4b81-9e29-b0ed83769b40">
+		<InternalInfo>
+			<xr:GeneratedType name="EnumRef.UsageSubmissionStatuses" category="Ref">
+				<xr:TypeId>da9f905a-1180-4341-bd27-aaee98fcecb8</xr:TypeId>
+				<xr:ValueId>6eab62a0-d7c4-4d5a-a13c-20cae3643922</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumManager.UsageSubmissionStatuses" category="Manager">
+				<xr:TypeId>acb6f232-a818-472e-b0a6-dcdab424a8c4</xr:TypeId>
+				<xr:ValueId>205abf95-204b-4bed-bfac-08ecb9681e70</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumList.UsageSubmissionStatuses" category="List">
+				<xr:TypeId>2099b1a3-a3a3-4b1c-a6a6-c5266eed5bc5</xr:TypeId>
+				<xr:ValueId>6ac39fd0-d9ce-46ee-b4ef-05144b31c73a</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>UsageSubmissionStatuses</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>usage submission statuses</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<UseStandardCommands>false</UseStandardCommands>
+			<Characteristics/>
+			<QuickChoice>true</QuickChoice>
+			<ChoiceMode>BothWays</ChoiceMode>
+			<DefaultListForm/>
+			<DefaultChoiceForm/>
+			<AuxiliaryListForm/>
+			<AuxiliaryChoiceForm/>
+			<ListPresentation/>
+			<ExtendedListPresentation/>
+			<Explanation/>
+			<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+		</Properties>
+		<ChildObjects>
+			<EnumValue uuid="5f08d04f-0f53-44e9-8661-a21b083219c8">
+				<Properties>
+					<Name>Draft</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>draft</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="93e05b2d-4d76-46f7-a47e-cf4e3318785c">
+				<Properties>
+					<Name>Submitted</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>submitted</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="138c02e6-7659-4cd8-ab94-a5581c7c8a6a">
+				<Properties>
+					<Name>Returned</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>returned</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="286469b3-d554-4ee6-a871-2cfce9c9e7b5">
+				<Properties>
+					<Name>Confirmed</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>confirmed</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+				</Properties>
+			</EnumValue>
+		</ChildObjects>
+	</Enum>
+</MetaDataObject>

@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="FormCommandBar" id="-1"/>
+	<ChildItems>
+		<InputField name="Number" id="11">
+			<DataPath>Object.Number</DataPath>
+			<ContextMenu name="NumberContextMenu" id="25"/>
+			<ExtendedTooltip name="NumberExtendedTooltip" id="26"/>
+		</InputField>
+		<InputField name="Date" id="12">
+			<DataPath>Object.Date</DataPath>
+			<ContextMenu name="DateContextMenu" id="27"/>
+			<ExtendedTooltip name="DateExtendedTooltip" id="28"/>
+		</InputField>
+		<InputField name="BudgetMonth" id="13">
+			<DataPath>Object.BudgetMonth</DataPath>
+			<ContextMenu name="BudgetMonthContextMenu" id="29"/>
+			<ExtendedTooltip name="BudgetMonthExtendedTooltip" id="30"/>
+		</InputField>
+		<Table name="BudgetLines" id="21">
+			<Representation>List</Representation>
+			<DataPath>Object.BudgetLines</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="BudgetLinesContextMenu" id="31"/>
+			<AutoCommandBar name="BudgetLinesCommandBar" id="32"/>
+			<ExtendedTooltip name="BudgetLinesExtendedTooltip" id="33"/>
+			<SearchStringAddition name="BudgetLinesSearchString" id="34">
+				<AdditionSource>
+					<Item>BudgetLines</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="BudgetLinesSearchStringContextMenu" id="35"/>
+				<ExtendedTooltip name="BudgetLinesSearchStringExtendedTooltip" id="36"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="BudgetLinesViewStatus" id="37">
+				<AdditionSource>
+					<Item>BudgetLines</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="BudgetLinesViewStatusContextMenu" id="38"/>
+				<ExtendedTooltip name="BudgetLinesViewStatusExtendedTooltip" id="39"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="BudgetLinesSearchControl" id="40">
+				<AdditionSource>
+					<Item>BudgetLines</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="BudgetLinesSearchControlContextMenu" id="41"/>
+				<ExtendedTooltip name="BudgetLinesSearchControlExtendedTooltip" id="42"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="SourceProposal" id="22">
+					<DataPath>Object.BudgetLines.SourceProposal</DataPath>
+					<ContextMenu name="SourceProposalContextMenu" id="43"/>
+					<ExtendedTooltip name="SourceProposalExtendedTooltip" id="44"/>
+					<Events>
+						<Event name="OnChange">ProposalChanged</Event>
+					</Events>
+				</InputField>
+				<InputField name="Project" id="23">
+					<DataPath>Object.BudgetLines.Project</DataPath>
+					<ContextMenu name="ProjectContextMenu" id="45"/>
+					<ExtendedTooltip name="ProjectExtendedTooltip" id="46"/>
+				</InputField>
+				<InputField name="Amount" id="24">
+					<DataPath>Object.BudgetLines.Amount</DataPath>
+					<ContextMenu name="AmountContextMenu" id="47"/>
+					<ExtendedTooltip name="AmountExtendedTooltip" id="48"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.ProjectBudgets</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+</Form>

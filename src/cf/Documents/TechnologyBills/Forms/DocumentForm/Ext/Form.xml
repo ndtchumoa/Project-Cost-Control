@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="FormCommandBar" id="-1"/>
+	<ChildItems>
+		<InputField name="Number" id="11">
+			<DataPath>Object.Number</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="NumberContextMenu" id="73"/>
+			<ExtendedTooltip name="NumberExtendedTooltip" id="74"/>
+		</InputField>
+		<InputField name="Date" id="12">
+			<DataPath>Object.Date</DataPath>
+			<ContextMenu name="DateContextMenu" id="75"/>
+			<ExtendedTooltip name="DateExtendedTooltip" id="76"/>
+		</InputField>
+		<InputField name="Vendor" id="13">
+			<DataPath>Object.Vendor</DataPath>
+			<ContextMenu name="VendorContextMenu" id="77"/>
+			<ExtendedTooltip name="VendorExtendedTooltip" id="78"/>
+		</InputField>
+		<InputField name="InvoiceNumber" id="14">
+			<DataPath>Object.InvoiceNumber</DataPath>
+			<ContextMenu name="InvoiceNumberContextMenu" id="79"/>
+			<ExtendedTooltip name="InvoiceNumberExtendedTooltip" id="80"/>
+		</InputField>
+		<InputField name="ServiceMonth" id="15">
+			<DataPath>Object.ServiceMonth</DataPath>
+			<ContextMenu name="ServiceMonthContextMenu" id="81"/>
+			<ExtendedTooltip name="ServiceMonthExtendedTooltip" id="82"/>
+		</InputField>
+		<Table name="BillLines" id="22">
+			<Representation>List</Representation>
+			<DataPath>Object.BillLines</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="BillLinesContextMenu" id="83"/>
+			<AutoCommandBar name="BillLinesCommandBar" id="84"/>
+			<ExtendedTooltip name="BillLinesExtendedTooltip" id="85"/>
+			<SearchStringAddition name="BillLinesSearchString" id="86">
+				<AdditionSource>
+					<Item>BillLines</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="BillLinesSearchStringContextMenu" id="87"/>
+				<ExtendedTooltip name="BillLinesSearchStringExtendedTooltip" id="88"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="BillLinesViewStatus" id="89">
+				<AdditionSource>
+					<Item>BillLines</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="BillLinesViewStatusContextMenu" id="90"/>
+				<ExtendedTooltip name="BillLinesViewStatusExtendedTooltip" id="91"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="BillLinesSearchControl" id="92">
+				<AdditionSource>
+					<Item>BillLines</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="BillLinesSearchControlContextMenu" id="93"/>
+				<ExtendedTooltip name="BillLinesSearchControlExtendedTooltip" id="94"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeDeleteRow">BillBeforeDelete</Event>
+				<Event name="OnStartEdit">BillStartEdit</Event>
+				<Event name="AfterDeleteRow">AllocationChanged</Event>
+				<Event name="OnChange">AllocationChanged</Event>
+			</Events>
+			<ChildItems>
+				<InputField name="BillLinesLineKey" id="16">
+					<DataPath>Object.BillLines.LineKey</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="BillLinesLineKeyContextMenu" id="95"/>
+					<ExtendedTooltip name="BillLinesLineKeyExtendedTooltip" id="96"/>
+				</InputField>
+				<InputField name="BillLinesService" id="17">
+					<DataPath>Object.BillLines.Service</DataPath>
+					<ContextMenu name="BillLinesServiceContextMenu" id="97"/>
+					<ExtendedTooltip name="BillLinesServiceExtendedTooltip" id="98"/>
+					<Events>
+						<Event name="OnChange">AllocationChanged</Event>
+					</Events>
+				</InputField>
+				<InputField name="BillLinesAmount" id="18">
+					<DataPath>Object.BillLines.Amount</DataPath>
+					<ContextMenu name="BillLinesAmountContextMenu" id="99"/>
+					<ExtendedTooltip name="BillLinesAmountExtendedTooltip" id="100"/>
+					<Events>
+						<Event name="OnChange">AllocationChanged</Event>
+					</Events>
+				</InputField>
+				<InputField name="BillLinesAllocationMethod" id="19">
+					<DataPath>Object.BillLines.AllocationMethod</DataPath>
+					<ContextMenu name="BillLinesAllocationMethodContextMenu" id="101"/>
+					<ExtendedTooltip name="BillLinesAllocationMethodExtendedTooltip" id="102"/>
+					<Events>
+						<Event name="OnChange">AllocationChanged</Event>
+					</Events>
+				</InputField>
+				<InputField name="BillLinesProject" id="20">
+					<DataPath>Object.BillLines.Project</DataPath>
+					<ContextMenu name="BillLinesProjectContextMenu" id="103"/>
+					<ExtendedTooltip name="BillLinesProjectExtendedTooltip" id="104"/>
+					<Events>
+						<Event name="OnChange">AllocationChanged</Event>
+					</Events>
+				</InputField>
+				<InputField name="BillLinesSourceReference" id="21">
+					<DataPath>Object.BillLines.SourceReference</DataPath>
+					<ContextMenu name="BillLinesSourceReferenceContextMenu" id="105"/>
+					<ExtendedTooltip name="BillLinesSourceReferenceExtendedTooltip" id="106"/>
+					<Events>
+						<Event name="OnChange">AllocationChanged</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<Table name="UsageLines" id="26">
+			<Representation>List</Representation>
+			<DataPath>Object.UsageLines</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="UsageLinesContextMenu" id="107"/>
+			<AutoCommandBar name="UsageLinesCommandBar" id="108"/>
+			<ExtendedTooltip name="UsageLinesExtendedTooltip" id="109"/>
+			<SearchStringAddition name="UsageLinesSearchString" id="110">
+				<AdditionSource>
+					<Item>UsageLines</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="UsageLinesSearchStringContextMenu" id="111"/>
+				<ExtendedTooltip name="UsageLinesSearchStringExtendedTooltip" id="112"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="UsageLinesViewStatus" id="113">
+				<AdditionSource>
+					<Item>UsageLines</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="UsageLinesViewStatusContextMenu" id="114"/>
+				<ExtendedTooltip name="UsageLinesViewStatusExtendedTooltip" id="115"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="UsageLinesSearchControl" id="116">
+				<AdditionSource>
+					<Item>UsageLines</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="UsageLinesSearchControlContextMenu" id="117"/>
+				<ExtendedTooltip name="UsageLinesSearchControlExtendedTooltip" id="118"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="BeforeAddRow">UsageBeforeAdd</Event>
+				<Event name="OnStartEdit">UsageStartEdit</Event>
+				<Event name="AfterDeleteRow">AllocationChanged</Event>
+				<Event name="OnChange">AllocationChanged</Event>
+			</Events>
+			<ChildItems>
+				<InputField name="UsageLinesLineKey" id="23">
+					<DataPath>Object.UsageLines.LineKey</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="UsageLinesLineKeyContextMenu" id="119"/>
+					<ExtendedTooltip name="UsageLinesLineKeyExtendedTooltip" id="120"/>
+				</InputField>
+				<InputField name="UsageLinesProject" id="24">
+					<DataPath>Object.UsageLines.Project</DataPath>
+					<ContextMenu name="UsageLinesProjectContextMenu" id="121"/>
+					<ExtendedTooltip name="UsageLinesProjectExtendedTooltip" id="122"/>
+					<Events>
+						<Event name="OnChange">AllocationChanged</Event>
+					</Events>
+				</InputField>
+				<InputField name="UsageLinesUsageQuantity" id="25">
+					<DataPath>Object.UsageLines.UsageQuantity</DataPath>
+					<ContextMenu name="UsageLinesUsageQuantityContextMenu" id="123"/>
+					<ExtendedTooltip name="UsageLinesUsageQuantityExtendedTooltip" id="124"/>
+					<Events>
+						<Event name="OnChange">AllocationChanged</Event>
+					</Events>
+				</InputField>
+				<InputField name="UsageLinesSourceUsage" id="72">
+					<DataPath>Object.UsageLines.SourceUsage</DataPath>
+					<ContextMenu name="UsageLinesSourceUsageContextMenu" id="125"/>
+					<ExtendedTooltip name="UsageLinesSourceUsageExtendedTooltip" id="126"/>
+					<Events>
+						<Event name="OnChange">SourceUsageChanged</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<Button name="PreviewButton" id="27">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.PreviewAllocation</CommandName>
+			<ExtendedTooltip name="PreviewButtonExtendedTooltip" id="127"/>
+		</Button>
+		<Table name="AllocationPreview" id="32">
+			<Representation>List</Representation>
+			<ReadOnly>true</ReadOnly>
+			<DataPath>AllocationPreview</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="AllocationPreviewContextMenu" id="128"/>
+			<AutoCommandBar name="AllocationPreviewCommandBar" id="129"/>
+			<ExtendedTooltip name="AllocationPreviewExtendedTooltip" id="130"/>
+			<SearchStringAddition name="AllocationPreviewSearchString" id="131">
+				<AdditionSource>
+					<Item>AllocationPreview</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="AllocationPreviewSearchStringContextMenu" id="132"/>
+				<ExtendedTooltip name="AllocationPreviewSearchStringExtendedTooltip" id="133"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="AllocationPreviewViewStatus" id="134">
+				<AdditionSource>
+					<Item>AllocationPreview</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="AllocationPreviewViewStatusContextMenu" id="135"/>
+				<ExtendedTooltip name="AllocationPreviewViewStatusExtendedTooltip" id="136"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="AllocationPreviewSearchControl" id="137">
+				<AdditionSource>
+					<Item>AllocationPreview</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="AllocationPreviewSearchControlContextMenu" id="138"/>
+				<ExtendedTooltip name="AllocationPreviewSearchControlExtendedTooltip" id="139"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="AllocationPreviewLineKey" id="28">
+					<DataPath>AllocationPreview.LineKey</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="AllocationPreviewLineKeyContextMenu" id="140"/>
+					<ExtendedTooltip name="AllocationPreviewLineKeyExtendedTooltip" id="141"/>
+				</InputField>
+				<InputField name="AllocationPreviewProject" id="29">
+					<DataPath>AllocationPreview.Project</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="AllocationPreviewProjectContextMenu" id="142"/>
+					<ExtendedTooltip name="AllocationPreviewProjectExtendedTooltip" id="143"/>
+				</InputField>
+				<InputField name="AllocationPreviewService" id="30">
+					<DataPath>AllocationPreview.Service</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="AllocationPreviewServiceContextMenu" id="144"/>
+					<ExtendedTooltip name="AllocationPreviewServiceExtendedTooltip" id="145"/>
+				</InputField>
+				<InputField name="AllocationPreviewAmount" id="31">
+					<DataPath>AllocationPreview.Amount</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="AllocationPreviewAmountContextMenu" id="146"/>
+					<ExtendedTooltip name="AllocationPreviewAmountExtendedTooltip" id="147"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="SourceTotal" id="33">
+			<DataPath>SourceTotal</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="SourceTotalContextMenu" id="148"/>
+			<ExtendedTooltip name="SourceTotalExtendedTooltip" id="149"/>
+		</InputField>
+		<InputField name="AllocatedTotal" id="34">
+			<DataPath>AllocatedTotal</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="AllocatedTotalContextMenu" id="150"/>
+			<ExtendedTooltip name="AllocatedTotalExtendedTooltip" id="151"/>
+		</InputField>
+		<InputField name="Difference" id="35">
+			<DataPath>Difference</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="DifferenceContextMenu" id="152"/>
+			<ExtendedTooltip name="DifferenceExtendedTooltip" id="153"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.TechnologyBills</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="AllocationPreview" id="2">
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Project" id="1">
+					<Type>
+						<v8:Type>cfg:CatalogRef.Projects</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Service" id="2">
+					<Type>
+						<v8:Type>cfg:CatalogRef.Services</v8:Type>
+					</Type>
+				</Column>
+				<Column name="LineKey" id="3">
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>0</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Amount" id="4">
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>0</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="UsageQuantity" id="5">
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>0</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="SourceTotal" id="3">
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>0</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="AllocatedTotal" id="4">
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>0</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Difference" id="5">
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>0</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="PreviewAllocation" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Xem trước phân bổ</v8:content>
+				</v8:item>
+			</Title>
+			<Action>PreviewAllocation</Action>
+		</Command>
+	</Commands>
+</Form>
