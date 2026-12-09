@@ -16,7 +16,7 @@ Bản platform nào cũng dùng được: script tự tìm bản mới nhất đ
 - **Windows:** chạy bộ cài, chọn ít nhất *1C:Enterprise* và *1C:Enterprise — thin client*. Mặc định cài vào `C:\Program Files\1cv8\<phiên-bản>\`.
 - **macOS:** mở file `.dmg`, chạy bộ cài. Mặc định cài vào `/Applications/1cv8.localized/<phiên-bản>/`.
 - Nhiều bản cài song song trên một máy được. Khi đó chọn bản muốn dùng bằng `V8_VERSION` trong `1c.env` (bước 5).
-- Làm nhóm: cả nhóm dùng **cùng dòng phiên bản** (ví dụ cùng 8.3.27.x) — xem `docs/06-lam-viec-nhom.md`.
+- Làm nhóm: cả nhóm dùng **cùng dòng phiên bản** (ví dụ cùng 8.3.27.x) — xem `docs/references/06-lam-viec-nhom.md`.
 
 **Kiểm tra:** mở được cửa sổ launcher của 1C (danh sách infobase).
 
