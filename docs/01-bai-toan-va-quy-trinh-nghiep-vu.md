@@ -124,4 +124,4 @@ Tài khoản mẫu được giữ trong V0. Phạm vi dự án được nạp l�
 
 Bản v3 đối chứng đã ghi nhận năm hóa đơn có tổng nguồn và phân bổ cùng bằng **14,4 triệu đồng**. Tháng 11, A vượt **500.000 đồng**, B còn **1 triệu đồng**. PB-01 đã chạy với Accountant trên bản v3 sửa lỗi: bỏ B bị chặn, thêm lại B cho kết quả **7/3 triệu đồng** và ghi lại vẫn chỉ có hai phát sinh của TB004.
 
-Bản V0 phục vụ tái lập từ đầu. Đội nạp danh mục, phân công, phiếu số đo, đề xuất, hóa đơn và phiếu ngân sách theo thứ tự của file 02. Bản V0 là mốc cấu hình. Bản xuất sau khi nạp và kiểm là ứng viên có dữ liệu để trình diễn và lập PDF.
+Bản V0 phục vụ tái lập từ đầu. Đội nhập danh mục và phân công (TC-01), phiếu số đo (TC-02), hóa đơn (TC-03), rồi đề xuất và phiếu ngân sách (TC-04). Sau đó chạy báo cáo đối chiếu (TC-05). Các bảng nhập nằm trong [bộ dữ liệu mẫu](05-du-lieu-mau-va-ban-giao.md). Bản V0 là mốc cấu hình. Bản xuất sau khi nạp và kiểm là ứng viên có dữ liệu để trình diễn và lập PDF.

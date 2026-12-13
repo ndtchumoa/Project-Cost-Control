@@ -60,4 +60,4 @@ Trong `1c.env`, đặt `V8_VERSION=8.3.25.1560` và giữ `IB_PATH=ib`. Để tr
 
 TV1 điều phối **TC-01** trên infobase tích hợp để có danh mục và phân công dự án. TV2 và TV3 nạp, kiểm hai luồng nghiệp vụ rồi bàn giao nguồn cho TV4 chạy báo cáo. TV5 kiểm độc lập và dùng bản sao sau TC-05 để chạy các ca âm TC-06–09. Giữ infobase cá nhân để thử thay đổi, và dùng bộ dữ liệu do TV1 chốt khi đối chiếu kết quả cả đội.
 
-Đọc [mô hình và ca kiểm thử](02-mo-hinh-1c-va-kiem-thu.md) để biết dữ liệu, vai trò và kết quả mong đợi của từng TC. Xem [phân công và bàn giao](03-phan-cong-va-ban-giao.md) để biết người bàn giao và người xác nhận ở mỗi mốc.
+Lấy các bảng nhập liệu và dữ liệu kiểm thử trên bản sao từ [05 — Bộ dữ liệu mẫu và bàn giao kiểm thử](05-du-lieu-mau-va-ban-giao.md). Đọc [mô hình và ca kiểm thử](02-mo-hinh-1c-va-kiem-thu.md) để tra quy tắc, vai trò và kết quả mong đợi của từng TC. Xem [phân công và bàn giao](03-phan-cong-va-ban-giao.md) để biết người bàn giao và người xác nhận ở mỗi mốc.

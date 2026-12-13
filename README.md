@@ -18,6 +18,7 @@ Thành viên mới làm theo [04 — Hướng dẫn thành viên](docs/04-huong-
 | [02 — Mô hình 1C và kiểm thử](docs/02-mo-hinh-1c-va-kiem-thu.md) | Metadata, dữ liệu mẫu, trình tự nạp và các ca TC-00–09 |
 | [03 — Phân công và bàn giao](docs/03-phan-cong-va-ban-giao.md) | Trách nhiệm của TV1–TV5, đầu ra cụ thể và các mốc M0–M4 |
 | [04 — Hướng dẫn thành viên](docs/04-huong-dan-thanh-vien.md) | Cài đặt, chạy thử V0 và gửi pull request đầu tiên |
+| [05 — Bộ dữ liệu mẫu và bàn giao kiểm thử](docs/05-du-lieu-mau-va-ban-giao.md) | Bảng nhập liệu TC-01–05 và dữ liệu kiểm thử trên bản sao TC-06–09 |
 | [Tài liệu tham khảo](docs/references/) | Hướng dẫn của starter về cài đặt, đồng bộ 1C, Git, VS Code và Antigravity |
 
 ## Cấu trúc lưu trữ

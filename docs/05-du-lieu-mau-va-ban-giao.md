@@ -1,6 +1,6 @@
 # 05 — Bộ dữ liệu mẫu và bàn giao kiểm thử
 
-Dùng tài liệu này để nhập tay bộ dữ liệu giả lập **Hello, world!** trên infobase làm việc đã phục hồi từ **V0 Root**. [Tài liệu 02](02-mo-hinh-1c-va-kiem-thu.md) mô tả quy tắc và các ca kiểm. [Tài liệu 04](04-huong-dan-thanh-vien.md) hướng dẫn phục hồi và chạy 1C.
+Dùng tài liệu này để nhập tay bộ dữ liệu giả lập **Hello, world!** trên infobase làm việc đã phục hồi từ **V0 Root**. [Tài liệu 02](02-mo-hinh-1c-va-kiem-thu.md) mô tả quy tắc và các ca kiểm. [Tài liệu 03](03-phan-cong-va-ban-giao.md) ghi thành viên TV1–TV5 phụ trách từng ca và mốc bàn giao. [Tài liệu 04](04-huong-dan-thanh-vien.md) hướng dẫn phục hồi và chạy 1C.
 
 - **Thứ tự:** TC-00 kiểm nền → TC-01 danh mục và phân công → TC-02 phiếu số đo → TC-03 hóa đơn → TC-04 ngân sách → TC-05 báo cáo. Tạo bản sao sau TC-05 để chạy TC-06–09.
 - **Đơn vị:** tiền là VND nguyên đồng. Ví dụ, nhập `1000000` cho số tiền hiển thị `1.000.000`. Các trường tháng nghiệp vụ dùng ngày 01 của tháng. Ngày hóa đơn ở bảng TC-03 là trường `Date`.
@@ -162,7 +162,7 @@ Các đề xuất này đứng ngoài 25 dòng chuẩn. Với BP-X02, tài liệ
 |---|---|---|
 | TC-06 · PB-01 | Accountant hủy ghi TB004, bỏ SourceUsage của B nhưng giữ US-02 Confirmed và mã CLOUD-2026-11. Thử ghi sổ trực tiếp, sau đó xem trước. | Báo thiếu dự án B. TB004 ở nháp, không có dòng xem trước, 0 phát sinh TB004 và 4 phát sinh toàn hệ thống. |
 | TC-06 · Hồi quy | Chọn lại US-01 và US-02. Xem trước, ghi sổ rồi ghi lại. Trên bản sao, thử thêm mã bảng đo không tồn tại `CLOUD-INVALID`. | TB004 có đúng 2 dòng 7.000.000 và 3.000.000, toàn hệ thống có 6 dòng. TB005 còn 2.000.000 cho A. Mã sai bị từ chối khi xem trước. |
-| TC-07 · Quyền và vòng đời | EngineerA thử chọn B hoặc mở US-02. PMA thử mở hoặc xác nhận phiếu của B. Accountant thử đọc US-03. Director thử ghi hóa đơn. Quan sát Transitions khi Director trả lại BP-X02. Nếu phiếu đã Returned, xem lại nhật ký hoặc dùng bản sao để chạy lại. | Thao tác ngoài quyền bị chặn. Lý do và người thao tác xuất hiện trong Transitions. |
+| TC-07 · Quyền và vòng đời | EngineerA thử chọn B hoặc mở US-02. PMA thử mở hoặc xác nhận phiếu của B. Accountant thử đọc US-03. Director thử ghi hóa đơn. Với BP-X02 đang Submitted, dùng Director trả lại và đối chiếu Transitions. Nếu BP-X02 đã Returned, xem lại nhật ký. Nếu đội chưa nhập BP-X02, cho PMB tạo và gửi phiếu thử trên bản sao theo dòng BP-X02 ở bảng mẫu, rồi dùng Director trả lại với lý do trong bảng. | Thao tác ngoài quyền bị chặn. Lý do và người thao tác xuất hiện trong Transitions. |
 | TC-08 · Hóa đơn trùng | Accountant tạo hóa đơn thử với Vendor V001, InvoiceNumber ` cl-1126 `, kỳ 11/2026. Có thể sao chép các trường hợp lệ của TB004 để thử lưu. | Hệ thống phát hiện trùng với CL-1126 sau chuẩn hóa. |
 | TC-08 · Phiếu tháng trùng | Khi PB004 đang ghi sổ, Director thử ghi phiếu thứ hai cho 01/11/2026 với nguồn Approved hợp lệ. | Chặn ghi sổ vì tháng đã có phiếu. |
 | TC-08 · Thiếu hạn mức | Hủy PB004 trên bản sao, ghi lại phiếu tháng với các dòng B–E, bỏ dòng A. | A còn chi phí 9.000.000 và hiện **Chưa có ngân sách**. |
