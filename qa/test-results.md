@@ -9,7 +9,7 @@ TV5 cập nhật sổ dựa trên phiếu kết quả và pull request đã đư
 | TC-02 | TV2 | Phiếu số đo và trạng thái | — | — | — | Chưa chạy | — | — |
 | TC-03 | TV2 | Hóa đơn và phân bổ | — | — | — | Chưa chạy | — | — |
 | TC-04 | TV3 | Đề xuất và hạn mức | — | — | — | Chưa chạy | — | — |
-| TC-05 | TV4 | Báo cáo và đối chiếu bộ chuẩn | — | — | — | Chưa chạy | — | — |
+| TC-05 | TV4 | Báo cáo và đối chiếu bộ chuẩn | Training; tên infobase/.dt chưa xác minh; repo `6e09fa1` chưa xác nhận đã nạp | Accountant: TB001–TB005; Director: PB001–PB005; PMA→A, PMB→B; ảnh PM lọc 08–12/2026 | Accountant: nguồn/phân bổ 14.400.000 VND, chênh 0; Director: hạn mức/thực tế/còn lại 72.500.000/14.400.000/58.100.000 VND; PMA và PMB chỉ hiện Trạng thái, không có dự án/số tiền; kỳ riêng 11/2026 chưa xác minh | **Không đạt** | [Phiếu](evidence/TC-05/tv4/ket-qua.md) · [PMA](evidence/TC-05/tv4/pma-report-status-only.png) · [PMB](evidence/TC-05/tv4/pmb-report-status-only.png); PR URL chưa cung cấp | Chưa cung cấp |
 | TC-06 | TV2, TV5 | PB-01 và hồi quy | — | — | — | Chưa chạy | — | — |
 | TC-07 | TV5, TV4 | Quyền chéo, vòng đời và phạm vi báo cáo | — | — | — | Chưa chạy | — | — |
 | TC-08 | TV2, TV3, TV5 | Hóa đơn trùng, phiếu tháng trùng và hạn mức | — | — | — | Chưa chạy | — | — |
