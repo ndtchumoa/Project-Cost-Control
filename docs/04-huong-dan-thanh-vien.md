@@ -4,7 +4,7 @@
 
 - Chấp nhận lời mời bằng tài khoản GitHub đã đăng ký với TV1.
 - Cài Git, **1C:Enterprise Training 8.3.25.1560** và VS Code hoặc Google Antigravity.
-- Nhận **V0 Root** và thông tin đăng nhập mẫu qua kênh riêng của đội. TV1 đã xác nhận bản V0 có 9 tài khoản mẫu và 11 đối tượng nghiệp vụ trống.
+- TV1 gửi riêng **V0 Root** để khởi tạo hoặc **`HelloWorld_v1.dt`** để chạy bản phát hành có dữ liệu, cùng thông tin đăng nhập mẫu. V0 có 9 tài khoản mẫu và 11 đối tượng nghiệp vụ trống. Xem [Release v1.0.0](https://github.com/ndtchumoa/Project-Cost-Control/releases/tag/v1.0.0) để tra SHA-256 và kết quả kiểm thử của bản v1.
 
 Các lệnh bên dưới dùng PowerShell trên Windows. Hướng dẫn starter cho macOS và Antigravity nằm trong [Cài đặt](references/01-cai-dat.md) và [Google Antigravity](references/07-antigravity.md).
 
@@ -39,7 +39,27 @@ Trong `1c.env`, đặt `V8_VERSION=8.3.25.1560` và giữ `IB_PATH=ib`. Để tr
 
 4. Khi `apply` thành công, mở phân hệ **Technology costs** trong 1C:Enterprise. Ghi kết quả clone, khôi phục, nạp cấu hình và đăng nhập vào Issue được giao.
 
-**Khi clone lần đầu, dùng `apply`.** Lệnh này đưa cấu hình từ Git vào infobase. `dump` xuất theo chiều từ Designer ra `src/cf/` và dùng sau khi sửa trong Designer.
+**Khi dùng V0 để bắt đầu phát triển, chạy `apply` sau khi khôi phục.** Lệnh này đưa cấu hình từ Git vào infobase. `dump` xuất theo chiều từ Designer ra `src/cf/` và dùng sau khi sửa trong Designer.
+
+### Phục hồi bản v1 đã phát hành
+
+1. Nhận **`HelloWorld_v1.dt`** qua kênh riêng của đội. Tên lúc xuất trong [Release v1.0.0](https://github.com/ndtchumoa/Project-Cost-Control/releases/tag/v1.0.0) là `Project-Cost-Control-v1.dt`. Đổi tên tệp giữ nguyên mã băm.
+2. Chép tệp vào `dt/`. Từ thư mục gốc của repo, chạy:
+
+   ```powershell
+   Get-FileHash -Algorithm SHA256 .\dt\HelloWorld_v1.dt
+   ```
+
+   Cột `Hash` phải khớp `4E46AA94CBA411F8751F1D965286F23FB68FFB703E82871D4202FA2ACF83E75A`. Nếu mã khác, báo TV1 để lấy lại tệp trước khi phục hồi.
+3. Dùng **1C Training 8.3.25.1560**. Đóng Designer và 1C:Enterprise, đặt `IB_PATH=ib\v1` trong `1c.env` để dùng infobase riêng cho bản v1. Để trống `IB_USER` và `IB_PWD` nếu infobase này chưa được tạo. Chạy:
+
+   ```powershell
+   New-Item -ItemType Directory -Force .\ib | Out-Null
+   .\scripts\windows\restore-dt.cmd '.\dt\HelloWorld_v1.dt'
+   ```
+
+   Kiểm tra thư mục đích `ib\v1` trước khi bấm `Y`. Khôi phục sẽ thay toàn bộ nội dung infobase đích.
+4. Sau `[restore] OK`, đặt lại thông tin đăng nhập mẫu trong `1c.env` rồi chạy `run.cmd`. Để đối chiếu với kết quả của Release, chạy trực tiếp cấu hình vừa phục hồi. Dùng `apply.cmd` khi chuyển sang kiểm cấu hình của một nhánh Git.
 
 ## 4. Nhận việc và gửi pull request
 
