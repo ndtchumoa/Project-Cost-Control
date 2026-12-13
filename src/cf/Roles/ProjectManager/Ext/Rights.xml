@@ -65,6 +65,10 @@
 				<condition>WHERE Project IN (SELECT A.Project FROM InformationRegister.ProjectAssignments AS A WHERE A.UserId = &amp;WorkflowUserId AND A.AssignmentRole = VALUE(Enum.ProjectAssignmentRoles.ProjectManager))</condition>
 			</restrictionByCondition>
 		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
 	</object>
 	<object>
 		<name>InformationRegister.ProjectAssignments</name>
@@ -134,6 +138,10 @@
 			<restrictionByCondition>
 				<condition>WHERE Project IN (SELECT A.Project FROM InformationRegister.ProjectAssignments AS A WHERE A.UserId = &amp;WorkflowUserId AND A.AssignmentRole = VALUE(Enum.ProjectAssignmentRoles.ProjectManager))</condition>
 			</restrictionByCondition>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
 		</right>
 	</object>
 	<object>
