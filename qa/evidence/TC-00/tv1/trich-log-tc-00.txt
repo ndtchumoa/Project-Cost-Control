@@ -1,0 +1,31 @@
+# TC-00 V0 Root - 09/12/2026
+
+[verify-restore.log]
+Infobase successfully restored
+
+[verify-check.log]
+No errors found
+
+[inspect-result.txt]
+Document.TechnologyBills=0
+Document.ProjectBudgets=0
+Document.UsageSubmissions=0
+Document.BudgetProposals=0
+Catalog.Projects=0
+Catalog.Vendors=0
+Catalog.Services=0
+AccumulationRegister.ProjectCosts=0
+InformationRegister.ApprovedBudgets=0
+InformationRegister.ProjectAssignments=0
+InformationRegister.HistoricalSourceDocuments=0
+Accounts:
+Accountant=Accountant
+Admin=Administrator
+Director=Director
+EngineerA=TechnicalEmployee
+EngineerB=TechnicalEmployee
+EngineerC=TechnicalEmployee
+PMA=ProjectManager
+PMB=ProjectManager
+PMC=ProjectManager
+PASS inspect
