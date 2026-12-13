@@ -2,7 +2,7 @@
 
 - Người kiểm: TV5 (đối chiếu độc lập trên ảnh do nhóm cung cấp)
 - Ngày kiểm: 14/12/2026; thời điểm chạy gốc chưa được ghi riêng.
-- Infobase: Training; tên infobase/commit cấu hình của lần chạy chưa xác minh. `HelloWorld_v0 (1).dt` là V0 Root, không phải bản dữ liệu đã chạy.
+- Infobase ghi nhận từ ảnh About hiện tại: `1chahaha`, 1C Training `8.3.25.1445`, file-server không nén; cấu hình hiển thị tên `Configuration`, chưa thấy version riêng. Chưa đối chiếu được ảnh About với đúng thời điểm từng lần chạy. `HelloWorld_v0 (1).dt` là V0 Root, không phải bản dữ liệu đã chạy. [Ảnh About](../../TC-05/tv5/1c-about-current.png).
 - Tài khoản: ảnh hiện tại hiển thị PMA và PMB; EngineerA/EngineerB và lịch sử Transitions chưa có trong ảnh.
 - Kỳ vọng: 5 phiếu US-01…US-05 với tháng/trạng thái theo TC-02; riêng US-02 là B, 01/11/2026, 30 giờ, Confirmed; US-05 là A, 01/02/2027, 50 giờ, Draft.
 - Thực tế quan sát:

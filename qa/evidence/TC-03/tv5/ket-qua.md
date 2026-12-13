@@ -2,7 +2,7 @@
 
 - Người kiểm: TV5 (đối chiếu độc lập trên ảnh do nhóm cung cấp)
 - Ngày kiểm: 14/12/2026; thời điểm chạy gốc chưa được ghi riêng.
-- Infobase: Training; tên infobase/commit cấu hình của lần chạy chưa xác minh. `HelloWorld_v0 (1).dt` là V0 Root, không phải bản dữ liệu đã chạy.
+- Infobase ghi nhận từ ảnh About hiện tại: `1chahaha`, 1C Training `8.3.25.1445`, file-server không nén; cấu hình hiển thị tên `Configuration`, chưa thấy version riêng. Chưa đối chiếu được ảnh About với đúng thời điểm từng lần chạy. `HelloWorld_v0 (1).dt` là V0 Root, không phải bản dữ liệu đã chạy. [Ảnh About](../../TC-05/tv5/1c-about-current.png).
 - Tài khoản: danh sách hóa đơn hiển thị Accountant; tên tài khoản đăng nhập cụ thể chưa xác minh.
 - Dữ liệu: TB001–TB005, các hóa đơn API-1026, LT-1026, GS-1026, CL-1126, IDE-1126.
 - Kỳ vọng: 5 hóa đơn ghi sổ, 6 dòng ProjectCosts; TB004 phân bổ A/B = 7.000.000/3.000.000; tổng tháng 10 = 2.400.000, tháng 11 = 12.000.000; tổng = 14.400.000 và chênh lệch 0.
