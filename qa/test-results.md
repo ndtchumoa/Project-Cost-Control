@@ -4,7 +4,7 @@ TV5 cập nhật sổ dựa trên phiếu kết quả và pull request đã đư
 
 | TC | Phụ trách | Phạm vi | Phiên bản .dt / infobase | Tài khoản và dữ liệu dùng | Thực tế | Kết luận | Bằng chứng / PR | Người kiểm |
 |---|---|---|---|---|---|---|---|---|
-| TC-00 | TV1, TV5 | Phục hồi V0 và kiểm nền | — | — | — | Chưa chạy | — | — |
+| TC-00 | TV1, TV5 | Phục hồi V0 và kiểm nền | V0 Root · 1C Training `8.3.25.1560` · `e74a4c7` | Infobase kiểm riêng trước TC-01 · `Admin` là tài khoản quản trị mẫu | Phục hồi thành công, CheckConfig không lỗi, đủ 9 tài khoản mẫu và 11/11 đối tượng có 0 bản ghi (09/12/2026) | **Đạt** | [Phiếu kết quả](evidence/TC-00/tv1/ket-qua.md) · [Trích log](evidence/TC-00/tv1/trich-log-tc-00.txt) | TV1 (bàn giao) |
 | TC-01 | TV1 | Danh mục và phân công | — | — | — | Chưa chạy | — | — |
 | TC-02 | TV2 | Phiếu số đo và trạng thái | — | — | — | Chưa chạy | — | — |
 | TC-03 | TV2 | Hóa đơn và phân bổ | — | — | — | Chưa chạy | — | — |
