@@ -1,7 +1,7 @@
 # TC-05 — Đối chiếu báo cáo trên v1
 
 - Ngày kiểm: 14/12/2026, 1C Training `8.3.25.1560`.
-- Tệp phục hồi: `Project-Cost-Control-v1.dt`. Xem SHA-256 trong [sổ kiểm thử](../../../test-results.md).
+- Tệp phục hồi: `Project-Cost-Control-v1.dt`. Xem SHA-256 trong [mốc v1 trong sổ kiểm thử](../../../test-results.md#bản-v1-dùng-để-kiểm-tc-05-và-tc-07).
 - Cách kiểm: kết xuất báo cáo bằng bộ máy DCS dưới từng tài khoản, đối chiếu các ô hiển thị với kết quả truy vấn và kiểm tra phạm vi sổ dưới quyền phiên đăng nhập.
 
 | Tài khoản | Báo cáo và kỳ | Kết quả thực tế |

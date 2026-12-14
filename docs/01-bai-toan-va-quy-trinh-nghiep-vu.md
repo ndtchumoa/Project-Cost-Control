@@ -91,20 +91,20 @@ flowchart LR
 
 ## 4. Tính năng theo người dùng
 
-| Vai trò | Cụm thao tác | Kết quả người dùng nhìn thấy |
-|---|---|---|
-| Nhân viên kỹ thuật | Chọn dự án được giao, nhập và gửi bảng đo, xử lý phiếu bị trả lại | Trạng thái phiếu và lý do cần sửa |
-| PM | Xác nhận hoặc trả lại số đo, gửi đề xuất hạn mức, xem báo cáo dự án | Nguồn kỹ thuật đủ điều kiện phân bổ và tình trạng hạn mức |
-| Kế toán | Nhập hóa đơn, chọn nguồn, xem trước, ghi/hủy ghi sổ và đối chiếu | Chi phí từng dự án, hóa đơn đã phân bổ, chênh lệch còn lại |
-| CFO | Duyệt đề xuất, ghi hạn mức và xem báo cáo toàn công ty | Hạn mức có hiệu lực và các dự án cần theo dõi |
-| Admin | Quản trị cấu hình, danh mục theo quyền và phân công dự án | Tài khoản, vai trò và phạm vi truy cập |
+| Vai trò | Phân hệ v2.1 | Cụm thao tác và kết quả |
+| --- | --- | --- |
+| Nhân viên kỹ thuật | **Usage Tracking** | Chọn dự án được giao, lập và gửi số đo, theo dõi trạng thái hoặc lý do phiếu bị trả lại. |
+| PM | **Usage Tracking**, **Project Budgeting** | Xác nhận hoặc trả lại số đo, gửi đề xuất hạn mức, xem báo cáo trong phạm vi dự án được giao. |
+| Kế toán | **Billing and Allocation**, **Project Budgeting** | Nhập hóa đơn, dùng nguồn Confirmed, ghi/hủy ghi sổ, đối chiếu phân bổ và xem hạn mức theo quyền. |
+| CFO (Director) | **Project Budgeting**, **Billing and Allocation** | Duyệt đề xuất, ghi hạn mức, xem báo cáo ngân sách và đối chiếu hóa đơn. |
+| Admin | Cả ba phân hệ | Quản trị danh mục và thiết lập **Project Assignments** trong **Project Budgeting**. |
 
 ## 5. Báo cáo và diễn giải chỉ tiêu
 
 | Nhóm | Báo cáo | Cách đọc |
 |---|---|---|
-| Tác nghiệp | BillReconciliations cho kế toán và CFO | Chọn kỳ dịch vụ. Kiểm tiền nguồn, tiền đã phân bổ và chênh lệch từng hóa đơn. Hóa đơn nháp có thể hiện tiền nguồn dù chưa sinh phát sinh. |
-| Quản trị | ProjectBudgetComparisons cho CFO, PM và kế toán theo quyền | Chọn kỳ và dự án. Kiểm hạn mức, chi phí và phần còn lại. Số âm là vượt hạn mức. Kết quả của PM chỉ dùng các dự án được phân công. |
+| Tác nghiệp | **Billing and Allocation → Reports → Bill Reconciliations** cho kế toán và CFO theo quyền | Chọn kỳ dịch vụ. Kiểm tiền nguồn, tiền đã phân bổ và chênh lệch từng hóa đơn. Hóa đơn nháp có thể hiện tiền nguồn dù chưa sinh phát sinh. |
+| Quản trị | **Project Budgeting → Reports → Project Budget Comparisons** cho CFO, PM và kế toán theo quyền | Chọn kỳ và dự án. Kiểm hạn mức, chi phí và phần còn lại. Số âm là vượt hạn mức. Kết quả của PM chỉ dùng các dự án được phân công. |
 
 Chỉ tiêu còn lại là phần hạn mức công nghệ sau chi phí ghi nhận. Số liệu phục vụ điều hành ngân sách dự án theo tháng.
 
@@ -122,6 +122,6 @@ Tài khoản mẫu được giữ trong V0. Phạm vi dự án được nạp l�
 
 ## 7. Kết quả, bằng chứng và cách tái lập
 
-Bản v3 đối chứng đã ghi nhận năm hóa đơn có tổng nguồn và phân bổ cùng bằng **14,4 triệu đồng**. Tháng 11, A vượt **500.000 đồng**, B còn **1 triệu đồng**. PB-01 đã chạy với Accountant trên bản v3 sửa lỗi: bỏ B bị chặn, thêm lại B cho kết quả **7/3 triệu đồng** và ghi lại vẫn chỉ có hai phát sinh của TB004.
+Kết quả hồi quy v2.1 ghi nhận năm hóa đơn có tổng nguồn và phân bổ đều bằng **14,4 triệu đồng**. Hạn mức **72,5 triệu đồng**, còn lại **58,1 triệu đồng**. Tháng 11, A vượt **500.000 đồng**, B còn **1 triệu đồng**. Trong PB-01, Accountant thử bỏ B và bị chặn. Thêm lại B rồi ghi lại TB004 cho đúng hai phát sinh **7/3 triệu đồng**. Xem [sổ TC-00–09](../qa/test-results.md) để tra mốc kiểm và phần còn chờ TV5 xác nhận.
 
-Bản V0 phục vụ tái lập từ đầu. Đội nhập danh mục và phân công (TC-01), phiếu số đo (TC-02), hóa đơn (TC-03), rồi đề xuất và phiếu ngân sách (TC-04). Sau đó chạy báo cáo đối chiếu (TC-05). Các bảng nhập nằm trong [bộ dữ liệu mẫu](05-du-lieu-mau-va-ban-giao.md). Bản V0 là mốc cấu hình. Bản xuất sau khi nạp và kiểm là ứng viên có dữ liệu để trình diễn và lập PDF.
+Bản V0 phục vụ tái lập từ đầu. Đội nhập danh mục và phân công (TC-01), phiếu số đo (TC-02), hóa đơn (TC-03), rồi đề xuất và phiếu ngân sách (TC-04). Sau đó chạy báo cáo đối chiếu (TC-05). Các bảng nhập nằm trong [bộ dữ liệu mẫu](05-du-lieu-mau-va-ban-giao.md). **v2.1 có icon** là bản cả nhóm dùng để trình diễn, chụp ảnh và viết PDF. Nhận tệp `HelloWorld_v2.1.dt` qua kênh riêng của đội. [Hồ sơ bàn giao](submission/index.md) ghi phiên bản, SHA-256 và cách đối chiếu cặp tệp.

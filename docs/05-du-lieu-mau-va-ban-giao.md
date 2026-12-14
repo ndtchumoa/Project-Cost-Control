@@ -1,6 +1,6 @@
 # 05 — Bộ dữ liệu mẫu và bàn giao kiểm thử
 
-Dùng tài liệu này để nhập tay bộ dữ liệu giả lập **Hello, world!** trên infobase làm việc đã phục hồi từ **V0 Root**. [Tài liệu 02](02-mo-hinh-1c-va-kiem-thu.md) mô tả quy tắc và các ca kiểm. [Tài liệu 03](03-phan-cong-va-ban-giao.md) ghi thành viên TV1–TV5 phụ trách từng ca và mốc bàn giao. [Tài liệu 04](04-huong-dan-thanh-vien.md) hướng dẫn phục hồi và chạy 1C.
+Dùng tài liệu này để đối chiếu bộ dữ liệu có sẵn trong **v2.1 có icon**, hoặc để nhập lại trên infobase làm việc phục hồi từ **V0 Root** đã nạp cấu hình Git. Nhóm dùng `HelloWorld_v2.1.dt` từ kênh riêng để viết báo cáo. [Tài liệu 02](02-mo-hinh-1c-va-kiem-thu.md) mô tả quy tắc và các ca kiểm. [Tài liệu 03](03-phan-cong-va-ban-giao.md) ghi thành viên TV1–TV5 phụ trách từng ca và mốc bàn giao. [Tài liệu 04](04-huong-dan-thanh-vien.md) hướng dẫn phục hồi và chạy 1C.
 
 - **Thứ tự:** TC-00 kiểm nền → TC-01 danh mục và phân công → TC-02 phiếu số đo → TC-03 hóa đơn → TC-04 ngân sách → TC-05 báo cáo. Tạo bản sao sau TC-05 để chạy TC-06–09.
 - **Đơn vị:** tiền là VND nguyên đồng. Ví dụ, nhập `1000000` cho số tiền hiển thị `1.000.000`. Các trường tháng nghiệp vụ dùng ngày 01 của tháng. Ngày hóa đơn ở bảng TC-03 là trường `Date`.
@@ -9,7 +9,7 @@ Dùng tài liệu này để nhập tay bộ dữ liệu giả lập **Hello, wo
 
 ## TC-01 — Danh mục và phân công
 
-Đăng nhập **Admin**. Trong **Technology costs**, nhập từng bảng vào đúng danh mục. Tạo đủ dự án trước khi mở **project assignments**.
+Đăng nhập **Admin**. Mở **Usage Tracking → Projects** và **Usage Tracking → Services**. Mở **Billing and Allocation → Vendors**. Tạo đủ dự án trước khi mở **Project Budgeting → Project Assignments**.
 
 | projects · Code | Description |
 | --- | --- |
@@ -52,7 +52,7 @@ Chọn tham chiếu dự án ở ô **project**. Dán UUID dạng chuỗi của 
 
 ## TC-02 — Phiếu số đo UsageSubmissions
 
-Cả năm phiếu dùng **Service = S001 Cloud** và **UsageUnit = giờ máy**. Kỹ sư tạo và lưu nháp trước. Sau khi gửi, đổi sang tài khoản PM tương ứng để xác nhận hoặc trả lại.
+Mở **Usage Tracking → Usage Submissions**. Cả năm phiếu dùng **S001 Cloud**, có đơn vị gốc **giờ máy**. Hệ thống lưu đơn vị từ dịch vụ vào phiếu khi gửi. US-05 vẫn ở Draft nên trường UsageUnit trên phiếu còn trống. Kỹ sư tạo và lưu nháp trước. Sau khi gửi, đổi sang tài khoản PM tương ứng để xác nhận hoặc trả lại.
 
 | Nhãn | Người lập | Project | ServiceMonth | UsageQuantity | SourceReference | Status cuối | Thao tác | Transitions |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Chỉ chọn **US-01 và US-02** làm nguồn TB004. Hai phiếu dùng chung mã
 
 ## TC-03 — Hóa đơn TechnologyBills
 
-Đăng nhập **Accountant**. Mỗi hóa đơn có một dòng **BillLines**. Dấu **—** chỉ ô để trống. Kiểm tra xem trước TB004 rồi ghi sổ đủ năm hóa đơn.
+Đăng nhập **Accountant** và mở **Billing and Allocation → Technology Bills**. Mỗi hóa đơn có một dòng **BillLines**. Dấu **—** chỉ ô để trống. Kiểm tra xem trước TB004 rồi ghi sổ đủ năm hóa đơn.
 
 | Nhãn | Date | ServiceMonth | Vendor | InvoiceNumber | Service | Amount (VND) | AllocationMethod | Project | SourceReference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -88,6 +88,8 @@ Chọn dòng Cloud trong BillLines trước khi thêm hai dòng số đo. Dùng 
 Kiểm tra xem trước có **7.000.000 cho A**, **3.000.000 cho B**, chênh lệch **0**. Sau ghi sổ, **ProjectCosts** có 6 dòng. TB001–003 lần lượt ghi **1.000.000 cho C**, **800.000 cho D**, **600.000 cho E**. TB005 ghi **2.000.000 cho A**. Tổng tháng 10 là **2.400.000**, tháng 11 là **12.000.000**.
 
 ## TC-04 — Đề xuất và phiếu ngân sách tháng
+
+Thao tác trong **Project Budgeting**. PM mở **Budget Proposals** để nhập và gửi đề xuất. Director dùng **Budget Proposals** để duyệt và **Project Budgets** để ghi hạn mức tháng.
 
 ### Nhập 25 đề xuất BudgetProposals
 
@@ -149,18 +151,18 @@ Các đề xuất này đứng ngoài 25 dòng chuẩn. Với BP-X02, tài liệ
 
 | Báo cáo / tài khoản | Lọc kỳ | Kết quả mong đợi |
 | --- | --- | --- |
-| BillReconciliations / Accountant | 10–11/2026 | 5 hóa đơn. Tổng nguồn và phân bổ cùng 14.400.000 VND, chênh lệch 0. |
-| ProjectBudgetComparisons / Director | 08–12/2026 | 25 dòng tháng–dự án. Hạn mức 72.500.000, thực tế 14.400.000, còn lại 58.100.000 VND. |
-| ProjectBudgetComparisons / PMA | 11/2026 | Thấy A. Chi phí 9.000.000, hạn mức 8.500.000, vượt 500.000 VND. B nằm ngoài phạm vi. |
-| ProjectBudgetComparisons / PMB | 11/2026 | Thấy B. Chi phí 3.000.000, hạn mức 4.000.000, còn 1.000.000 VND. A nằm ngoài phạm vi. |
+| **Billing and Allocation → Reports → Bill Reconciliations** / Accountant | 10–11/2026 | 5 hóa đơn. Tổng nguồn và phân bổ cùng 14.400.000 VND, chênh lệch 0. |
+| **Project Budgeting → Reports → Project Budget Comparisons** / Director | 08–12/2026 | 25 dòng tháng–dự án. Hạn mức 72.500.000, thực tế 14.400.000, còn lại 58.100.000 VND. |
+| **Project Budgeting → Reports → Project Budget Comparisons** / PMA | 11/2026 | Thấy A. Chi phí 9.000.000, hạn mức 8.500.000, vượt 500.000 VND. B nằm ngoài phạm vi. |
+| **Project Budgeting → Reports → Project Budget Comparisons** / PMB | 11/2026 | Thấy B. Chi phí 3.000.000, hạn mức 4.000.000, còn 1.000.000 VND. A nằm ngoài phạm vi. |
 
-**Kiểm đếm:** Projects / Vendors / Services = **5 / 5 / 5**, ProjectAssignments = **8**, UsageSubmissions = **5**, TechnologyBills = **5**, BudgetProposals = **25** hoặc **28** khi thêm mẫu tùy chọn, ProjectBudgets = **5**, ProjectCosts = **6**, ApprovedBudgets = **25**, HistoricalSourceDocuments = **0**. ProjectCosts và ApprovedBudgets sinh từ ghi sổ. HistoricalSourceDocuments dành cho dữ liệu chuyển phiên bản.
+**Kiểm đếm:** Projects / Vendors / Services = **5 / 5 / 5**, ProjectAssignments = **8**, UsageSubmissions = **5**, TechnologyBills = **5**, BudgetProposals = **25** trong v2.1. Nếu thêm ba mẫu tùy chọn trên bản sao demo, tổng là **28**, ProjectBudgets = **5**, ProjectCosts = **6**, ApprovedBudgets = **25**, HistoricalSourceDocuments = **0**. ProjectCosts và ApprovedBudgets sinh từ ghi sổ. HistoricalSourceDocuments dành cho dữ liệu chuyển phiên bản.
 
 ## TC-06–09 — Dữ liệu kiểm thử trên bản sao
 
 | Ca | Dữ liệu và thao tác | Kết quả mong đợi |
 |---|---|---|
-| TC-06 · PB-01 | Accountant hủy ghi TB004, bỏ SourceUsage của B nhưng giữ US-02 Confirmed và mã CLOUD-2026-11. Thử ghi sổ trực tiếp, sau đó xem trước. | Báo thiếu dự án B. TB004 ở nháp, không có dòng xem trước, 0 phát sinh TB004 và 4 phát sinh toàn hệ thống. |
+| TC-06 · PB-01 | Accountant hủy ghi TB004, bỏ cả dòng UsageLines của dự án B trên TB004, giữ US-02 ở Confirmed và giữ mã CLOUD-2026-11. Thử ghi sổ trực tiếp, sau đó xem trước. | Báo thiếu dự án B. TB004 ở nháp, không có dòng xem trước, 0 phát sinh TB004 và 4 phát sinh toàn hệ thống. |
 | TC-06 · Hồi quy | Chọn lại US-01 và US-02. Xem trước, ghi sổ rồi ghi lại. Trên bản sao, thử thêm mã bảng đo không tồn tại `CLOUD-INVALID`. | TB004 có đúng 2 dòng 7.000.000 và 3.000.000, toàn hệ thống có 6 dòng. TB005 còn 2.000.000 cho A. Mã sai bị từ chối khi xem trước. |
 | TC-07 · Quyền và vòng đời | EngineerA thử chọn B hoặc mở US-02. PMA thử mở hoặc xác nhận phiếu của B. Accountant thử đọc US-03. Director thử ghi hóa đơn. Với BP-X02 đang Submitted, dùng Director trả lại và đối chiếu Transitions. Nếu BP-X02 đã Returned, xem lại nhật ký. Nếu đội chưa nhập BP-X02, cho PMB tạo và gửi phiếu thử trên bản sao theo dòng BP-X02 ở bảng mẫu, rồi dùng Director trả lại với lý do trong bảng. | Thao tác ngoài quyền bị chặn. Lý do và người thao tác xuất hiện trong Transitions. |
 | TC-08 · Hóa đơn trùng | Accountant tạo hóa đơn thử với Vendor V001, InvoiceNumber ` cl-1126 `, kỳ 11/2026. Có thể sao chép các trường hợp lệ của TB004 để thử lưu. | Hệ thống phát hiện trùng với CL-1126 sau chuẩn hóa. |
@@ -170,4 +172,4 @@ Các đề xuất này đứng ngoài 25 dòng chuẩn. Với BP-X02, tài liệ
 | TC-09 · Làm tròn | Dùng kỳ 01/04/2027, dịch vụ S001, bảng đo `CLOUD-TC09-0427`. EngineerA/B/C tạo mỗi người một phiếu cho A/B/C, UsageQuantity = 1 giờ máy. PMA/PMB/PMC xác nhận tương ứng. Accountant tạo hóa đơn V001, Date = 05/04/2027, ServiceMonth = 01/04/2027, số `TC09-ROUND-0427`, một dòng ByUsage 100 VND và chọn đủ ba nguồn. | Xem trước A/B/C lần lượt **34/33/33 VND**, tổng 100 VND. |
 | TC-09 · Hủy và ghi lại | Trên bản sao bộ chuẩn, hủy rồi ghi lại TB004 và PB004. | Hủy TB004 giảm 10.000.000 chi phí, ghi lại khôi phục 2 phát sinh. Hủy PB004 chỉ xóa 5 hạn mức tháng 11, ghi lại khôi phục tổng 25 dòng. |
 
-Kỳ tháng 03–04/2027, các mã có tiền tố `TC08`/`TC09` và mã `CLOUD-INVALID` là giá trị cụ thể dành cho bản sao kiểm thử. Giữ bộ chuẩn TC-01–05 để TV1 xuất `.dt` ứng viên. TV5 phục hồi ứng viên vào infobase độc lập và ghi số đếm, kết quả báo cáo, tài khoản kiểm và ảnh hoặc nhật ký trước khi chốt hồ sơ. Dùng [mẫu ghi kết quả trong tài liệu 02](02-mo-hinh-1c-va-kiem-thu.md#4-mẫu-ghi-kết-quả-và-bàn-giao).
+Kỳ tháng 03–04/2027, các mã có tiền tố `TC08`/`TC09` và mã `CLOUD-INVALID` là giá trị cụ thể dành cho bản sao kiểm thử. Giữ bộ chuẩn TC-01–05 trên bản v2.1 dùng làm báo cáo. TV5 phục hồi `HelloWorld_v2.1.dt` vào infobase độc lập, ghi số đếm, kết quả báo cáo, tài khoản kiểm và ảnh hoặc nhật ký trước khi chốt. Các kết quả TC-08/09 trên v2 và phần hồi quy đã chạy trên v2.1 nằm trong [sổ kiểm thử](../qa/test-results.md). Dùng [mẫu ghi kết quả trong tài liệu 02](02-mo-hinh-1c-va-kiem-thu.md#4-mẫu-ghi-kết-quả-và-bàn-giao).

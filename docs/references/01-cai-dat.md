@@ -4,6 +4,8 @@ Làm lần lượt từ trên xuống. Mỗi bước có cách kiểm tra; bư�
 
 Thời gian: khoảng 45–60 phút cho lần đầu.
 
+Đối với **Project Cost Control**, xem [hướng dẫn thành viên](../04-huong-dan-thanh-vien.md#phục-hồi-bản-viết-báo-cáo) để phục hồi đúng v2.1 có icon nhận qua kênh riêng và viết báo cáo. Các bước dưới đây là hướng dẫn cài đặt chung của starter.
+
 ## Bước 1. Platform 1C:Enterprise
 
 Bản platform nào cũng dùng được: script tự tìm bản mới nhất đã cài trên máy.

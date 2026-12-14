@@ -1,7 +1,7 @@
 # TC-07 — Phạm vi dự án và vòng đời trên v1
 
 - Ngày kiểm: 14/12/2026, 1C Training `8.3.25.1560`.
-- Tệp phục hồi: `Project-Cost-Control-v1.dt`. Xem SHA-256 trong [sổ kiểm thử](../../../test-results.md).
+- Tệp phục hồi: `Project-Cost-Control-v1.dt`. Xem SHA-256 trong [mốc v1 trong sổ kiểm thử](../../../test-results.md#bản-v1-dùng-để-kiểm-tc-05-và-tc-07).
 - Các thao tác kiểm chạy trên infobase riêng. BP-X02 được tạo và trả lại trên bản sao này.
 
 | Tài khoản | Kết quả thực tế |

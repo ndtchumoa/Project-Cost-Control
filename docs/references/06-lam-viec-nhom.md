@@ -8,6 +8,8 @@ Máy A: Designer ─dump─▶ src/cf ─push─▶  GitHub (repo nhóm)  ─pul
 
 Không chia sẻ thư mục `ib` qua Drive hay USB: infobase dạng file không dùng chung an toàn được, và Git không lưu nó.
 
+Đội **Project Cost Control** viết báo cáo từ `HelloWorld_v2.1.dt` có icon, nhận qua kênh riêng. Dùng infobase phục hồi riêng cho ảnh và báo cáo. Quy trình `git pull` và `apply` bên dưới dành cho infobase phát triển. Xem [hướng dẫn thành viên](../04-huong-dan-thanh-vien.md#phục-hồi-bản-viết-báo-cáo).
+
 ## 1. Phiên bản platform của nhóm
 
 Mỗi người dùng bản platform nào cũng được, nhưng **trong một nhóm phải cùng dòng phiên bản**. Định dạng file mà `dump` xuất ra phụ thuộc phiên bản: bản **cũ hơn** có thể không nạp được file do bản **mới hơn** xuất ra.

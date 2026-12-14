@@ -4,6 +4,8 @@
 
 Trên Designer dùng tên kỹ thuật PascalCase của bảng dưới. Tên trường chuẩn của nền tảng gồm Code, Description, Ref, Number, Date, Posted, Period và Recorder tùy đối tượng. Tiền biểu diễn bằng VND, số nguyên. Số đo hỗ trợ 3 chữ số thập phân. Thành phần ngày của tháng nghiệp vụ chuẩn hóa về ngày đầu tháng. Ngày chứng từ có thể khác tháng dịch vụ.
 
+**Bản dùng làm báo cáo:** cả nhóm phục hồi `HelloWorld_v2.1.dt` có icon từ kênh riêng của đội. Xem [hồ sơ v2.1](submission/index.md) và [sổ kết quả TC-00–09](../qa/test-results.md) để phân biệt mốc kiểm kỹ thuật và lần kiểm độc lập của TV5.
+
 ### Bản đồ metadata
 
 ```mermaid
@@ -32,7 +34,10 @@ flowchart LR
 | Catalog.Projects | Code, Description, Ref. Một mục cho mỗi dự án chịu phí. | Dùng Ref khi liên kết, dùng Code khi hiển thị và xử lý thứ tự làm tròn. |
 | Catalog.Vendors | Code, Description, Ref. Một mục cho mỗi nhà cung cấp. | Dùng cùng Vendor và InvoiceNumber chuẩn hóa để phát hiện hóa đơn trùng. |
 | Catalog.Services | Code, Description, Ref, UsageUnit. | UsageUnit mô tả đơn vị gốc của số đo. Phiếu UsageSubmissions chụp đơn vị khi gửi. |
-| Subsystem.TechnologyCosts | Nhóm lệnh danh mục, chứng từ, báo cáo và phân công trên giao diện Enterprise. | Nội dung hiển thị tùy quyền của vai trò đang đăng nhập. |
+| Subsystem.UsageTracking | **Usage Tracking** gồm UsageSubmissions, Projects và Services. | Admin, Project Manager, Technical Employee. Dữ liệu dự án theo ProjectAssignments. |
+| Subsystem.BillingAndAllocation | **Billing and Allocation** gồm TechnologyBills, UsageSubmissions, Services, Vendors và BillReconciliations. | Admin, Accountant, Director. Accountant và Director đọc nguồn số đo Confirmed. |
+| Subsystem.ProjectBudgeting | **Project Budgeting** gồm BudgetProposals, ProjectBudgets, Projects, ProjectAssignments và ProjectBudgetComparisons. | Admin, Director, Accountant, Project Manager. Mỗi lệnh áp quyền riêng, Project Assignments hiện cho Admin. |
+| CommonPicture của ba phân hệ | UsageTrackingIcon, BillingAndAllocationIcon, ProjectBudgetingIcon. | Icon của thanh phân hệ được lưu trong `src/cf/CommonPictures/`. |
 | Language.English | Ngôn ngữ cấu hình hiện có. | Tên kỹ thuật bằng tiếng Anh, tài liệu và thông báo nghiệp vụ mô tả bằng tiếng Việt. |
 
 ### Nhóm B — Danh sách lựa chọn và vòng đời
@@ -94,18 +99,18 @@ Dòng Direct dùng Project và để trống SourceReference. Dòng ByUsage dùn
 
 ## 3. Trình tự nạp dữ liệu theo TC
 
-Thực hiện TC-00 → TC-01 → TC-02 → TC-03 → TC-04 → TC-05 trên infobase làm việc phục hồi từ V0. Từ TC-05, chụp một bản sao để chạy ca âm TC-06 đến TC-09. Mã TB/PB/US/BP là nhãn kiểm. Với hóa đơn, tìm theo InvoiceNumber. Với ngân sách, tìm theo BudgetMonth. Các ca chạy theo vai trò lần lượt trong Training.
+Khi tái lập dữ liệu, thực hiện TC-00 trên V0, sau đó nạp cấu hình Git để nhập TC-01 → TC-05 trên infobase làm việc. Khi kiểm bản dùng viết báo cáo, phục hồi v2.1 có sẵn bộ chuẩn. Dùng một bản sao riêng để chạy các ca TC-06–09 có thay đổi dữ liệu. Mã TB/PB/US/BP là nhãn kiểm. Với hóa đơn, tìm theo InvoiceNumber. Với ngân sách, tìm theo BudgetMonth. Các ca chạy theo vai trò lần lượt trong Training.
 
 ### TC-00 — Phục hồi V0 và kiểm nền
 
 - **Người chạy:** TV1 cùng TV5, vào Designer để phục hồi, kiểm cấu hình và mở Enterprise bằng Admin.
 - **Đầu vào:** V0 Root và infobase riêng mới. Ghi tên bản sao và ngày kiểm.
 - **Mong đợi:** CheckConfig không báo lỗi. 3 Catalog, 4 Document và 4 register đều có 0 bản ghi. Có Admin, Accountant, Director, EngineerA/B/C và PMA/B/C. Ghi ảnh hoặc nhật ký trước khi nạp.
-- **Trạng thái:** đã xác minh phục hồi V0, kiểm đếm 11 đối tượng và đối chiếu metadata/mã với v3 PB-01. Các bước nạp nghiệp vụ bên dưới dành cho infobase làm việc của đội.
+- **Kết quả mốc V0:** đã xác minh phục hồi, CheckConfig, 9 tài khoản mẫu và 11 đối tượng nghiệp vụ trống. Xem [phiếu TC-00](../qa/evidence/TC-00/tv1/ket-qua.md).
 
 ### TC-01 — Nạp danh mục và phân công
 
-- **Người chạy:** Admin, TV1 thực hiện hoặc giám sát. Nhập theo bảng.
+- **Người chạy:** Admin, TV1 thực hiện hoặc giám sát. Mở **Usage Tracking** cho Projects và Services, **Billing and Allocation** cho Vendors và **Project Budgeting → Project Assignments** cho phân công.
 
 | Projects | Vendors | Services |
 |---|---|---|
@@ -121,6 +126,8 @@ Tạo tám dòng **ProjectAssignments**. Gán EngineerA → A, EngineerB → B, 
 
 ### TC-02 — Nạp năm phiếu số đo
 
+Mở **Usage Tracking → Usage Submissions** bằng tài khoản kỹ sư hoặc PM theo bảng.
+
 | Nhãn | Kỹ sư / người xử lý | Dự án, tháng, dịch vụ | Số đo và mã bảng | Trạng thái sau ca |
 |---|---|---|---|---|
 | US-01 | EngineerA / PMA | A, 11/2026, S001 | 70 giờ, CLOUD-2026-11 | Confirmed |
@@ -132,6 +139,8 @@ Tạo tám dòng **ProjectAssignments**. Gán EngineerA → A, EngineerB → B, 
 Lưu nháp trước khi gửi. Đăng xuất kỹ sư, đăng nhập PM để xác nhận/trả lại. **Mong đợi:** 5 phiếu, hai phiếu Cloud tháng 11 chọn được trong nghiệp vụ phân bổ. Mỗi phiếu Confirmed hoặc Returned có 2 dòng Transitions. Submitted có 1 dòng và Draft có 0 dòng.
 
 ### TC-03 — Nạp và ghi sổ năm hóa đơn
+
+Accountant mở **Billing and Allocation → Technology Bills**.
 
 | Nhãn | Ngày chứng từ | Kỳ dịch vụ | Nhà cung cấp, số hóa đơn | Dịch vụ, tiền VND | Tiêu thức |
 |---|---|---|---|---|---|
@@ -145,7 +154,7 @@ Lưu nháp trước khi gửi. Đăng xuất kỹ sư, đăng nhập PM để x�
 
 ### TC-04 — Nạp đề xuất, phê duyệt và ghi hạn mức
 
-Tạo **25 BudgetProposals** theo ma trận. Mỗi ô là một đề xuất riêng. PMA lập A, PMB lập B, PMC lập C/D/E. Căn cứ nhập theo mẫu “Hạn mức dịch vụ công nghệ dự án [mã] tháng [kỳ]”. PM gửi, Director duyệt. Director sau đó tạo 5 ProjectBudgets, mỗi phiếu gồm 5 dòng SourceProposal đúng tháng.
+Trong **Project Budgeting → Budget Proposals**, tạo **25 BudgetProposals** theo ma trận. Mỗi ô là một đề xuất riêng. PMA lập A, PMB lập B, PMC lập C/D/E. Căn cứ nhập theo mẫu “Hạn mức dịch vụ công nghệ dự án [mã] tháng [kỳ]”. PM gửi, Director duyệt. Director sau đó mở **Project Budgeting → Project Budgets** và tạo 5 ProjectBudgets, mỗi phiếu gồm 5 dòng SourceProposal đúng tháng.
 
 | Phiếu tháng | BudgetMonth | A | B | C | D | E |
 |---|---|---:|---:|---:|---:|---:|
@@ -169,20 +178,22 @@ Ba mẫu đề xuất sau bổ sung nếu cần trình diễn trạng thái ch�
 
 | Báo cáo, tài khoản | Kỳ và kết quả mong đợi |
 |---|---|
-| BillReconciliations, Accountant | 10–11/2026, 5 hóa đơn. Tổng nguồn và phân bổ cùng 14,4 triệu, chênh lệch 0. |
-| ProjectBudgetComparisons, Director | 08–12/2026, 25 dòng tháng–dự án. Hạn mức 72,5 triệu, thực tế 14,4 triệu, còn lại 58,1 triệu. |
-| ProjectBudgetComparisons, PMA | 11/2026, dự án A có 9 triệu trên 8,5 triệu, vượt 500.000 VND. Dự án B nằm ngoài phạm vi. |
-| ProjectBudgetComparisons, PMB | 11/2026, dự án B có 3 triệu trên 4 triệu, còn 1 triệu VND. Dự án A nằm ngoài phạm vi. |
+| **Billing and Allocation → Reports → Bill Reconciliations**, Accountant | 10–11/2026, 5 hóa đơn. Tổng nguồn và phân bổ cùng 14,4 triệu, chênh lệch 0. |
+| **Project Budgeting → Reports → Project Budget Comparisons**, Director | 08–12/2026, 25 dòng tháng–dự án. Hạn mức 72,5 triệu, thực tế 14,4 triệu, còn lại 58,1 triệu. |
+| **Project Budgeting → Reports → Project Budget Comparisons**, PMA | 11/2026, dự án A có 9 triệu trên 8,5 triệu, vượt 500.000 VND. Dự án B nằm ngoài phạm vi. |
+| **Project Budgeting → Reports → Project Budget Comparisons**, PMB | 11/2026, dự án B có 3 triệu trên 4 triệu, còn 1 triệu VND. Dự án A nằm ngoài phạm vi. |
 
 Đối chiếu Catalog 5/5/5, Document 5 hóa đơn + 5 ngân sách + 5 số đo + 25 đề xuất (28 nếu nạp thêm ba mẫu tùy chọn), ProjectCosts = 6, ApprovedBudgets = 25, ProjectAssignments = 8. HistoricalSourceDocuments ở 0 trên luồng tạo mới từ V0. Register này dành cho dữ liệu chuyển phiên bản. Nếu BTC áp chỉ tiêu tối thiểu 5 dòng cho cả register chuyển tiếp nội bộ, TV5 xác nhận cách tính với BTC trước khi khóa hồ sơ.
 
 ### TC-06 — PB-01 thiếu dự án B
 
+Accountant thao tác với TB004 trong **Billing and Allocation → Technology Bills** trên bản sao kiểm thử.
+
 - **Tiền điều kiện:** Bản sao sau TC-05, đăng nhập Accountant. TB004 đã ghi sổ, hai phiếu 70/30 giờ ở Confirmed.
 - **Thao tác:** Hủy ghi sổ TB004. Giữ bảng đo CLOUD-2026-11 và phiếu B ở Confirmed. Bỏ dòng SourceUsage của B trên hóa đơn. Thử ghi sổ trực tiếp trước khi xem trước. Sau đó bấm Xem trước.
 - **Mong đợi:** Hệ thống báo “Dòng 1: thiếu dự án B trong bảng đo CLOUD-2026-11.” TB004 nháp, không ra dòng xem trước, 0 phát sinh của TB004 và 4 phát sinh toàn hệ thống.
 - **Hồi quy:** Chọn lại A/B đầy đủ, xem trước và ghi sổ. A = 7 triệu, B = 3 triệu. Ghi lại vẫn có đúng 2 phát sinh TB004, tổng 6 phát sinh. TB005 vẫn 2 triệu cho A. Đổi mã bảng đo sang mã không tồn tại trên bản sao và kiểm từ chối xem trước.
-- **Bằng chứng đối chứng:** ca này đã đạt trên v3 sửa PB-01 có dữ liệu. Đợt nạp lại từ V0 ghi bằng chứng riêng sau khi hoàn thành TC-05.
+- **Kết quả hồi quy:** đã đạt kiểm kỹ thuật trên v2.1 trước icon. Xem [TC-06 trong sổ kiểm thử](../qa/test-results.md). TV5 kiểm lại trên bản sao của v2.1 có icon.
 
 ### TC-07 — Quyền và vòng đời
 
@@ -198,7 +209,7 @@ EngineerA thử chọn dự án B hoặc mở phiếu của EngineerB. PMA thử
 
 - **Làm tròn:** trên bản sao, dùng tháng thử độc lập. Tạo ba phiếu đã xác nhận cho A/B/C cùng một mã bảng đo và cùng số đo 1. Tạo hóa đơn thử 100 VND, xem trước. Kỳ vọng A/B/C = 34/33/33 VND.
 - **Hủy và ghi lại:** thử TB004 và PB004 trên bản sao. Hủy TB004 làm chi phí giảm đúng 10 triệu, ghi lại phục hồi 2 dòng. Hủy PB004 chỉ xóa 5 hạn mức tháng 11. Ghi lại khôi phục đủ 25 hạn mức.
-- **Chốt:** TV1 xuất .dt từ infobase chứa bộ chuẩn TC-01–05. TV5 phục hồi vào infobase độc lập, đối chiếu số đếm, chạy hai báo cáo và kiểm lại quyền cùng PB-01 trước khi hoàn thiện PDF.
+- **Chốt:** TV5 nhận riêng tệp `HelloWorld_v2.1.dt`, phục hồi vào infobase độc lập và đối chiếu số đếm. Chạy hai báo cáo trên bản dùng viết PDF. Kiểm quyền và PB-01 trên bản sao riêng, rồi cập nhật [sổ TC-00–09](../qa/test-results.md).
 
 ## 4. Mẫu ghi kết quả và bàn giao
 
