@@ -10,8 +10,8 @@
 | Nền tảng | 1C:Enterprise Training `8.3.25.1560`. |
 | SHA-256 của .dt | `4F836F9AC93AD1793D0FC76E28529DB26F0A04ACC86CAB27901BDEC538E1E5B5` |
 | Cấu hình trên GitHub | [Commit `7d48756`](https://github.com/ndtchumoa/Project-Cost-Control/commit/7d487569e613645578f7b72018bff44d8cdd4490) chứa ba phân hệ, icon và quyền tương ứng. |
-| PDF báo cáo | **Project Cost Control**, bản PDF cuối biên dịch trên Prism ngày 15/12/2026, 45 trang. Hai báo cáo được đối chiếu ở trang in 22–27, tương ứng trang 23–28 của tệp PDF. Hình 5.3 ở trang in 26, tương ứng trang 27 của tệp PDF. [Tải PDF](../../report/Project-Cost-Control-v2.1.pdf) · [Mã nguồn LaTeX](../../report/README.md). TV1 chia sẻ riêng tệp `.dt`. |
-| SHA-256 của PDF cuối | `A49A8148670CBA0ACE34D0DC95FB0698BB78D656F52065B5A1CA934CD7E761E2` |
+| PDF báo cáo | **Project Cost Control**, bản PDF biên dịch bằng XeLaTeX ngày 15/12/2026 sau khi hiệu chỉnh phông chữ và bố cục, 45 trang. Hai báo cáo được đối chiếu ở trang in 22–27, tương ứng trang 23–28 của tệp PDF. Hình 5.3 ở trang in 26, tương ứng trang 27 của tệp PDF. [Tải PDF](../../report/Project-Cost-Control-v2.1.pdf) · [Mã nguồn LaTeX](../../report/README.md). TV1 chia sẻ riêng tệp `.dt`. |
+| SHA-256 của PDF cuối | `E5FFFE8EEB6DD18D66BF55ED0890CE2F9BC361B8022552E9D2C7915493541E62` |
 | Xác nhận nộp | TV5 điền ngày giờ, người nộp, tên hai tệp và mã xác nhận của BTC khi có. |
 
 ## Số liệu đối chiếu

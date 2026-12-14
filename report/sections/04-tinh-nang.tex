@@ -6,7 +6,7 @@ Phiên bản \texttt{v2.1} tổ chức giao diện theo ba phân hệ nghiệp v
 \caption[Vai trò, thao tác và đầu ra theo phân hệ]{Ánh xạ năm vai trò qua phân hệ \texttt{v2.1}, thao tác chính và đầu ra kiểm chứng.}
 \label{tab:role-subsystem-map}
 \small
-\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.1cm}@{}}
 \toprule
 \textbf{Vai trò} & \textbf{Phân hệ \texttt{v2.1}} & \textbf{Thao tác chính} & \textbf{Đầu ra \& mã kiểm chứng} \\
 \midrule
@@ -43,7 +43,7 @@ Khi mở \texttt{TB004} với đủ hai nguồn \texttt{US-01} và \texttt{US-02
 \end{figure}
 
 \section{Project Budgeting}\label{sec:feat-budgeting}
-Phân hệ \textit{Project Budgeting} tập trung toàn bộ vòng đời ngân sách từ đề xuất (\texttt{BudgetProposals}), phê duyệt và ghi sổ hạn mức tháng (\texttt{ProjectBudgets}) đến báo cáo điều hành \textit{Project Budget Comparisons}. \texttt{ProjectManager} chỉ lập và gửi đề xuất trong phạm vi dự án phụ trách; \texttt{Director} phê duyệt hoặc trả lại đề xuất, sau đó lập và ghi sổ các phiếu tháng \texttt{PB001}--\texttt{PB005} vào \texttt{ApprovedBudgets} (\texttt{TC-04}, \texttt{TC-05}).
+Phân hệ \textit{Project Budgeting} quản lý ngân sách từ đề xuất (\texttt{BudgetProposals}), phê duyệt và ghi sổ hạn mức tháng (\texttt{ProjectBudgets}) đến báo cáo điều hành \textit{Project Budget Comparisons}. \texttt{ProjectManager} chỉ lập và gửi đề xuất trong phạm vi dự án phụ trách; \texttt{Director} phê duyệt hoặc trả lại đề xuất, sau đó lập và ghi sổ các phiếu tháng \texttt{PB001}--\texttt{PB005} vào \texttt{ApprovedBudgets} (\texttt{TC-04}, \texttt{TC-05}).
 
 Đáng chú ý, tài khoản \texttt{Admin} truy cập thanh ba biểu tượng phân hệ đầy đủ và mở trực tiếp \textit{Project Assignments} ngay trong phân hệ \textit{Project Budgeting} để quản trị ma trận phân công dự án--vai trò (\texttt{TC-01}). Thao tác ghi sổ \texttt{PB004} (tháng 11/2026) là cột mốc kích hoạt hạn mức chính thức cho cả năm dự án trên báo cáo so sánh ngân sách.
 

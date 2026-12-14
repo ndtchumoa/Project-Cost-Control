@@ -2,7 +2,7 @@
 
 [Đọc bản PDF đã chốt](Project-Cost-Control-v2.1.pdf) · [Kiểm tra SHA-256 và hồ sơ bàn giao](../docs/submission/index.md)
 
-Bản PDF 45 trang được xuất từ Prism ngày 15/12/2026. Chương 5 trình bày hai báo cáo ở trang 23–28 của tệp PDF. Chương 7 và Phụ lục A liên kết kết quả TC-00 đến TC-09 với minh chứng.
+Bản PDF 45 trang được biên dịch bằng XeLaTeX (TeX Live 2026) ngày 15/12/2026 từ nguồn Prism đã hiệu chỉnh. Phông chữ đậm cho mã định danh dùng tệp `lmmonolt10-bold.otf` trong bộ Latin Modern. Chương 5 trình bày hai báo cáo ở trang 23–28 của tệp PDF. Chương 7 và Phụ lục A liên kết kết quả TC-00 đến TC-09 với minh chứng.
 
 ## Chỉnh sửa và biên dịch
 

@@ -45,6 +45,7 @@ PASS TC-09 A=34; B=33; C=33; total=100; 3 records
 ## Đối chiếu PDF ngày 15/12/2026
 
 - Bản đối chiếu là PDF thuyết minh **Project Cost Control** biên dịch trên Prism với mục lục màu đen, 45 trang A4. SHA-256 của PDF `A49A8148670CBA0ACE34D0DC95FB0698BB78D656F52065B5A1CA934CD7E761E2`.
+- Bản PDF hiệu chỉnh bằng XeLaTeX ngày 15/12/2026 có SHA-256 `E5FFFE8EEB6DD18D66BF55ED0890CE2F9BC361B8022552E9D2C7915493541E62`. Bản này giữ nguyên 45 trang A4 và vị trí các báo cáo trong bảng dưới. Đã kiểm tra lại PDF sau khi sửa phông chữ và độ rộng cột. Không chạy lại nghiệp vụ 1C trong lần hiệu chỉnh này.
 - Đã tính lại SHA-256 của `HelloWorld_v2.1.dt` và xác nhận khớp mã ở đầu phiếu. Đối chiếu với log kết xuất DCS trước khi sửa dữ liệu thử, từ infobase phục hồi riêng trên 1C Training 8.3.25.1560. Log phục hồi và `CheckConfig` đều thành công.
 - Trang in là số ở chân trang. Số trang của tệp PDF tính từ trang bìa là trang 1.
 
