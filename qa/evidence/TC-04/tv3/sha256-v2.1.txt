@@ -1,0 +1,10 @@
+TV3 | 14/12/2026 | Kiểm tra trước phục hồi
+Tệp: HelloWorld_v2.1.dt
+Kích thước: 192246 byte
+Lệnh: Get-FileHash -Algorithm SHA256 -LiteralPath HelloWorld_v2.1.dt
+SHA-256 thực tế: 4F836F9AC93AD1793D0FC76E28529DB26F0A04ACC86CAB27901BDEC538E1E5B5
+Hồ sơ: docs/submission/index.md (main fbeef1b)
+Kết luận: Khớp SHA-256 trước phục hồi.
+Base | Training 8.3.25.1445
+RestoreIB: Infobase successfully restored
+CheckConfig -Server -ThinClient -ExtendedModulesCheck: No errors found
