@@ -8,7 +8,7 @@
 | Infobase | `Hackathon2026_round2_test_v1` được cập nhật quyền. Ca kỹ thuật chạy trên bản chẩn đoán tách từ chính infobase này với cùng thay đổi quyền. |
 | Tài khoản, chứng từ | `Accountant`, TB004 số `000000004`, InvoiceNumber `CL-1126`, kỳ `01/11/2026`, Cloud `CLOUD-2026-11`, tiền nguồn **10.000.000 VND**. |
 | Thay đổi kiểm thử | Bật `InteractiveChangeOfPosted` cho `Accountant` trên `Document.TechnologyBills`. Kiểm quyền lúc chạy trả **Yes**. |
-| Kết luận | **Đạt kiểm kỹ thuật trên bản sao đã sửa quyền**. TV5 kiểm độc lập các nút trên giao diện trước khi chốt hồ sơ. |
+| Kết luận | **Đạt kiểm kỹ thuật trên bản sao đã sửa quyền**. TV1 đã chạy lại trên giao diện và bổ sung bằng chứng. TV5 kiểm độc lập trước khi chốt hồ sơ. |
 
 ## Quan sát trên v1 phát hành
 
@@ -28,3 +28,18 @@ TB004 đã ghi sổ và báo cáo cho thấy đã phân bổ **10.000.000 VND**.
 **Phương pháp:** 1C:Enterprise chạy phiên `Accountant` trên bản chẩn đoán. Bộ kiểm gọi API ghi/hủy ghi sổ và handler **Xem trước phân bổ** của form, sau đó đối chiếu các dòng `ProjectCosts`. Đây là bằng chứng log của lần chạy kỹ thuật. TV5 dùng bản `_test_v1` đã cập nhật để kiểm lại thao tác trên menu, lưu ảnh với tài khoản và số chứng từ hiển thị rõ.
 
 **Bằng chứng:** [Trích log quyền và kết quả TC-06](trich-log-tc-06.txt).
+
+## Kiểm trên giao diện bằng Accountant
+
+Phiên kiểm dùng TB004 số `000000004`, hóa đơn `CL-1126`, trên bản sao đã sửa quyền. Giữ kết quả kiểm kỹ thuật ở bảng trên và đối chiếu riêng các thao tác thực hiện trên giao diện dưới đây.
+
+| Bước | Kết quả quan sát | Minh chứng |
+|---|---|---|
+| Hủy ghi sổ | Dòng TB004 mất dấu tích xanh trong khi các hóa đơn khác vẫn đã ghi sổ. | [Danh sách sau khi hủy ghi sổ](01-tb004-huy-ghi-so.png) |
+| Bỏ nguồn B | Bảng số đo của TB004 chỉ còn A, 70 giờ. Dòng Cloud 10.000.000 VND vẫn dùng mã `CLOUD-2026-11`. | [TB004 sau khi bỏ dòng B](02-tb004-chi-con-nguon-a.png) |
+| Thử Post trực tiếp | 1C báo “Dòng 1: thiếu dự án B trong bảng đo CLOUD-2026-11.” | [Thông báo chặn ghi sổ](03-tb004-thieu-b-bi-chan-post.png) |
+| Chọn lại B, xem trước | Nguồn B số `000000004`, 30 giờ. Bảng xem trước chia A **7.000.000**, B **3.000.000 VND**, chênh lệch **0**. | [Xem trước phân bổ đủ A/B](04-tb004-xem-truoc-du-ab.png) |
+| Ghi sổ sau khi khôi phục | TB004 có lại dấu tích xanh trong danh sách. | [Danh sách sau khi ghi sổ](05-tb004-ghi-so-thanh-cong.png) |
+| Post lại và kiểm `ProjectCosts` | Theo xác nhận của TV1, lọc theo TB004 sau lần Post lại vẫn có đúng **2 dòng**, A **7.000.000** và B **3.000.000 VND**. Kết quả khớp trích log kiểm kỹ thuật. | [Trích log ghi sổ lại](trich-log-tc-06.txt). Chưa có ảnh register sau lần Post lại. |
+
+**Bàn giao TV5:** dùng các ảnh trên để kiểm lại đường thao tác của `Accountant`. Khi kiểm độc lập, chụp `ProjectCosts` với bộ lọc `Recorder = TB004 (000000004)` sau lần Post lại để bổ sung bằng chứng đếm dòng trên giao diện.
