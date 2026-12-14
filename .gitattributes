@@ -4,3 +4,20 @@
 *.sh  text eol=lf
 # Giữ nguyên byte của file xuất từ Designer (BOM, xuống dòng) để nạp lại không bị lỗi
 src/** -text
+
+# Loại bỏ hoàn toàn thư mục báo cáo, tài liệu và file TeX khỏi thống kê ngôn ngữ
+report/** linguist-documentation linguist-detectable=false
+docs/ linguist-documentation
+docs/** linguist-documentation
+qa/ linguist-documentation
+qa/** linguist-documentation
+*.tex linguist-documentation linguist-detectable=false
+*.cls linguist-documentation
+*.sty linguist-documentation
+
+# Bỏ qua các file script để repo hiển thị 100% là 1C Enterprise
+*.cmd linguist-vendored
+*.ps1 linguist-vendored
+*.sh  linguist-vendored
+scripts/ linguist-vendored
+scripts/** linguist-vendored
