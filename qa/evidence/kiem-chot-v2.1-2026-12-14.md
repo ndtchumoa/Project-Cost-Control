@@ -44,14 +44,14 @@ PASS TC-09 A=34; B=33; C=33; total=100; 3 records
 
 ## Đối chiếu PDF ngày 15/12/2026
 
-- Bản đối chiếu là PDF thuyết minh **Project Cost Control** biên dịch trên Prism sau khi sửa Hình 5.3 và nhãn Phụ lục A–C trong mục lục, 45 trang A4. SHA-256 của PDF `AFCE3D676A5A097313FBBFF7B53A18865F18F3E2EC88699593A92A815600F7C7`.
+- Bản đối chiếu là PDF thuyết minh **Project Cost Control** biên dịch trên Prism sau khi đồng bộ định dạng mục lục, chương và phụ lục theo mẫu báo cáo CSDL, 47 trang A4. SHA-256 của PDF `EAB49BF4D7C7AB6739D214D4B99E03927643284C806232DCC1CB3161BCC8C19A`.
 - Đã tính lại SHA-256 của `HelloWorld_v2.1.dt` và xác nhận khớp mã ở đầu phiếu. Đối chiếu với log kết xuất DCS trước khi sửa dữ liệu thử, từ infobase phục hồi riêng trên 1C Training 8.3.25.1560. Log phục hồi và `CheckConfig` đều thành công.
 - Trang in là số ở chân trang. Số trang của tệp PDF tính từ trang bìa là trang 1.
 
 | Báo cáo và bộ lọc | Trang in / trang tệp PDF | Thực tế trên infobase phục hồi và đối chiếu PDF | Kết quả |
 | --- | --- | --- | --- |
-| Bill Reconciliations · Accountant · 10–11/2026 | **17–19 / 23–25**, Bảng 5.1–5.2 và Hình 5.1 | 5 hóa đơn API-1026, LT-1026, GS-1026, CL-1126 và IDE-1126 tương ứng 1.000.000, 800.000, 600.000, 10.000.000 và 2.000.000 VND. Cộng tháng 10 là 2.400.000 VND, tháng 11 là 12.000.000 VND. Nguồn và phân bổ đều 14.400.000 VND, chênh lệch 0. | **Khớp** |
-| Project Budget Comparisons · Director · 08–12/2026 | **17–18, 20 / 23–24, 26**, Bảng 5.1, Mục 5.2 và Hình 5.2 | 25 dòng dữ liệu trên infobase. Dòng tổng trong ảnh và phần thuyết minh khớp hạn mức 72.500.000 VND, thực tế 14.400.000 VND, còn lại 58.100.000 VND. | **Khớp** |
-| Project Budget Comparisons · PMA và PMB · 11/2026 | **20–22 / 26–28**, Mục 5.3, Hình 5.3 và Bảng 5.3 | DCS trả về một dòng mỗi tài khoản. PMA chỉ thấy A, hạn mức/thực tế/còn lại 8.500.000/9.000.000/−500.000 VND. PMB chỉ thấy B, 4.000.000/3.000.000/+1.000.000 VND. Phần thuyết minh và Bảng 5.3 khớp kết xuất DCS. Hình 5.3 ở trang in 21 (trang 27 của PDF) hiển thị đủ tài khoản, bộ lọc, dòng dự án và dòng tổng cho cả PMA và PMB. | **Khớp** |
+| Bill Reconciliations · Accountant · 10–11/2026 | **23–25 / 24–26**, Bảng 5.1–5.2 và Hình 5.1 | 5 hóa đơn API-1026, LT-1026, GS-1026, CL-1126 và IDE-1126 tương ứng 1.000.000, 800.000, 600.000, 10.000.000 và 2.000.000 VND. Cộng tháng 10 là 2.400.000 VND, tháng 11 là 12.000.000 VND. Nguồn và phân bổ đều 14.400.000 VND, chênh lệch 0. | **Khớp** |
+| Project Budget Comparisons · Director · 08–12/2026 | **23–24, 26 / 24–25, 27**, Bảng 5.1, Mục 5.2 và Hình 5.2 | 25 dòng dữ liệu trên infobase. Dòng tổng trong ảnh và phần thuyết minh khớp hạn mức 72.500.000 VND, thực tế 14.400.000 VND, còn lại 58.100.000 VND. | **Khớp** |
+| Project Budget Comparisons · PMA và PMB · 11/2026 | **26–28 / 27–29**, Mục 5.3, Hình 5.3 và Bảng 5.3 | DCS trả về một dòng mỗi tài khoản. PMA chỉ thấy A, hạn mức/thực tế/còn lại 8.500.000/9.000.000/−500.000 VND. PMB chỉ thấy B, 4.000.000/3.000.000/+1.000.000 VND. Phần thuyết minh và Bảng 5.3 khớp kết xuất DCS. Hình 5.3 ở trang in 27 (trang 28 của PDF) hiển thị đủ tài khoản, bộ lọc, dòng dự án và dòng tổng cho cả PMA và PMB. | **Khớp** |
 
 **Kết luận TC-09 ngày 15/12/2026: Đạt, đã đóng.** Kết quả này xác nhận đối chiếu kỹ thuật với bản PDF nêu trên. Thông tin nộp và biên nhận của BTC ghi trong [hồ sơ bàn giao](../../docs/submission/index.md).
