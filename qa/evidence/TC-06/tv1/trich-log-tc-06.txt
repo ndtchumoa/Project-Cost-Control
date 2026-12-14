@@ -1,0 +1,21 @@
+# TC-06 / PB-01 | 14/12/2026
+[Designer: _test_v1 after UpdateDBCfg]
+Document.TechnologyBills / Accountant / InteractiveChangeOfPosted=true
+verify-config export result=0
+
+[1C Enterprise: Accountant, diagnostic copy]
+Account=Accountant
+InteractiveChangeOfPosted=Yes
+TB004 document number=000000004
+00 BASELINE: posted=Yes; bill rows=2; total rows=6; amounts=A=7000000, B=3000000
+00 UNPOST: posted=No; bill rows=0; total rows=4; amounts=
+Dòng 1: thiếu dự án B trong bảng đo CLOUD-2026-11.
+01 posted=No; bill rows=0; total rows=4; amounts=
+02 PREVIEW missing-B: rows=0; error=Dòng 1: thiếu dự án B trong bảng đo CLOUD-2026-11.
+03 PREVIEW full: project=Cổng bảo hành; amount=7000000
+03 PREVIEW full: project=Điều phối giao hàng; amount=3000000
+03 PREVIEW total=10000000; difference=0
+04 POST restored: posted=Yes; bill rows=2; total rows=6; amounts=A=7000000, B=3000000
+04 REPOST: posted=Yes; bill rows=2; total rows=6; amounts=A=7000000, B=3000000; TB005=2000000 for A
+05 PREVIEW invalid code: rows=0; error=Dòng 1: không có phiếu số đo đã xác nhận cho bảng đo CLOUD-INVALID.
+PASS TC-06
