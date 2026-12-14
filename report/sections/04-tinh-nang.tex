@@ -1,0 +1,63 @@
+\mucchinh{Các tính năng của giải pháp}\label{ch:tinh-nang}
+Phiên bản \texttt{v2.1} tổ chức giao diện theo ba phân hệ nghiệp vụ trực quan có biểu tượng riêng (\textit{Usage Tracking}, \textit{Billing and Allocation} và \textit{Project Budgeting}), giúp từng vai trò truy cập đúng chức năng được phân công và tái hiện đầy đủ các ca kiểm thử trên tệp dự thi \texttt{HelloWorld\_v2.1.dt} (Bảng~\ref{tab:tc-matrix}). Bảng~\ref{tab:role-subsystem-map} tổng hợp ánh xạ năm vai trò qua phân hệ, thao tác và đầu ra.
+
+\begin{table}[htbp]
+\centering
+\caption[Vai trò, thao tác và đầu ra theo phân hệ]{Ánh xạ năm vai trò qua phân hệ \texttt{v2.1}, thao tác chính và đầu ra kiểm chứng.}
+\label{tab:role-subsystem-map}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+\textbf{Vai trò} & \textbf{Phân hệ \texttt{v2.1}} & \textbf{Thao tác chính} & \textbf{Đầu ra \& mã kiểm chứng} \\
+\midrule
+\texttt{Admin} & Cả 3 phân hệ (\texttt{Project Assignments} trong \texttt{Project Budgeting}) & Quản trị danh mục, tài khoản và phân công dự án--vai trò & \texttt{Projects}, \texttt{Vendors}, \texttt{Services}, \texttt{ProjectAssignments} (\texttt{TC-00}, \texttt{TC-01}) \\
+\texttt{Technical\allowbreak{}Employee} & \texttt{Usage Tracking} & Tạo, sửa phiếu \texttt{Draft}/\texttt{Returned} và gửi duyệt số đo & \texttt{UsageSubmissions} thuộc dự án được gán (\texttt{TC-02}, \texttt{TC-07}) \\
+\texttt{Project\allowbreak{}Manager} & \texttt{Usage Tracking}; \texttt{Project Budgeting} & Xác nhận/trả lại số đo; lập và gửi đề xuất ngân sách & \texttt{UsageSubmissions} (\texttt{Confirmed}/\texttt{Returned}), \texttt{BudgetProposals} (\texttt{TC-02}, \texttt{TC-04}, \texttt{TC-07}) \\
+\texttt{Accountant} & \texttt{Billing and Allocation}; \texttt{Project Budgeting} & Lập hóa đơn \texttt{Direct}/\texttt{ByUsage}, xem trước phân bổ, ghi sổ & \texttt{ProjectCosts}, báo cáo \texttt{Bill Reconciliations} (\texttt{TC-03}, \texttt{TC-06}, \texttt{TC-07}) \\
+\texttt{Director} & \texttt{Project Budgeting}; \texttt{Billing and Allocation} & Duyệt/trả lại đề xuất, ghi sổ \texttt{ProjectBudgets}; xem hóa đơn \& báo cáo & \texttt{ApprovedBudgets}, báo cáo \texttt{Project Budget Comparisons} (\texttt{TC-04}, \texttt{TC-05}, \texttt{TC-07}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Usage Tracking}\label{sec:feat-usage}
+Phân hệ \textit{Usage Tracking} phục vụ ghi nhận và kiểm duyệt sản lượng sử dụng công nghệ theo từng dự án, dịch vụ và kỳ \texttt{ServiceMonth}. Kỹ sư (\texttt{EngineerA/B/C}) chỉ tạo và chỉnh sửa được các phiếu \texttt{UsageSubmissions} ở trạng thái \texttt{Draft} hoặc \texttt{Returned} thuộc dự án mình tham gia; sau khi gửi (\texttt{Submitted}), phiếu được chuyển tới PM phụ trách dự án đó.
+
+PM (\texttt{PMA/B/C}) mở danh sách phiếu trong phạm vi dự án được phân công qua \texttt{ProjectAssignments} để xác nhận (\texttt{Confirmed}) hoặc trả lại kèm lý do (\texttt{Returned}, ghi vết vào \texttt{Transitions}). Cơ chế này bảo đảm tách bạch phạm vi dữ liệu giữa các dự án (\texttt{TC-02}, \texttt{TC-07}) trước khi số đo được chuyển sang phân hệ kế toán.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 65 0 0,clip]{figures/minh-chung-v21-sach/no-pointer-usage.png}
+\caption[Phiếu số đo Cloud đã xác nhận]{PMA mở phiếu số đo Cloud tháng 11/2026 của dự án Cổng bảo hành. Phiếu ở trạng thái \texttt{Confirmed}, ghi nhận 70 giờ máy (v2.1).}
+\label{fig:v21-usage}
+\end{figure}
+\section{Billing and Allocation}\label{sec:feat-billing}
+Phân hệ \textit{Billing and Allocation} là nơi \texttt{Accountant} tiếp nhận hóa đơn nhà cung cấp (\texttt{TechnologyBills}), lựa chọn phương pháp phân bổ (\texttt{Direct} hoặc \texttt{ByUsage}) và đối chiếu kết quả ghi sổ chi phí. Với dòng \texttt{ByUsage}, người dùng chỉ có thể chọn các dòng số đo \texttt{SourceUsage} đã đạt trạng thái \texttt{Confirmed} (gắn kèm \texttt{LineKey}), nhấn \textit{Xem trước phân bổ} để rà soát tỷ trọng và số tiền làm tròn nguyên đồng, rồi ghi sổ vào \texttt{ProjectCosts}.
+
+Khi mở \texttt{TB004} với đủ hai nguồn \texttt{US-01} và \texttt{US-02}, bảng xem trước hiển thị 7.000.000~VND cho Dự án~A và 3.000.000~VND cho Dự án~B (chênh lệch bằng~0). Khi thiếu nguồn Dự án~B (ca \texttt{PB-01}), máy chủ chặn ngay ở bước xem trước và ghi sổ; sau khi ghi sổ hợp lệ, số liệu được đối chiếu trực tiếp trên báo cáo \textit{Bill Reconciliations} (\texttt{TC-03}, \texttt{TC-06}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/minh-chung-v21-sach/no-pointer-preview.png}
+\caption[Xem trước phân bổ hóa đơn TB004]{Accountant xem trước phân bổ \texttt{TB004 / CL-1126} kỳ 11/2026 với hai nguồn đã xác nhận. Dự án A nhận 7.000.000 VND, B nhận 3.000.000 VND, chênh lệch 0 VND (v2.1).}
+\label{fig:v21-billing}
+\end{figure}
+
+\section{Project Budgeting}\label{sec:feat-budgeting}
+Phân hệ \textit{Project Budgeting} tập trung toàn bộ vòng đời ngân sách từ đề xuất (\texttt{BudgetProposals}), phê duyệt và ghi sổ hạn mức tháng (\texttt{ProjectBudgets}) đến báo cáo điều hành \textit{Project Budget Comparisons}. \texttt{ProjectManager} chỉ lập và gửi đề xuất trong phạm vi dự án phụ trách; \texttt{Director} phê duyệt hoặc trả lại đề xuất, sau đó lập và ghi sổ các phiếu tháng \texttt{PB001}--\texttt{PB005} vào \texttt{ApprovedBudgets} (\texttt{TC-04}, \texttt{TC-05}).
+
+Đáng chú ý, tài khoản \texttt{Admin} truy cập thanh ba biểu tượng phân hệ đầy đủ và mở trực tiếp \textit{Project Assignments} ngay trong phân hệ \textit{Project Budgeting} để quản trị ma trận phân công dự án--vai trò (\texttt{TC-01}). Thao tác ghi sổ \texttt{PB004} (tháng 11/2026) là cột mốc kích hoạt hạn mức chính thức cho cả năm dự án trên báo cáo so sánh ngân sách.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 65 0 0,clip]{figures/minh-chung-v21-sach/no-pointer-pb004.png}
+\caption[Phiếu ngân sách tháng PB004]{Director mở phiếu ngân sách \texttt{PB004} kỳ 11/2026 với năm dòng nguồn đề xuất (v2.1).}
+\label{fig:v21-budget}
+\end{figure}
+
+Hình~\ref{fig:v21-assignments} minh họa vị trí \textit{Project Assignments} trên thanh phân hệ của Admin.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 95 0 0,clip]{figures/minh-chung-v21-sach/no-pointer-assignments.png}
+\caption[Danh sách phân công dự án]{Admin mở \textit{Project Assignments} trong \textit{Project Budgeting}. Thanh điều hướng hiển thị đủ ba phân hệ và danh sách gồm tám phân công.}
+\label{fig:v21-assignments}
+\end{figure}

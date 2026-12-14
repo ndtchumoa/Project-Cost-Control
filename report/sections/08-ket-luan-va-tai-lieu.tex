@@ -1,0 +1,135 @@
+\mucchinh{Kết luận và hướng phát triển}
+Giải pháp \textit{Project Cost Control} phiên bản \texttt{v2.1} trên nền tảng \texttt{1C:Enterprise Training 8.3.25.1560} hỗ trợ kiểm soát chi phí công nghệ và ngân sách theo từng \textit{Dự án $\times$ Tháng dương lịch} cho doanh nghiệp phần mềm giả lập \textit{Hello, world!}. Hệ thống tổ chức quy trình khép kín qua ba phân hệ (\textit{Usage Tracking}, \textit{Billing and Allocation}, \textit{Project Budgeting}), kết hợp ba danh mục và một sổ phân công, bốn chứng từ tác nghiệp, hai thanh ghi chuẩn (\texttt{ProjectCosts} kiểu tích lũy và \texttt{ApprovedBudgets} kiểu thông tin định kỳ) cùng hai nhóm báo cáo DCS tác nghiệp và quản trị.
+
+Các kết quả kiểm chứng thực nghiệm đã trả lời trực tiếp cả ba vấn đề quản trị cốt lõi. Đối với \textbf{VĐ1}, cơ chế đối soát khóa \texttt{Mã bảng đo--Dịch vụ--Tháng} và tính toàn vẹn phân bổ đã chặn đứng tình huống bỏ sót Dự án~B trên hóa đơn \texttt{TB004} (\texttt{PB-01}, \texttt{TC-06}), bảo đảm toàn bộ năm hóa đơn đạt tổng nguồn và tổng phân bổ bằng nhau ở mức 14.400.000~VND với chênh lệch 0~VND. Đối với \textbf{VĐ2}, hệ thống tách bạch dứt khoát giữa bước duyệt đề xuất với bước ghi sổ phiếu ngân sách tháng \texttt{PB004} (\texttt{TC-04}, \texttt{TC-05}): toàn kỳ 08--12/2026 ghi nhận đúng 72.500.000~VND hạn mức, 14.400.000~VND thực tế và 58.100.000~VND còn lại; tháng 11/2026 chỉ rõ Dự án~A vượt 500.000~VND (truy nguyên về \texttt{TB004}, \texttt{TB005}, \texttt{PB004}) và Dự án~B còn 1.000.000~VND, đồng thời phân biệt chính xác trạng thái \textit{Chưa có ngân sách} với \textit{Hạn mức bằng 0}. Đối với \textbf{VĐ3}, kiến trúc phân quyền ba tầng cô lập chặt phạm vi dự án của \texttt{EngineerA/B/C} và \texttt{PMA/B/C}, giới hạn Kế toán chỉ đọc số đo \texttt{Confirmed}, chặn Giám đốc ghi sổ hóa đơn và lưu đầy đủ nhật ký trả lại chứng từ trong \texttt{Transitions} (\texttt{TC-07}).
+
+Những kết quả định lượng trên được kiểm chứng trên bộ dữ liệu mẫu kiểm soát \texttt{HelloWorld\_v2.1.dt} trong môi trường bản Training (một kết nối đồng thời), tạo nền tảng sẵn sàng cho việc mở rộng thực tế. Hướng phát triển tiếp theo gồm bổ sung cảnh báo sớm khi chi phí đạt ngưỡng 80\% hạn mức, theo dõi công nợ phải trả nhà cung cấp, hỗ trợ thêm tiêu thức phân bổ theo tỷ trọng cố định, tích hợp chi phí nhân sự và dự báo ngân sách theo tiến độ.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begin{thebibliography}{99}
+\bibitem{brief} Ban Tổ chức Hackathon 2026, \href{https://docs.google.com/document/d/1KfBYtSwaM75qpdfRWUxizBkujfEJ3VPYfFOwcPJCe2Y/edit?tab=t.ih0u11q1f3wt#heading=h.u4i5lsb1qot9}{``Đề thi vòng 2 -- Hackathon 2026,''} mục 3--5, 2026.
+\bibitem{metadata} 1C, \href{https://1c-dn.com/1c_enterprise/configuration_objects/}{``Configuration objects,''} \textit{1C:Enterprise Developer Network}.
+\bibitem{allocation} FinOps Foundation, \href{https://www.finops.org/framework/capabilities/allocation/}{\textit{Allocation}}, FinOps Framework.
+\bibitem{cooper1992} R. Cooper và R. S. Kaplan, \href{https://coin.wne.uw.edu.pl/~pmodzelewski/Activity\%20based\%20systems\%20measuring\%20the\%20cost\%20of\%20resource\%20usage.pdf}{“Activity-Based Systems: Measuring the Costs of Resource Usage,”} \textit{Accounting Horizons}, vol. 6, no. 3, pp. 1--13, 1992.
+\bibitem{li2014} S.-L. Li, \href{https://doi.org/10.1016/j.jairtraman.2013.12.018}{“The cost allocation approach of airport service activities,”} \textit{Journal of Air Transport Management}, vol. 38, pp. 48--53, 2014.
+\bibitem{budgeting} FinOps Foundation, \href{https://www.finops.org/framework/capabilities/budgeting/}{\textit{Budgeting}}, FinOps Framework.
+\bibitem{vanhoucke2019} M. Vanhoucke, \href{https://doi.org/10.1016/j.cie.2018.10.035}{“Tolerance limits for project control: An overview of different approaches,”} \textit{Computers \& Industrial Engineering}, vol. 127, pp. 467--479, 2019.
+\bibitem{batselier2015} J. Batselier và M. Vanhoucke, \href{https://doi.org/10.1061/(ASCE)CO.1943-7862.0001008}{“Empirical Evaluation of Earned Value Management Forecasting Accuracy for Time and Cost,”} \textit{Journal of Construction Engineering and Management}, vol. 141, no. 11, 2015, doi: 10.1061/(ASCE)CO.1943-7862.0001008.
+\bibitem{dcs} 1C, \href{https://1c-dn.com/1c_enterprise/data_composition_system/}{\textit{Data Composition System}}, 1C:Enterprise Developer Network.
+\bibitem{rbac} D. F. Ferraiolo và D. R. Kuhn, \href{https://www.nist.gov/publications/role-based-access-controls}{“Role-Based Access Controls,”} \textit{15th National Computer Security Conference}, Baltimore, Hoa Kỳ, 1992.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\renewcommand{\appendixname}{Phụ lục}
+\renewcommand{\ReportChapterName}{\appendixname}
+\chapter{Ma trận kiểm thử và minh chứng}
+\label{sec:phu-luc}
+\section{Kết quả kiểm thử TC-00--TC-09}
+Ma trận chi tiết trạng thái và mốc kiểm chứng của mười ca thử \texttt{TC-00}--\texttt{TC-09} được đối chiếu với Bảng~\ref{tab:kiem-thu-tong-hop} ở Chương~\ref{sec:ket-qua} và \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/test-results.md}{sổ kiểm thử nội bộ của nhóm}.
+
+Các lần kiểm lại trên bản sao v2.1 được minh họa ở Hình~\ref{fig:tc08-trung-hoa-don} đến Hình~\ref{fig:tc09-pb004}. Cột phụ trách ghi số thứ tự thành viên (TV). Các liên kết dẫn đến hồ sơ kiểm thử nội bộ.
+
+\begin{table}[htbp]
+\centering
+\caption[Ma trận ca kiểm thử và bằng chứng]{Ma trận mười ca kiểm thử \texttt{TC-00}--\texttt{TC-09} và đường dẫn bằng chứng}
+\label{tab:tc-matrix}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}p{.20\linewidth} l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Mã TC & TV & Mốc phiên bản & Kết quả & Minh chứng \\
+\midrule
+TC-00 & 1, 5 & V0 Root & Đạt mốc V0 & \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/TC-00/tv1/ket-qua.md}{Phiếu phục hồi V0} \\
+TC-01 & 1 & v2.1 & Đạt kỹ thuật & \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/kiem-chot-v2.1-2026-12-14.md}{Biên bản kiểm tra v2.1} \\
+TC-02 & 2 & v2.1 & Đạt kỹ thuật & \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/kiem-chot-v2.1-2026-12-14.md}{Biên bản kiểm tra v2.1} \\
+TC-03 & 2 & v2.1 & Đạt kỹ thuật & \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/kiem-chot-v2.1-2026-12-14.md}{Biên bản kiểm tra v2.1} \\
+TC-04 & 3 & v2.1 & Đạt & \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/kiem-chot-v2.1-2026-12-14.md}{Biên bản kiểm tra v2.1} \\
+TC-05 & 4 & v2.1 & Đạt & \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/kiem-chot-v2.1-2026-12-14.md}{Biên bản kiểm tra v2.1} \\
+TC-06 & 2, 5 & Bản sao v2.1 & Đạt & \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/TC-06/tv2/ket-qua.md}{Phiếu TV2}, \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/TC-06/tv5/ket-qua.md}{phiếu TV5} \\
+TC-07 & 5, 4 & Bản sao v2.1 & Đạt & \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/TC-07/tv5/ket-qua.md}{Phiếu phân quyền} \\
+TC-08 & 2, 3, 5 & Bản sao v2.1 & Đạt & \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/kiem-chot-v2.1-2026-12-14.md}{Biên bản kiểm tra v2.1} \\
+TC-09 & 1, 2, 3, 5 & Bản sao v2.1 & Đạt & \href{https://github.com/ndtchumoa/Project-Cost-Control/blob/main/qa/evidence/kiem-chot-v2.1-2026-12-14.md}{Biên bản kiểm tra v2.1} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Phục hồi dữ liệu và tái lập báo cáo}
+\section{Quy trình phục hồi bản nộp}
+\begin{enumerate}
+\item \textbf{Kiểm tra toàn vẹn tệp:} đối chiếu mã băm \texttt{SHA-256} của tệp \texttt{HelloWorld\_v2.1.dt} khớp giá trị:\\
+\texttt{4F836F9A\allowbreak{}C93AD179\allowbreak{}3D0FC76E\allowbreak{}28529DB2\allowbreak{}6F0A04AC\allowbreak{}C86CAB27\allowbreak{}901BDEC5\allowbreak{}38E1E5B5}.
+\item \textbf{Phục hồi và kiểm tra cấu hình:} tạo infobase trống trên \texttt{1C:Enterprise Training 8.3.25.1560}, mở \textit{Configurator} $\rightarrow$ \textit{Administration} $\rightarrow$ \textit{Restore IB}, chọn tệp \texttt{.dt} rồi chạy \textit{CheckConfig} (kỳ vọng: \textit{No errors found}).
+\item \textbf{Khởi chạy sạch bộ nhớ đệm:} mở chế độ \textit{1C:Enterprise} với tham số \texttt{/ClearCache} để nạp đầy đủ giao diện ba phân hệ có biểu tượng của bản \texttt{v2.1}.
+\item \textbf{Đăng nhập kiểm chứng:} đăng nhập không mật khẩu vào từng tài khoản tại Bảng~\ref{tab:accounts-b} và chạy hai báo cáo theo bộ lọc chuẩn tại Bảng~\ref{tab:filters-b}.
+\end{enumerate}
+
+\clearpage
+\section{Danh sách tài khoản mẫu}
+\begin{table}[htbp]
+\centering
+\caption[Danh sách tài khoản mẫu]{Danh mục chín tài khoản mẫu không mật khẩu trên tệp \texttt{HelloWorld\_v2.1.dt} (Mục~5.4)}
+\label{tab:accounts-b}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}p{.24\linewidth} >{\raggedright\arraybackslash}p{.24\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Tài khoản & Vai trò 1C & Phân hệ \texttt{v2.1} hiển thị & Phạm vi dự án \\
+\midrule
+\texttt{Admin} & \texttt{Administrator} & Cả 3 phân hệ & Toàn bộ \texttt{A--E} (quản trị phân công) \\
+\texttt{Accountant} & \texttt{Accountant} & Billing, Budgeting & Toàn bộ hóa đơn; chỉ đọc số đo \texttt{Confirmed} \\
+\texttt{Director} & \texttt{Director} & Budgeting, Billing & Toàn bộ đề xuất/ngân sách; chỉ xem hóa đơn \\
+\texttt{EngineerA} & \texttt{Technical\allowbreak{}Employee} & Usage Tracking & Chỉ Dự án~A (\textit{Cổng bảo hành}) \\
+\texttt{EngineerB} & \texttt{Technical\allowbreak{}Employee} & Usage Tracking & Chỉ Dự án~B (\textit{Điều phối giao hàng}) \\
+\texttt{EngineerC} & \texttt{Technical\allowbreak{}Employee} & Usage Tracking & Chỉ Dự án~C (\textit{Đặt lịch}) \\
+\texttt{PMA} & \texttt{Project\allowbreak{}Manager} & Usage, Budgeting & Chỉ Dự án~A \\
+\texttt{PMB} & \texttt{Project\allowbreak{}Manager} & Usage, Budgeting & Chỉ Dự án~B \\
+\texttt{PMC} & \texttt{Project\allowbreak{}Manager} & Usage, Budgeting & Ba dự án~C, D, E \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Bộ lọc tái lập hai báo cáo DCS}
+\begin{table}[htbp]
+\centering
+\caption[Bộ lọc tái lập hai báo cáo DCS]{Bộ lọc chuẩn để tái lập số liệu hai báo cáo ở Chương~5}
+\label{tab:filters-b}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}p{.24\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Báo cáo DCS & Tài khoản chạy & Bộ lọc kỳ & Kết quả chuẩn kỳ vọng \\
+\midrule
+\texttt{Bill Reconciliations} & \texttt{Accountant} & \texttt{01/10/2026 -- 01/11/2026} & 5 hóa đơn; Nguồn = Đã phân bổ = \texttt{14.400.000}, lệch \texttt{0~VND} \\
+\texttt{Project Budget Comparisons} & \texttt{Director} & \texttt{01/08/2026 -- 01/12/2026} & 25 dòng dự án--tháng; Hạn mức \texttt{72.500.000}, Thực tế \texttt{14.400.000}, Còn lại \texttt{58.100.000~VND} \\
+\texttt{Project Budget Comparisons} & \texttt{PMA} / \texttt{PMB} & \texttt{01/11/2026 -- 30/11/2026} & \texttt{PMA}: 1 dòng A (vượt \texttt{500.000}); \texttt{PMB}: 1 dòng B (còn \texttt{1.000.000~VND}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Kiểm đếm dữ liệu mẫu}
+\section{Số bản ghi theo đối tượng nghiệp vụ}
+Bảng~\ref{tab:counts-c} ghi nhận số lượng bản ghi thực tế của toàn bộ 11 đối tượng nghiệp vụ trên tệp \texttt{HelloWorld\_v2.1.dt}, đáp ứng vượt ngưỡng tối thiểu 5 phần tử/danh mục và 5 chứng từ/loại chứng từ theo Mục~5.5 của đề thi~\cite{brief}.
+
+\begin{table}[htbp]
+\centering
+\caption[Số đếm 11 đối tượng dữ liệu]{Bảng kiểm đếm 11 đối tượng dữ liệu trên \texttt{HelloWorld\_v2.1.dt} (bộ đếm \texttt{5/5/5/8/5/5/25/5/6/25/0})}
+\label{tab:counts-c}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedleft\arraybackslash}p{.10\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Nhóm & Tên đối tượng 1C & Số lượng & Chi tiết kiểm chứng \\
+\midrule
+Catalog & \texttt{Projects} & 5 & Dự án A, B, C, D, E \\
+Catalog & \texttt{Vendors} & 5 & Nhà cung cấp \texttt{V001} đến \texttt{V005} \\
+Catalog & \texttt{Services} & 5 & 5 dịch vụ công nghệ (\texttt{S001--S005}) \\
+Document & \texttt{Usage\allowbreak{}Submissions} & 5 & Gồm 2 phiếu \texttt{Confirmed} (A, B), \texttt{Submitted}, \texttt{Returned}, \texttt{Draft} \\
+Document & \texttt{Technology\allowbreak{}Bills} & 5 & \texttt{TB001--TB003} (tháng 10) và \texttt{TB004--TB005} (tháng 11) \\
+Document & \texttt{Budget\allowbreak{}Proposals} & 25 & Ma trận 5 dự án $\times$ 5 tháng (08--12/2026) đều \texttt{Approved} \\
+Document & \texttt{Project\allowbreak{}Budgets} & 5 & 5 phiếu ghi sổ tháng \texttt{PB001--PB005} \\
+Info.~Register & \texttt{Project\allowbreak{}Assignments} & 8 & Phân công kỹ sư (3 dòng) và PM (5 dòng) theo dự án \\
+Accum.~Register & \texttt{Project\allowbreak{}Costs} & 6 & 6 dòng chi phí thực tế tổng cộng 14.400.000~VND \\
+Info.~Register & \texttt{Approved\allowbreak{}Budgets} & 25 & 25 dòng hạn mức tháng (08--12/2026) tổng cộng 72.500.000~VND \\
+Info.~Register & \texttt{Historical\allowbreak{}Source\allowbreak{}Documents} & 0 & Thanh ghi chuyển tiếp nội bộ phục vụ tương thích bản dữ liệu cũ, bằng 0 trên tệp nhập sạch \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,88 @@
+\mucchinh{Phân quyền và kiểm soát truy cập}
+\label{ch:phan-quyen}
+
+Trong mô hình kiểm soát truy cập dựa trên vai trò (RBAC), người dùng nhận quyền thông qua vai trò được gán~\cite{rbac}. Với Project Cost Control, vai trò PM xác định các thao tác được phép, còn bảng phân công xác định những dự án mà từng PM được xử lý. Vì vậy, hai PM có thể cùng được phép xác nhận số đo nhưng có phạm vi dữ liệu khác nhau.
+
+Kiến trúc phân quyền của giải pháp được thiết kế theo mô hình \textbf{ba tầng tách biệt}: (1)~\textbf{quyền nhìn thấy menu phân hệ} quyết định không gian làm việc hiển thị cho từng vai trò, (2)~\textbf{quyền đọc và mở dữ liệu (Row-Level Security --- RLS)} giới hạn bản ghi theo dự án được giao hoặc trạng thái chứng từ, và (3)~\textbf{quyền thao tác nghiệp vụ và ghi sổ ở tầng máy chủ} trong module \texttt{ProjectWorkflows} nhằm ngăn chặn mọi hành vi vượt quyền kể cả khi truy cập trực tiếp chứng từ.
+
+Theo yêu cầu tại Mục~5.4 của đề thi~\cite{brief}, hệ thống cấu hình đầy đủ chín tài khoản cho năm vai trò và giữ nguyên thiết lập không đặt mật khẩu trên tệp dự thi \texttt{HelloWorld\_v2.1.dt} nhằm phục vụ kiểm chứng trực tiếp sau phục hồi; kết quả thử đăng nhập không mật khẩu và kịch bản đối chiếu quyền được trình bày tại Mục~6.3 và Phụ lục~B.
+
+\section{Ma trận vai trò và tài khoản}
+Hệ thống cấu hình năm vai trò (\texttt{Role}) tương ứng với chín tài khoản mẫu vận hành không mật khẩu trên bộ dữ liệu dự thi (nguyên tắc bảo mật báo cáo: \textbf{không đưa thông tin mật khẩu vào tài liệu PDF}; chi tiết kiểm tra đăng nhập không mật khẩu đối chiếu theo Mục~5.4 tại Mục~6.3). Bảng~\ref{tab:role-matrix} tổng hợp phạm vi phân hệ \texttt{v2.1}, hành động được phép và giới hạn dữ liệu của từng vai trò.
+
+\begin{table}[htbp]
+\centering
+\caption[Ma trận vai trò, tài khoản và phạm vi]{Ma trận năm vai trò, chín tài khoản mẫu và phạm vi phân quyền trên bản v2.1}
+\label{tab:role-matrix}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}p{1.2cm}@{}}
+\toprule
+\textbf{Vai trò (Role)} & \textbf{Tài khoản mẫu} & \textbf{Phân hệ v2.1} & \textbf{Hành động được phép} & \textbf{Phạm vi dữ liệu} & \textbf{Ca kiểm} \\
+\midrule
+\texttt{Administrator} & \texttt{Admin} & Đủ 3 phân hệ & Quản trị danh mục, phân công \texttt{Project\allowbreak{}Assignments} (\texttt{Project Budgeting}), xử lý chứng từ & Toàn bộ 5 dự án, toàn bộ trạng thái & \texttt{TC-00}, \texttt{TC-07} \\
+\texttt{Technical\allowbreak{}Employee} & \texttt{EngineerA}, \texttt{EngineerB}, \texttt{EngineerC} & \texttt{Usage Tracking} & Tạo, sửa, gửi (\texttt{Submit}) phiếu số đo tiêu thụ & Chỉ dự án được gán và phiếu của mình (\texttt{Draft/\allowbreak{}Returned}) & \texttt{TC-01}, \texttt{TC-07} \\
+\texttt{Project\allowbreak{}Manager} & \texttt{PMA}, \texttt{PMB}, \texttt{PMC} & \texttt{Usage Tracking}, \texttt{Project Budgeting} & Xác nhận/trả lại số đo (\texttt{Submitted}); lập, sửa, gửi đề xuất ngân sách; xem báo cáo ngân sách & Chỉ dự án phụ trách (\texttt{A}, \texttt{B}, hoặc \texttt{C/D/E}) & \texttt{TC-01}, \texttt{TC-04}, \texttt{TC-07} \\
+\texttt{Accountant} & \texttt{Accountant} & \texttt{Billing and Allocation}, \texttt{Project Budgeting} & Lập, xem trước phân bổ, ghi/hủy ghi sổ hóa đơn; chạy 2 báo cáo đối chiếu và so sánh & Toàn bộ hóa đơn; chỉ thấy số đo \texttt{Confirmed} & \texttt{TC-02}, \texttt{TC-06}, \texttt{TC-07} \\
+\texttt{Director} & \texttt{Director} & \texttt{Project Budgeting}, \texttt{Billing and Allocation} & Duyệt/trả lại đề xuất; lập và ghi/hủy ghi sổ ngân sách tháng; xem hóa đơn và 2 báo cáo & Toàn bộ 5 dự án; chặn ghi/hủy ghi sổ hóa đơn & \texttt{TC-04}, \texttt{TC-05}, \texttt{TC-07} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Giới hạn theo dự án và trạng thái}
+Phân vùng dữ liệu theo dự án dựa trên liên kết giữa người dùng hiện hành (\texttt{Session\allowbreak{}Parameter.\allowbreak{}Workflow\allowbreak{}UserId}) và bảng \texttt{Project\allowbreak{}Assignments}: \texttt{PMA} chỉ thấy các số đo và đề xuất thuộc dự án \texttt{A}, \texttt{PMB} chỉ thấy dự án \texttt{B}, \texttt{PMC} thấy ba dự án \texttt{C, D, E}; tương tự, ba kỹ sư \texttt{EngineerA/\allowbreak{}B/\allowbreak{}C} chỉ tạo và sửa phiếu trên dự án được giao và bị chặn hoàn toàn khi thao tác sang dự án khác.
+
+Song song với phân vùng dự án, quyền thao tác được ràng buộc chặt theo trạng thái chứng từ và kiểm tra lại ở tầng máy chủ: kỹ sư chỉ sửa phiếu số đo ở trạng thái \texttt{Draft} hoặc \texttt{Returned}; PM chỉ xác nhận hoặc trả lại số đo \texttt{Submitted} và lập/gửi đề xuất \texttt{Draft/\allowbreak{}Returned}; Kế toán chỉ đọc được \texttt{Usage\allowbreak{}Submissions} đã đạt \texttt{Confirmed} (không thấy phiếu \texttt{Submitted} chưa duyệt) và có quyền ghi/hủy ghi sổ \texttt{Technology\allowbreak{}Bills}; Giám đốc có quyền duyệt (\texttt{Approve}) hoặc trả lại (\texttt{Return}) \texttt{Budget\allowbreak{}Proposals} đang \texttt{Submitted}, lập và ghi/hủy ghi sổ \texttt{Project\allowbreak{}Budgets} từ nguồn \texttt{Approved}; đối với \texttt{Technology\allowbreak{}Bills}, Giám đốc có quyền xem để kiểm tra toàn công ty nhưng bị chặn hoàn toàn thao tác ghi sổ. Bảng~\ref{tab:three-layers} đối chiếu sự tách bạch giữa ba tầng kiểm soát quyền đối với bốn vai trò tác nghiệp chính trên giải pháp.
+
+\begin{table}[htbp]
+\centering
+\caption[Ba tầng kiểm soát quyền]{Đối chiếu tách bạch ba tầng kiểm soát quyền của bốn vai trò tác nghiệp}
+\label{tab:three-layers}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{4.05cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Vai trò} & \textbf{Tầng 1: Nhìn thấy menu} & \textbf{Tầng 2: Đọc/mở dữ liệu (RLS)} & \textbf{Tầng 3: Thao tác \& ghi sổ} (\texttt{Project\allowbreak{}Workflows}) \\
+\midrule
+\texttt{Technical\allowbreak{}Employee} & Chỉ thấy \texttt{Usage Tracking} & Chỉ đọc phiếu thuộc dự án được gán trong \texttt{Project\allowbreak{}Assignments} & Sửa/gửi phiếu \texttt{Draft/\allowbreak{}Returned} của mình; chặn sửa phiếu \texttt{Submitted/\allowbreak{}Confirmed} hoặc dự án khác. \\
+\texttt{Project\allowbreak{}Manager} & Thấy \texttt{Usage Tracking}, \texttt{Project Budgeting} & Đọc số đo, đề xuất và báo cáo ngân sách của dự án phụ trách & Chỉ xác nhận/trả lại số đo \texttt{Submitted}; chỉ sửa/gửi đề xuất \texttt{Draft/\allowbreak{}Returned}; chặn duyệt đề xuất hoặc ghi \texttt{Project\allowbreak{}Budgets}. \\
+\texttt{Accountant} & Thấy \texttt{Billing and Allocation}, \texttt{Project Budgeting} & Đọc \texttt{Usage\allowbreak{}Submissions} chỉ khi ở trạng thái \texttt{Confirmed}; xem toàn bộ hóa đơn & Ghi/hủy ghi sổ \texttt{Technology\allowbreak{}Bills}, chạy xem trước phân bổ; chặn duyệt hoặc ghi sổ ngân sách. \\
+\texttt{Director} & Thấy \texttt{Project Budgeting}, \texttt{Billing and Allocation} & Đọc toàn bộ 5 dự án (đề xuất, ngân sách, hóa đơn và 2 báo cáo) & Duyệt/trả lại \texttt{Budget\allowbreak{}Proposals}, ghi/hủy ghi sổ \texttt{Project\allowbreak{}Budgets}; chặn ghi/hủy ghi sổ \texttt{Technology\allowbreak{}Bills}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Kịch bản chứng minh quyền}
+
+Kịch bản kiểm thử phân quyền chéo và trạng thái (\texttt{TC-07}) đã được nhóm thực hiện trên bản sao của \texttt{HelloWorld\_v2.1.dt} và được TV5 cùng TV4 xác nhận đạt đầy đủ trên phiên bản \texttt{v2.1} (Bảng~\ref{tab:tc-matrix}). Bảng~\ref{tab:tc07-quyen} tổng hợp sáu tình huống kiểm soát phạm vi dự án, trạng thái nguồn số đo, quyền ghi sổ và lưu vết trả lại chứng từ; Hình~\ref{fig:tc07-evidence} minh họa trực tiếp hai bằng chứng đối chiếu của \texttt{Accountant} và \texttt{Director}.
+
+\begin{table}[htbp]
+\centering
+\caption[Kết quả kiểm tra phân quyền TC-07]{Kết quả kiểm thử kịch bản phân quyền chéo và trạng thái (\texttt{TC-07}, phiên bản \texttt{v2.1})}
+\label{tab:tc07-quyen}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Tình huống & Tài khoản \& thao tác & Kết quả quan sát trên \texttt{v2.1} & Ý nghĩa kiểm soát \\
+\midrule
+Kỹ sư thao tác chéo dự án & \texttt{EngineerA} tạo phiếu số đo mới và chọn dự án & Chỉ chọn được Dự án~A; không thấy và không tạo được cho Dự án~B & Cô lập phạm vi nhập số đo ở tầng kỹ thuật theo \texttt{Project\allowbreak{}Assignments} \\
+PM thao tác chéo dự án & \texttt{PMA} mở danh sách số đo và báo cáo tháng 11/2026 & Không thấy hoặc không xác nhận được phiếu Dự án~B; báo cáo chỉ hiện Dự án~A & Ngăn quản lý dự án này xem chi phí hoặc duyệt số đo dự án khác \\
+PMB cô lập phạm vi & \texttt{PMB} chạy \textit{Project Budget Comparisons} kỳ 11/2026 & Chỉ hiển thị 1 dòng Dự án~B (4.000.000 / 3.000.000 / 1.000.000~VND) & Khẳng định RLS đồng nhất trên cả chứng từ và báo cáo DCS \\
+Kế toán lọc nguồn số đo & \texttt{Accountant} mở chọn \texttt{SourceUsage} trên hóa đơn \texttt{ByUsage} & Chỉ thấy 2 phiếu \texttt{Confirmed} (A~70h, B~30h); ẩn phiếu \texttt{US-03} (\texttt{Submitted}) & Chặn kế toán phân bổ nhầm bằng số liệu kỹ thuật chưa được PM xác nhận \\
+Giám đốc ghi sổ hóa đơn & \texttt{Director} mở hóa đơn nháp \texttt{TB006 (TC07-DIR-01)} & Mở xem được để kiểm tra, nhưng thao tác ghi sổ bị từ chối ở máy chủ & Tách bạch quyền giám sát của CFO khỏi quyền hạch toán chi phí \\
+Giám đốc trả lại đề xuất & \texttt{Director} trả lại đề xuất \texttt{BP-X02} (số \texttt{000000026}) & Chuyển \texttt{Returned}; \texttt{Transitions} ghi \texttt{ActorId}, thời điểm và lý do & Đảm bảo trách nhiệm giải trình và truy vết lịch sử phê duyệt \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\textbf{Xác minh đăng nhập không mật khẩu} (Mục~5.4~\cite{brief}). Tệp dự thi \texttt{HelloWorld\_v2.1.dt} giữ đầy đủ chín tài khoản mẫu (\texttt{Admin}, \texttt{Accountant}, \texttt{Director}, \texttt{EngineerA}, \texttt{EngineerB}, \texttt{EngineerC}, \texttt{PMA}, \texttt{PMB}, \texttt{PMC}) với thiết lập không mật khẩu nhằm phục vụ kiểm thử trực tiếp ngay sau khi phục hồi infobase. Trong các phiên kiểm thử trên bản phục hồi \texttt{v2.1}, toàn bộ các tài khoản đại diện (\texttt{Admin}, \texttt{Accountant}, \texttt{Director}, \texttt{EngineerA}, \texttt{PMA}, \texttt{PMB}) đều đăng nhập thành công không cần mật khẩu với đúng menu phân hệ và phạm vi dự án; danh mục đầy đủ chín tài khoản được đối chiếu tại Phụ lục~B và tuyệt đối không đưa mật khẩu vào báo cáo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=.34\textheight,keepaspectratio]{figures/minh-chung-v21-sach/no-pointer-tc07-accountant.png}\par\smallskip
+\includegraphics[width=\linewidth,height=.34\textheight,keepaspectratio]{figures/minh-chung-v21-sach/no-pointer-tc07-director.png}
+\caption[Bằng chứng phân quyền TC-07]{TC-07 trên bản sao v2.1. Trên, tài khoản \texttt{Accountant} xem hai phiếu số đo Cloud đã xác nhận. Dưới, tài khoản \texttt{Director} trả lại đề xuất thử BP-X02 (số \texttt{000000026}). Nhật ký ghi trạng thái trước và sau, người thao tác, thời điểm và lý do.}
+\label{fig:tc07-evidence}
+\end{figure}

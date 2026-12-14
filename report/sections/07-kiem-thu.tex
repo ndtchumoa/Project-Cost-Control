@@ -1,0 +1,126 @@
+\mucchinh{Kết quả giải quyết bài toán}
+\label{sec:ket-qua}
+
+Chương này đối chiếu trực tiếp ba vấn đề quản trị VĐ1--VĐ3 đặt ra ở Chương~\ref{sec:bai-toan} với kết quả kiểm chứng trên bộ dữ liệu mẫu \texttt{HelloWorld\_v2.1.dt} và các bản sao kiểm thử chức năng. Bảng~\ref{tab:ket-qua-tong-hop} tóm tắt khung liên kết giữa vấn đề, kết quả quan sát thực nghiệm và mã phép kiểm; toàn bộ ma trận bằng chứng chi tiết được lưu tại Phụ lục~A.
+
+\begin{table}[htbp]
+\centering
+\caption[Vấn đề quản trị và phép kiểm tương ứng]{Khung liên kết vấn đề quản trị, kết quả kiểm chứng và phép kiểm}
+\label{tab:ket-qua-tong-hop}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{Vấn đề quản trị} & \textbf{Kết quả quan sát và định lượng} & \textbf{Ca kiểm chứng} \\
+\midrule
+VĐ1. Thiếu nguồn phân bổ & Khi bỏ nguồn Dự án~B trên \texttt{TB004}, máy chủ chặn cả Xem trước lẫn Ghi sổ (\texttt{PB-01}, 0 phát sinh); chọn lại đủ A/B trả đúng 2 dòng \texttt{7.000.000 / 3.000.000~VND}, lệch \texttt{0}. & \texttt{TC-02}, \texttt{TC-03}, \texttt{TC-06} \\
+VĐ2. Hiệu lực hạn mức & Duyệt đề xuất chưa sinh hạn mức; ghi sổ \texttt{PB004} cập nhật kỳ 11/2026: Dự án~A vượt \texttt{500.000~VND}, Dự án~B còn \texttt{1.000.000~VND}. Toàn kỳ khớp \texttt{72,5 / 14,4 / 58,1} triệu VND. & \texttt{TC-04}, \texttt{TC-05}, \texttt{TC-08}, \texttt{TC-09} \\
+VĐ3. Phạm vi vai trò & Cô lập dự án qua \texttt{ProjectAssignments} (\texttt{PMA} thấy A, \texttt{PMB} thấy B); \texttt{Accountant} chỉ đọc nguồn \texttt{Confirmed}; \texttt{Director} bị chặn ghi hóa đơn và trả lại \texttt{BP-X02} lưu đủ \texttt{Transitions}. & \texttt{TC-01}, \texttt{TC-05}, \texttt{TC-07} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Điều kiện kiểm và dữ liệu mẫu}
+Bản dùng để đối chiếu báo cáo là \texttt{HelloWorld\_v2.1.dt} (phiên bản \texttt{v2.1}), đóng gói cấu hình tại commit \texttt{7d48756} với mã kiểm toàn vẹn SHA-256:
+\begin{center}
+\footnotesize\texttt{4F836F9AC93AD1793D0FC76E28529DB26F0A04ACC86CAB27901BDEC538E1E5B5}
+\end{center}
+Nhóm đóng gói và kiểm tra dữ liệu trên \texttt{1C:Enterprise Training 8.3.25.1560}. Các phép thử độc lập trên bản dựng \texttt{8.3.25.1445} gồm đối chiếu ngân sách và báo cáo (TC-04, TC-05), kiểm tra nguồn phân bổ (TC-06) và phân quyền (TC-07). Nhóm kiểm tra lại TC-08 và TC-09 trên bản dựng \texttt{8.3.25.1560}.
+
+Kết quả kiểm đếm thực tế trên tệp chuẩn theo Mục~5.5~\cite{brief} (chi tiết tại Phụ lục~C) đạt đầy đủ bộ số liệu nền: \textbf{5} dự án (\texttt{Projects}), \textbf{5} nhà cung cấp (\texttt{Vendors}), \textbf{5} dịch vụ (\texttt{Services}), \textbf{8} phân công (\texttt{ProjectAssignments}), \textbf{5} phiếu số đo (\texttt{UsageSubmissions}), \textbf{5} hóa đơn (\texttt{TechnologyBills}), \textbf{25} đề xuất ngân sách (\texttt{BudgetProposals}), \textbf{5} phiếu ngân sách tháng (\texttt{ProjectBudgets}), \textbf{6} phát sinh chi phí (\texttt{ProjectCosts}), \textbf{25} dòng hạn mức hiệu lực (\texttt{ApprovedBudgets}) và \textbf{0} bản ghi ở register chuyển tiếp \texttt{HistoricalSourceDocuments} (bằng 0 trên tệp nhập sạch). Khi chạy hai báo cáo chuẩn, \textit{Bill Reconciliations} (kỳ 10--11/2026) ghi nhận tổng nguồn và tổng đã phân bổ bằng nhau ở mức \texttt{14.400.000~VND} (chênh lệch \texttt{0~VND}), còn \textit{Project Budget Comparisons} (kỳ 08--12/2026) ghi nhận hạn mức \texttt{72.500.000~VND}, thực tế \texttt{14.400.000~VND} và còn lại \texttt{58.100.000~VND}.
+
+\section{Đối chiếu kết quả theo VĐ1--VĐ3}
+\begin{itemize}
+\item \textbf{VĐ1 --- Toàn vẹn nguồn phân bổ (\texttt{TB004}, \texttt{PB-01}, \texttt{TC-02/03/06}):} Với hóa đơn Cloud \texttt{TB004} (\texttt{CL-1126}, 10.000.000~VND, \texttt{ByUsage}), khi chọn đủ hai phiếu \texttt{US-01} (A, 70 giờ) và \texttt{US-02} (B, 30 giờ) đều ở trạng thái \texttt{Confirmed} cùng mã bảng đo \texttt{CLOUD-2026-11}, hệ thống phân bổ chính xác \texttt{7.000.000 / 3.000.000~VND} với chênh lệch bằng \texttt{0}. Trong ca hồi quy \texttt{PB-01}, khi \texttt{Accountant} hủy ghi sổ \texttt{TB004}, xóa dòng B khỏi bảng nguồn trong khi \texttt{US-02} vẫn \texttt{Confirmed}, máy chủ chặn cả thao tác Xem trước và Ghi sổ, đồng thời lưu đúng \texttt{0} dòng phát sinh cho \texttt{TB004} (toàn sổ \texttt{ProjectCosts} còn 4 dòng); nhập mã bảng đo sai (\texttt{CLOUD-NOT-FOUND-TC06}) cũng bị từ chối. Khi chọn lại đủ A/B và ghi lại, sổ \texttt{ProjectCosts} khôi phục chính xác 2 dòng phát sinh của \texttt{TB004} (toàn sổ trở về 6 dòng, cùng dòng \texttt{2.000.000~VND} của \texttt{TB005} cho Dự án~A).
+\item \textbf{VĐ2 --- Hiệu lực hạn mức và phân biệt trạng thái ngân sách (\texttt{PB004}, \texttt{TC-04/05/08/09}):} Phê duyệt 25 đề xuất \texttt{BudgetProposals} sang \texttt{Approved} không làm phát sinh hạn mức báo cáo. Trước khi ghi sổ \texttt{PB004}, chi phí tháng 11 của Dự án~A (9.000.000~VND) và Dự án~B (3.000.000~VND) hiển thị dưới trạng thái \textit{Chưa có ngân sách}. Ngay sau khi \texttt{Director} ghi sổ \texttt{PB004}, năm dòng hạn mức tháng 11/2026 được ghi vào \texttt{ApprovedBudgets}: báo cáo cập nhật Dự án~A \textit{Vượt hạn mức} \texttt{500.000~VND} (hạn mức 8,5 triệu, thực tế 9 triệu từ \texttt{TB004} + \texttt{TB005}) và Dự án~B \textit{Còn hạn mức} \texttt{1.000.000~VND} (hạn mức 4 triệu, thực tế 3 triệu từ \texttt{TB004}). Phép thử hủy rồi ghi lại \texttt{PB004} làm số dòng \texttt{ApprovedBudgets} biến động sạch theo chu trình \texttt{25 -> 20 -> 25}. Hệ thống đồng thời phân biệt rạch ròi giữa \textit{Chưa có ngân sách} với \textit{Hạn mức bằng 0} (khi gán hạn mức \texttt{0~VND} và phát sinh \texttt{100~VND}, báo cáo chuyển ngay sang \textit{Vượt hạn mức}).
+\item \textbf{VĐ3 --- Phạm vi vai trò và lưu vết giải trình (\texttt{TC-01/05/07}):} Phân vùng theo \texttt{ProjectAssignments} cô lập chặt dữ liệu: \texttt{EngineerA} và \texttt{PMA} bị chặn hoàn toàn đối với Dự án~B; khi lọc kỳ 11/2026 trên \textit{Project Budget Comparisons}, \texttt{PMA} chỉ thấy Dự án~A (\texttt{-500.000~VND}) còn \texttt{PMB} chỉ thấy Dự án~B (\texttt{+1.000.000~VND}). Ở lớp quy trình, \texttt{Accountant} chỉ đọc được các phiếu \texttt{UsageSubmissions} đã \texttt{Confirmed} (ẩn phiếu \texttt{Submitted}), \texttt{Director} mở xem được hóa đơn nháp nhưng bị chặn ghi sổ ở máy chủ, và thao tác trả lại đề xuất \texttt{BP-X02} ghi đầy đủ \texttt{ActorId}, dấu thời gian và lý do vào bảng \texttt{Transitions}.
+\end{itemize}
+\section{Kiểm hồi quy và nghiệm thu}
+Bảng~\ref{tab:kiem-thu-tong-hop} tổng hợp trạng thái nghiệm thu toàn bộ mười ca kiểm thử \texttt{TC-00}--\texttt{TC-09} theo ma trận minh chứng tại Bảng~\ref{tab:tc-matrix}. Các ca \texttt{TC-01} đến \texttt{TC-05} đối chiếu trên dữ liệu chuẩn \texttt{HelloWorld\_v2.1.dt}; các ca gây biến động dữ liệu (\texttt{TC-06} đến \texttt{TC-09}) chạy trên bản sao kiểm thử.
+
+\begin{table}[htbp]
+\centering
+\caption[Tổng hợp kết quả TC-00–TC-09]{Tổng hợp kết quả hồi quy và nghiệm thu các ca \texttt{TC-00} đến \texttt{TC-09}}
+\label{tab:kiem-thu-tong-hop}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Mã ca} & \textbf{Mốc \& Vai trò} & \textbf{Kết quả quan sát chính} & \textbf{Trạng thái} \\
+\midrule
+\texttt{TC-00} & V0 Root (\texttt{8.3.25.1560}, \texttt{Admin}) & Phục hồi và \textit{CheckConfig} đạt; đủ 9 tài khoản không mật khẩu, 11 đối tượng nghiệp vụ rỗng. & Đạt mốc V0 (commit \texttt{e74a4c7}) \\
+\texttt{TC-01} & \texttt{v2.1}, \texttt{Admin}, \texttt{PM}, \texttt{Engineer} & Danh mục 5/5/5, 8 phân công; cô lập \texttt{PMA} (A), \texttt{PMB} (B), \texttt{PMC} (C/D/E). & Đạt kỹ thuật \\
+\texttt{TC-02} & \texttt{v2.1}, \texttt{Engineer}, \texttt{PM} & 5 phiếu số đo, 7 chuyển trạng thái; \texttt{US-01/02} \texttt{Confirmed} kỳ 11/2026 (70/30). & Đạt qua đối chiếu dữ liệu \\
+\texttt{TC-03} & \texttt{v2.1}, \texttt{Accountant} & 5 hóa đơn đã ghi sổ, 6 dòng \texttt{ProjectCosts}; \texttt{TB004} phân bổ 7/3 triệu VND. & Đạt kỹ thuật (ảnh \texttt{v2.1} của TV2) \\
+\texttt{TC-04} & \texttt{v2.1}, \texttt{PM}, \texttt{Director} & 25 đề xuất \texttt{Approved}, 5 phiếu \texttt{ProjectBudgets} (\texttt{PB004}), 25 dòng \texttt{ApprovedBudgets}. & Đạt trên \texttt{v2.1} (TV3) \\
+\texttt{TC-05} & v2.1, Accountant, Director, PMA, PMB & Tổng nguồn và phân bổ cùng bằng 14,4 triệu VND. Hạn mức 72,5 triệu VND, còn lại 58,1 triệu VND. PMA và PMB chỉ thấy dự án được giao. & Đạt \\
+\texttt{TC-06} & Bản sao v2.1, Accountant & Thiếu B, hệ thống chặn xem trước và ghi sổ TB004. Khi bổ sung B, hai dòng chi phí lần lượt là 7 và 3 triệu VND. Mã bảng đo sai cũng bị chặn. & Đạt (PB-01) \\
+\texttt{TC-07} & Bản sao \texttt{v2.1}, \texttt{EngineerA}, \texttt{PMA/B}, \texttt{Accountant}, \texttt{Director} & Chặn quyền chéo B, ẩn phiếu \texttt{Submitted}, chặn \texttt{Director} ghi hóa đơn; trả lại \texttt{BP-X02} lưu \texttt{Transitions}. & Đạt trên \texttt{v2.1} (TV5 \& TV4) \\
+\texttt{TC-08} & Bản sao v2.1, Accountant, PMA, Director & Chặn trùng hóa đơn và phiếu ngân sách. Khi chưa có hạn mức, A vẫn có 9 triệu VND chi phí. Với hạn mức 0 và chi phí 100~VND, báo cáo hiển thị \textit{Vượt hạn mức}. & Đạt \\
+\texttt{TC-09} & Bản sao v2.1 và bản phục hồi & Phân bổ 100~VND thành 34/33/33~VND. Khi hủy và ghi lại, TB004 có $2\to0\to2$ dòng chi phí, toàn sổ có $6\to4\to6$ dòng. Với PB004, số dòng hạn mức là $25\to20\to25$. Phục hồi và \textit{CheckConfig} thành công. & Đạt, đóng ngày 15/12/2026 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hình~\ref{fig:tc06-tc08-evidence} ghi hai bước của PB-01 trên bản sao phục hồi từ \texttt{HelloWorld\_v2.1.dt}, chạy bằng 1C:Enterprise Training 8.3.25.1560. Khi Accountant bấm ghi sổ mà thiếu nguồn B, hệ thống báo thiếu dự án B trong bảng đo \texttt{CLOUD-2026-11}. Sau khi phục hồi nguồn B và ghi sổ lại, tài khoản Admin mở \texttt{ProjectCosts} và lọc theo chứng từ \texttt{TB004}. Sổ hiện đúng hai phát sinh Cloud, A 7.000.000~VND và B 3.000.000~VND.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 90 0 0,clip]{figures/minh-chung-v21-sach/no-pointer-tc06-blocked.png}
+\par\smallskip
+\includegraphics[width=\linewidth,trim=0 195 0 0,clip]{figures/minh-chung-v21-sach/no-pointer-projectcosts.png}
+\caption[TC-06 – Thiếu nguồn B và ghi lại TB004]{TC-06 (PB-01) trên v2.1. Trên: Accountant bị chặn ghi sổ khi thiếu nguồn B của TB004. Dưới: hai phát sinh trong \texttt{ProjectCosts} sau khi ghi lại, lọc theo số chứng từ \texttt{000000004}.}
+\label{fig:tc06-tc08-evidence}
+\end{figure}
+
+Bằng chứng kỹ thuật cho các tình huống thiếu hạn mức và hạn mức bằng 0 của TC-08 được liệt kê tại Bảng~\ref{tab:tc-matrix}. Hình~\ref{fig:tc08-zero} minh họa trường hợp đã có bản ghi hạn mức bằng 0.
+
+\textbf{Giới hạn kiểm chứng.} Bộ mẫu gồm năm dự án trong năm tháng, từ tháng 8 đến tháng 12 năm 2026. Các phép thử bổ sung năm 2027 chỉ thực hiện trên bản sao. Kết quả phản ánh các tình huống đã chạy và chưa đủ để đánh giá hiệu năng khi nhiều người dùng thao tác đồng thời.
+
+
+Hai hình dưới đây ghi lại các bước kiểm lại bằng tài khoản \texttt{Accountant} trên bản sao v2.1. Hình~\ref{fig:tc08-trung-hoa-don} minh chứng thao tác lưu bị chặn. Hình~\ref{fig:tc09-tb004-huy-ghi-lai} minh chứng thay đổi trạng thái ghi sổ của cùng chứng từ \texttt{TB004}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=.46\textheight,keepaspectratio]{figures/tc08-tc09/tc08-duplicate-bill.jpg}
+\caption[TC-08 – Chặn hóa đơn trùng]{TC-08 trên bản sao v2.1. Khi Accountant lưu số hóa đơn \texttt{cl-1126} của nhà cung cấp Hạ tầng Sao Bắc, hệ thống báo số hóa đơn đã tồn tại cho nhà cung cấp này.}
+\label{fig:tc08-trung-hoa-don}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=.36\textheight,keepaspectratio]{figures/tc08-tc09/tc09-tb004-cancelled.jpg}\par\smallskip
+\includegraphics[width=\linewidth,height=.36\textheight,keepaspectratio]{figures/tc08-tc09/tc09-tb004-reposted.jpg}
+\caption[TC-09 – Hủy và ghi lại TB004]{TC-09 trên bản sao v2.1. Cùng chứng từ \texttt{000000004} (\texttt{CL-1126}) sau khi hủy ghi sổ ở ảnh trên và sau khi ghi sổ lại ở ảnh dưới. Dấu kiểm xanh ở đầu dòng xuất hiện lại sau khi ghi sổ.}
+\label{fig:tc09-tb004-huy-ghi-lai}
+\end{figure}
+
+Trên các bản sao v2.1, nhóm kiểm tra thêm hạn mức bằng không (Hình~\ref{fig:tc08-zero}), cách xử lý phần dư khi phân bổ (Hình~\ref{fig:tc09-round}) và số dòng hạn mức khi ghi lại chứng từ (Hình~\ref{fig:tc09-pb004}). Các kỳ thử năm 2027 được tách khỏi số liệu tổng hợp năm 2026.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 0 240 198,clip]{figures/tc08-tc09-chi-tiet/tc08-zero-budget.jpg}
+\caption[TC-08 – Hạn mức bằng không]{TC-08. Kết quả truy vấn dữ liệu \textit{Project Budget Comparisons} trong cửa sổ thông báo 1C. Tháng 03/2027, dự án A có hạn mức 0~VND và chi phí 100~VND. Số dư là $-100$~VND, tương ứng trạng thái \textit{Vượt hạn mức}.}
+\label{fig:tc08-zero}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/tc08-tc09-chi-tiet/tc09-rounding-34-33-33.jpg}
+\caption[TC-09 – Làm tròn phân bổ]{TC-09. Hóa đơn \texttt{TC09-ROUND-0427} được phân bổ cho A, B và C lần lượt 34, 33 và 33~VND. Tổng phân bổ bằng đúng 100~VND, chênh lệch 0~VND.}
+\label{fig:tc09-round}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 0 185 195,clip]{figures/tc08-tc09-chi-tiet/tc09-pb004-approvedbudgets.jpg}
+\caption[TC-09 – Biến động hạn mức PB004]{TC-09. Truy vấn \texttt{ApprovedBudgets} trước khi hủy ghi sổ PB004, sau khi hủy và sau khi ghi lại cho kết quả $25\to20\to25$ dòng. Riêng tháng 11/2026 có $5\to0\to5$ dòng.}
+\label{fig:tc09-pb004}
+\end{figure}
+
+\section{Tái lập và đối chiếu hồ sơ}
+Để tái lập đầy đủ kết quả trên máy đánh giá, quá trình kiểm tra thực hiện theo bốn bước chuẩn:
+\begin{enumerate}
+\item Kiểm tra mã SHA-256 của \texttt{HelloWorld\_v2.1.dt} khớp toàn bộ giá trị tại Phụ lục~B.
+\item Tạo infobase trống trên \textit{1C:Enterprise Training 8.3.25.1560}, thực hiện \textit{RestoreIB} và chạy \textit{CheckConfig} bảo đảm \textit{No errors found}.
+\item Khởi động phiên \textit{1C:Enterprise} kèm tham số \texttt{/ClearCache}, đăng nhập lần lượt các tài khoản không mật khẩu (Phụ lục~B) để xác nhận 3 phân hệ và phạm vi hiển thị.
+\item Chạy hai báo cáo theo bộ lọc chuẩn ở Mục~7.1 và Phụ lục~B (\textit{Bill Reconciliations} kỳ 10--11/2026 dưới quyền \texttt{Accountant}; \textit{Project Budget Comparisons} kỳ 08--12/2026 dưới quyền \texttt{Director} và kỳ 11/2026 dưới quyền \texttt{PMA}/\texttt{PMB}) để đối chiếu khớp từng con số với Chương~5.
+\end{enumerate}

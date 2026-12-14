@@ -1,0 +1,71 @@
+\mucchinh{Giới thiệu bài toán}
+\label{sec:bai-toan}
+
+Báo cáo thuyết minh giải pháp \textbf{Project Cost Control --- Kiểm soát chi phí công nghệ và ngân sách theo dự án} trên nền tảng 1C:Enterprise (phiên bản \texttt{v2.1}) cho doanh nghiệp phần mềm giả lập \textbf{Hello, world!}. Giải pháp chuẩn hóa quy trình từ ghi nhận số đo kỹ thuật, phân bổ hóa đơn dịch vụ đến phê duyệt và theo dõi hạn mức ngân sách theo từng dự án. Toàn bộ nội dung thiết kế và kiểm chứng được tổ chức xoay quanh ba vấn đề quản trị cốt lõi (\textbf{VĐ1--VĐ3}), làm trục đối chiếu xuyên suốt tới Chương~\ref{sec:ket-qua} và phần Kết luận.
+
+\section{Bối cảnh và cơ cấu doanh nghiệp}
+\textbf{Hello, world!} là doanh nghiệp phần mềm giả lập đặt trụ sở tại Hà Nội, hoạt động theo mô hình phát triển, triển khai và bảo trì phần mềm theo hợp đồng dự án cho khách hàng doanh nghiệp. Các thông số về quy mô nhân sự, danh mục dịch vụ và khối lượng nghiệp vụ trình bày dưới đây đều là \textbf{giả định của tình huống nghiên cứu}, được thiết kế nhất quán để kiểm chứng tính đúng đắn của quy trình kiểm soát chi phí.
+
+Về cơ cấu tổ chức, doanh nghiệp có quy mô \textbf{12 nhân sự}, vận hành qua bốn nhóm vai trò nghiệp vụ cùng một vai trò quản trị nền tảng:
+\begin{itemize}
+\item \textbf{Nhóm Kỹ thuật (9 kỹ sư):} trực tiếp sử dụng hạ tầng và công cụ công nghệ trên nhiều dự án; gửi phiếu ghi nhận sản lượng tiêu thụ hàng tháng. Trên bộ mẫu có ba tài khoản đại diện \texttt{EngineerA}, \texttt{EngineerB} và \texttt{EngineerC}.
+\item \textbf{Quản lý dự án (PM / Trưởng kỹ thuật):} kiểm tra và xác nhận tính hợp lệ của số đo tiêu thụ thuộc dự án phụ trách; lập đề xuất ngân sách hàng tháng cho dự án. Ba tài khoản mẫu \texttt{PMA}, \texttt{PMB} và \texttt{PMC} minh họa cơ chế phân tách phạm vi dự án trên 1C.
+\item \textbf{Kế toán} (\texttt{Accountant}): tiếp nhận hóa đơn dịch vụ công nghệ từ nhà cung cấp, thực hiện phân bổ chi phí trực tiếp hoặc theo bảng đo đã xác nhận và đối chiếu khớp sổ.
+\item \textbf{Giám đốc / CFO} (\texttt{Director}): phê duyệt hoặc trả lại đề xuất ngân sách, ban hành hạn mức tháng chính thức và theo dõi tình hình sử dụng ngân sách toàn công ty.
+\item \textbf{Quản trị viên} (\texttt{Admin}): thiết lập danh mục chuẩn và gán nhân sự vào từng dự án trên bảng phân công.
+\end{itemize}
+
+Về khối lượng nghiệp vụ giả định, hệ thống quản lý \textbf{5 dự án} (\texttt{A} --- Cổng bảo hành, \texttt{B} --- Điều phối giao hàng, \texttt{C} --- Đặt lịch, \texttt{D} --- Báo cáo tồn kho, \texttt{E} --- Xử lý hồ sơ), \textbf{5 nhà cung cấp} (\texttt{V001}–\texttt{V005}) và \textbf{5 dịch vụ công nghệ} (\texttt{S001} Cloud theo giờ máy, \texttt{S002} IDE theo ghế, \texttt{S003} API theo nghìn lượt gọi, \texttt{S004} Lưu trữ theo GB-tháng, \texttt{S005} Giám sát theo gói). Hóa đơn đầu vào gồm cả loại gắn trực tiếp cho một dự án (\texttt{Direct}) và loại dùng chung nhiều dự án như hạ tầng Cloud (\texttt{ByUsage}). Hình~\ref{fig:actor-flow} khái quát luồng phối hợp giữa bốn nhóm tác nhân chính.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+box/.style={draw=Frame, rounded corners=4pt, fill=Accent!6, align=center, font=\footnotesize, minimum height=2.0cm, text width=3.15cm},
+arr/.style={->, thick, draw=Accent}
+]
+\node[box] (tech) at (0,0) {\textbf{Kỹ thuật}\\(\texttt{EngineerA/B/C})\\Lập số đo sử dụng};
+\node[box] (pm) at (3.75,0) {\textbf{PM}\\(\texttt{PMA/B/C})\\Xác nhận \& đề xuất NS};
+\node[box] (acc) at (7.50,0) {\textbf{Kế toán}\\(\texttt{Accountant})\\Hóa đơn \& phân bổ};
+
+\node[box] (dir) at (11.25,0) {\textbf{Director / CFO}\\(\texttt{Director})\\Duyệt \& ghi hạn mức};
+\draw[arr] (tech.east) -- (pm.west);
+\draw[arr] (pm.east) -- (acc.west);
+\draw[arr, <->] (acc.east) -- (dir.west);
+\draw[<->, dashed, thick, draw=Accent] (pm.south) -- ++(0,-0.65) coordinate (p1) -- (p1 -| dir.south) node[midway, below=4pt, font=\footnotesize] {Đề xuất ngân sách \& hạn mức được duyệt} -- (dir.south);
+\end{tikzpicture}
+\caption[Luồng phối hợp giữa bốn nhóm tác nhân]{Luồng phối hợp nghiệp vụ giữa bốn nhóm tác nhân chính tại Hello, world! (Admin hỗ trợ phân công dự án ở nền danh mục).}
+\label{fig:actor-flow}
+\end{figure}
+\section{Vấn đề quản trị và tiêu chí đánh giá}
+Khi vận hành bằng bảng tính rời rạc, chi phí thực tế từ hóa đơn và kế hoạch ngân sách dễ lệch pha cả về phạm vi lẫn kỳ hạch toán. Giải pháp tập trung xử lý ba vấn đề quản trị (\textbf{VĐ1--VĐ3}) gắn với các tiêu chí kiểm chứng định lượng sau:
+\begin{itemize}
+\item \textbf{VĐ1 --- Phân bổ thiếu nguồn:} Nếu số đo kỹ thuật tách rời chứng từ chi phí, kế toán có thể bỏ sót một dự án trong bảng đo dùng chung mà tổng tiền phân bổ vẫn bằng đúng giá trị hóa đơn. \textit{Tiêu chí:} trên hóa đơn \texttt{TB004} (\texttt{CL-1126}, \texttt{10.000.000 VND}, \texttt{CLOUD-2026-11} gồm dự án A = 70 giờ, dự án B = 30 giờ), khi đủ nguồn A/B hệ thống chia đúng \texttt{7.000.000 / 3.000.000 VND} (chênh lệch 0); khi bỏ nguồn B (ca âm \texttt{PB-01}), cả thao tác Xem trước lẫn Ghi sổ trực tiếp đều chặn và nêu đích danh thiếu dự án B, đồng thời \texttt{TB004} có \texttt{0} phát sinh (\texttt{ProjectCosts} còn 4 dòng); khi chọn lại đủ A/B và ghi lại, hệ thống khôi phục đúng 2 phát sinh (toàn sổ trở về 6 dòng). Dẫn chứng: \texttt{TC-02}, \texttt{TC-03}, \texttt{TC-06}.
+\item \textbf{VĐ2 --- Hiệu lực hạn mức và truy nguyên biến động:} Dùng lẫn đề xuất đã duyệt (\texttt{Approved}) với hạn mức đã ghi sổ sẽ khiến báo cáo hiển thị ngân sách khi CFO chưa chính thức ban hành hạn mức tháng; đồng thời cần phân biệt rạch ròi giữa \textit{Chưa có ngân sách} (chưa tồn tại bản ghi hạn mức) với \textit{Hạn mức bằng 0} (có bản ghi \texttt{0 VND}, mọi chi phí đều bị cảnh báo \textit{Vượt hạn mức}). \textit{Tiêu chí:} trước khi ghi sổ \texttt{PB004} tháng 11/2026, chi phí vẫn ghi nhận nhưng hiển thị trạng thái \textit{Chưa có ngân sách}; sau khi ghi sổ \texttt{PB004}, toàn kỳ 08--12/2026 khớp hạn mức \texttt{72.500.000 VND}, thực tế \texttt{14.400.000 VND}, còn lại \texttt{58.100.000 VND}; riêng tháng 11/2026 dự án A vượt \texttt{500.000 VND} (truy nguyên về \texttt{TB004} 7 triệu + \texttt{TB005} 2 triệu so với \texttt{PB004} 8,5 triệu) và dự án B còn \texttt{1.000.000 VND} (\texttt{TB004} 3 triệu so với \texttt{PB004} 4 triệu). Dẫn chứng: \texttt{TC-04}, \texttt{TC-05}, \texttt{TC-08}, \texttt{TC-09}.
+\item \textbf{VĐ3 --- Phạm vi truy cập và trách nhiệm dữ liệu:} Hệ thống phải tách chặt phạm vi xem và thao tác theo vai trò và dự án nhưng vẫn giữ dấu vết phê duyệt minh bạch. \textit{Tiêu chí:} \texttt{PMA} chỉ thấy dự án A, \texttt{PMB} chỉ thấy dự án B, \texttt{PMC} thấy C/D/E; \texttt{EngineerA} bị chặn thao tác với dự án B; \texttt{Accountant} chỉ đọc phiếu số đo \texttt{Confirmed} (không thấy phiếu \texttt{Submitted}); \texttt{Director} xem được hóa đơn nhưng bị chặn ghi sổ \texttt{TechnologyBills} và khi trả lại đề xuất phải lưu đủ \texttt{ActorId}, thời điểm và lý do vào bảng \texttt{Transitions}. Dẫn chứng: \texttt{TC-01}, \texttt{TC-05}, \texttt{TC-07}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption[Vấn đề quản trị, mục tiêu và tiêu chí kiểm chứng]{Tổng hợp ba vấn đề quản trị, mục tiêu thiết kế và tiêu chí kiểm chứng}
+\label{tab:vd-summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.85cm}@{}}
+\toprule
+\textbf{Mã VĐ} & \textbf{Rủi ro nghiệp vụ} & \textbf{Mục tiêu thiết kế} & \textbf{Tiêu chí kiểm chứng định lượng} & \textbf{Ca TC} \\
+\midrule
+\textbf{VĐ1} & Chọn thiếu nguồn dự án nhưng tổng phân bổ vẫn khớp hóa đơn & Khóa đủ tập nguồn theo mã bảng đo -- dịch vụ -- tháng trước khi ghi sổ & \texttt{TB004} chia 7 và 3 triệu VND khi đủ A/B; chặn \texttt{PB-01} nêu thiếu B (0 phát sinh); khôi phục 2 phát sinh (6 dòng toàn sổ) & \texttt{TC-02}, \texttt{TC-03}, \texttt{TC-06} \\
+\textbf{VĐ2} & Nhầm đề xuất đã duyệt với hạn mức hiệu lực; không tách không ngân sách và hạn mức 0 & Chỉ ghi nhận hạn mức khi ghi sổ phiếu tháng; tách rõ 4 trạng thái báo cáo & Trước ghi \texttt{PB004}: Chưa có NS; sau ghi: 72,5 / 14,4 / 58,1 triệu VND. Tháng 11, A vượt 500.000~VND (\texttt{TB004+TB005}), B còn 1 triệu VND & \texttt{TC-04}, \texttt{TC-05}, \texttt{TC-08}, \texttt{TC-09} \\
+\textbf{VĐ3} & Lộ dữ liệu chéo dự án; thiếu dấu vết trả lại hoặc vượt quyền ghi sổ & Phân tách menu, RLS theo dự án/trạng thái và kiểm tra tầng máy chủ & \texttt{PMA/B/C} thấy đúng A / B / C--E; \texttt{EngineerA} bị chặn ở B; \texttt{Director} bị chặn ghi sổ hóa đơn; lưu đủ \texttt{Transitions} & \texttt{TC-01}, \texttt{TC-05}, \texttt{TC-07} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Phạm vi và cách tiếp cận}
+Phiên bản hoàn thiện \textbf{v2.1} tổ chức giải pháp thành ba phân hệ độc lập trên giao diện người dùng: \textbf{Usage Tracking} (ghi nhận và xác nhận số đo kỹ thuật), \textbf{Billing and Allocation} (hóa đơn công nghệ, phân bổ chi phí và đối chiếu phân bổ), và \textbf{Project Budgeting} (phân công dự án, đề xuất, duyệt hạn mức tháng và so sánh ngân sách).
+
+Đơn vị phân tích xuyên suốt là cặp \textbf{Dự án $\times$ Tháng dương lịch}, trong đó mọi ngày đại diện kỳ (\texttt{ServiceMonth}, \texttt{BudgetMonth}) đều được chuẩn hóa về ngày 01 đầu tháng; đơn vị hạch toán tiền tệ là \textbf{VND nguyên đồng}, còn sản lượng kỹ thuật hỗ trợ đến 3 chữ số thập phân theo \texttt{UsageUnit}. Phương pháp thực hiện gồm phân tích quy trình theo tác nhân~\cite{brief}, thiết kế đối tượng 1C~\cite{metadata} và kiểm thử trên bộ dữ liệu mẫu. Bản dùng để đối chiếu báo cáo là \texttt{HelloWorld\_v2.1.dt}. Mốc thực hiện từng ca từ \texttt{TC-00} đến \texttt{TC-09}, bao gồm các phép thử trên bản sao, được ghi ở Chương~\ref{sec:ket-qua} và Bảng~\ref{tab:tc-matrix}.
+
+Các nội dung kế toán doanh nghiệp nằm ngoài phạm vi kiểm soát chi phí dự án --- gồm tiền lương nhân sự, hợp đồng và nghiệm thu phía khách hàng, công nợ phải trả/phải thu, chi phí sản xuất kinh doanh dở dang (WIP), tính giá vốn và mô hình dự báo ngân sách --- được đặt ngoài ranh giới hệ thống để bảo đảm trọng tâm và khả năng vận hành ổn định trong khuôn khổ cuộc thi.

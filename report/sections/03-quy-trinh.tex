@@ -1,0 +1,95 @@
+\mucchinh{Quy trình nghiệp vụ}\label{ch:quy-trinh}
+Chương này trình bày hai luồng vận hành cốt lõi trên phiên bản \texttt{v2.1}: Luồng~A kiểm soát số đo và phân bổ chi phí thực tế (\texttt{ProjectCosts}), và Luồng~B lập, duyệt và ban hành hạn mức ngân sách (\texttt{ApprovedBudgets}). Hai luồng hội tụ tại khóa nghiệp vụ \textit{Dự án--Tháng} để hỗ trợ điều hành.
+
+\section{Số đo sử dụng và phân bổ chi phí}\label{sec:quy-trinh-chi-phi}
+Theo khung FinOps, việc phân bổ chi phí dùng chung đòi hỏi xác định đối tượng chịu phí và quy tắc phân chia~\cite{allocation}. Cooper và Kaplan phân biệt chi phí của nguồn lực được cung ứng với chi phí của phần nguồn lực thực sự được sử dụng~\cite{cooper1992}. Khi nghiên cứu chi phí dịch vụ sân bay, Li so sánh các phương pháp phân chia chi phí chung giữa các bên sử dụng dịch vụ~\cite{li2014}. Hai nghiên cứu gợi ra một câu hỏi cho hóa đơn Cloud của nhóm: số đo nào phản ánh mức sử dụng của từng dự án?
+
+Với hóa đơn \texttt{TB004}, nhóm chọn số giờ máy đã xác nhận. Dự án A sử dụng 70 giờ và B sử dụng 30 giờ nên A chịu 70\% chi phí. Nếu chỉ tính trên dòng A, tỷ trọng của A sẽ tăng lên 100\% dù tổng phân bổ vẫn khớp hóa đơn. Vì vậy, hệ thống kiểm tra đủ nguồn số đo trước khi tính tỷ trọng. Quy tắc này phân bổ toàn bộ giá trị hóa đơn và chưa tách riêng chi phí công suất nhàn rỗi.
+
+Luồng~A tách bạch vai trò ghi nhận số đo, vai trò xác nhận phạm vi dự án và vai trò kế toán ghi sổ chi phí, qua đó ngăn chặn phân bổ thiếu nguồn ngay trên máy chủ. Hình~\ref{fig:flow-usage-cost} mô tả toàn bộ chuỗi trạng thái, điểm kiểm soát và kết quả ghi sổ trên ba làn vai trò.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+lane/.style={draw=Frame, fill=Frame!12, rounded corners=2pt, font=\footnotesize\bfseries, text width=1.85cm, align=center, minimum height=1.25cm},
+stepbox/.style={draw=Accent, fill=white, rounded corners=3pt, font=\scriptsize, text width=3.55cm, align=center, inner sep=4pt, minimum height=1.05cm},
+warnbox/.style={draw=red!70!black, fill=red!5, rounded corners=3pt, font=\scriptsize, text width=4.8cm, align=center, inner sep=4pt, minimum height=0.85cm},
+arr/.style={->, >=stealth, thick, draw=Accent!85!black}
+]
+\draw[Frame!45, dashed] (0.0,4.30) -- (15.3,4.30);
+\draw[Frame!45, dashed] (0.0,1.88) -- (15.3,1.88);
+\node[lane] at (1.05,5.50) {Kỹ thuật\\(Engineer)};
+\node[lane] at (1.05,3.10) {Quản lý dự án\\(PM)};
+\node[lane] at (1.05,0.65) {Kế toán\\(Accountant)};
+\node[stepbox] (k1) at (4.35,5.50) {Lập số đo (\texttt{Draft})\\\texttt{US-01} (A, 70h), \texttt{US-02} (B, 30h)};
+\node[stepbox] (k2) at (8.75,5.50) {Gửi xác nhận (\texttt{Submitted})\\Bảng đo \texttt{CLOUD-2026-11}};
+\node[stepbox] (p1) at (8.75,3.10) {Xác nhận (\texttt{Confirmed})\\Trong phạm vi dự án được giao};
+\node[stepbox] (p2) at (13.35,3.10) {Trả lại (\texttt{Returned})\\Ghi lý do vào \texttt{Transitions}};
+\node[stepbox] (a1) at (4.35,0.65) {Lập hóa đơn \texttt{TB004} (\texttt{CL-1126})\\10.000.000~VND, \texttt{ByUsage}};
+\node[stepbox] (a2) at (8.75,0.65) {Gắn \texttt{SourceUsage} + \texttt{LineKey}\\Kiểm soát đủ nguồn (\texttt{PB-01})};
+\node[stepbox] (a3) at (13.35,0.65) {Xem trước \& Ghi sổ\\Ghi \texttt{ProjectCosts} (2 dòng A, B)};
+\node[warnbox] (pb01) at (8.75,-1.20) {Thiếu nguồn B (\texttt{PB-01}): Chặn cả Xem trước \& Ghi sổ, báo thiếu B (0 phát sinh)};
+\draw[arr] (k1.east) -- (k2.west);
+\draw[arr] (k2.south) -- (p1.north);
+\draw[arr] (p1.east) -- (p2.west);
+\node[font=\scriptsize] at (11.05,3.91) {Từ chối};
+\draw[arr, dashed] (p2.north) |- (k2.east);
+\node[above, font=\scriptsize] at (11.98,5.50) {Sửa gửi lại};
+\draw[arr] (p1.south) -- node[right, font=\scriptsize, fill=white, inner sep=1pt]{\texttt{Confirmed}} (a2.north);
+\draw[arr] (a1.east) -- (a2.west);
+\draw[arr] (a2.east) -- (a3.west);
+\node[font=\scriptsize] at (11.05,1.60) {Đủ A, B};
+\draw[arr, draw=red!70!black] (a2.south) -- (pb01.north);
+\end{tikzpicture}
+\caption[Luồng A – Ghi nhận số đo và phân bổ chi phí]{Luồng xử lý số đo sử dụng và phân bổ chi phí trên ba vai trò (Luồng~A).}
+\label{fig:flow-usage-cost}
+\end{figure}
+Quy trình thực thi trên \texttt{UsageSubmissions} và \texttt{TechnologyBills} gồm bốn bước kiểm soát sau:
+\begin{enumerate}
+\item \textbf{Lập và gửi phiếu số đo:} Kỹ sư trong phạm vi \texttt{ProjectAssignments} tạo phiếu \texttt{UsageSubmissions} (\texttt{Draft} $\to$ \texttt{Submitted}) theo đúng dự án, dịch vụ và kỳ \texttt{ServiceMonth}. Ví dụ tháng 11/2026: \texttt{US-01} (số \texttt{000000001}, Dự án~A, 70~giờ) và \texttt{US-02} (số \texttt{000000004}, Dự án~B, 30~giờ) cùng dùng mã bảng đo \texttt{CLOUD-2026-11}.
+\item \textbf{Xác nhận hoặc trả lại có lý do:} PM phụ trách dự án kiểm tra và chuyển phiếu sang \texttt{Confirmed}, hoặc trả lại (\texttt{Returned}) kèm lý do bắt buộc lưu vào bảng \texttt{Transitions} (như phiếu \texttt{US-04} bị trả lại với lý do ``Bổ sung bảng đo gốc\textquotesingle\textquotesingle{}). Chỉ phiếu \texttt{Confirmed} mới hiển thị cho \texttt{Accountant} chọn làm nguồn.
+\item \textbf{Phân biệt \texttt{Direct} / \texttt{ByUsage} và xem trước:} Kế toán chọn \texttt{Direct} cho hóa đơn gắn thẳng một dự án (như \texttt{TB005 / IDE-1126}, 2.000.000~VND cho Dự án~A) và \texttt{ByUsage} cho hóa đơn dùng chung (như \texttt{TB004 / CL-1126}, 10.000.000~VND). Trước khi ghi sổ, hệ thống cho phép \textit{Xem trước phân bổ} để kiểm tra tỷ trọng từng dự án.
+\item \textbf{Chặn thiếu nguồn (\texttt{PB-01}) và ghi sổ:} Khi bỏ bớt nguồn Dự án~B trong lúc \texttt{US-02} vẫn \texttt{Confirmed}, máy chủ chặn cả Xem trước lẫn Ghi sổ, nêu đích danh thiếu Dự án~B (\texttt{TB004} còn 0 phát sinh, toàn sổ \texttt{ProjectCosts} chỉ có 4 dòng). Khi chọn lại đủ A và B rồi ghi sổ (hoặc ghi lại), cơ chế theo \texttt{Recorder} thay thế sạch bộ biến động cũ, khôi phục đúng 2 dòng của \texttt{TB004} (toàn sổ 6 dòng) (Bảng~\ref{tab:kiem-thu-tong-hop}, TC-06).
+\end{enumerate}
+
+Việc phân bổ và kiểm soát chi phí tuân thủ ba quy tắc kế toán--quản trị cốt lõi sau:
+\begin{itemize}
+\item \textbf{Công thức phân bổ và làm tròn nguyên đồng VND:} Tiền phân bổ cho mỗi dự án bằng $\mbox{Tiền dòng} \times \frac{\mbox{Số đo dự án}}{\sum \mbox{Số đo nguồn}}$. Hệ thống lấy phần nguyên và phân phối phần dư từng đồng theo phương pháp phần dư lớn nhất (phá hòa theo thứ tự mã dự án); ví dụ 100~VND chia đều ba dự án A, B, C cho kết quả 34 / 33 / 33~VND. Với \texttt{TB004} (tỷ lệ 70/30), Dự án~A nhận 7.000.000~VND và Dự án~B nhận 3.000.000~VND (chênh lệch bằng 0).
+\item \textbf{Quy tắc vượt hạn mức:} Hóa đơn nhà cung cấp thực tế hợp lệ vẫn được ghi sổ đầy đủ vào \texttt{ProjectCosts} dù dự án đã chạm hoặc vượt hạn mức; phần vượt được cảnh báo trực tiếp trên báo cáo để ban giám đốc xử lý.
+\item \textbf{Chặn trùng hóa đơn:} Máy chủ chuẩn hóa và khóa trùng theo cặp (\texttt{Vendor}, \texttt{InvoiceNumber}), chặn các bản nhập lặp như \texttt{cl-1126} có khoảng trắng hoặc khác hoa thường so với \texttt{CL-1126}.
+\end{itemize}
+
+Bảng~\ref{tab:trace-flow-a} tóm tắt mạch truy nguyên đầy đủ từ số đo gốc đến sổ tích lũy chi phí (ca \texttt{TC-02}, \texttt{TC-03}, \texttt{TC-06}).
+\begin{table}[htbp]
+\centering
+\caption[Truy nguyên số đo và chi phí tháng 11/2026]{Truy nguyên dữ liệu tháng 11/2026 từ \texttt{US-01}/\texttt{US-02} qua \texttt{TB004} tới \texttt{ProjectCosts}.}
+\label{tab:trace-flow-a}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+\textbf{Phiếu số đo} & \textbf{Dự án \& số đo} & \textbf{Hóa đơn \& liên kết} & \textbf{Phát sinh \texttt{ProjectCosts}} \\
+\midrule
+\texttt{US-01} (\texttt{000000001}, \texttt{Confirmed}) & Dự án~A: 70 giờ (\texttt{CLOUD-2026-11}) & \texttt{TB004} (\texttt{CL-1126}), \texttt{ByUsage}, 10.000.000~VND & Dự án~A, S001 Cloud: 7.000.000~VND (tỷ trọng 70\%) \\
+\texttt{US-02} (\texttt{000000004}, \texttt{Confirmed}) & Dự án~B: 30 giờ (\texttt{CLOUD-2026-11}) & Gắn \texttt{SourceUsage} + \texttt{LineKey} của A, B & Dự án~B, S001 Cloud: 3.000.000~VND (tỷ trọng 30\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\input{sections/03b-ngan-sach}
+
+\section{Từ phát sinh đến quyết định quản trị}\label{sec:tu-phat-sinh-den-quyet-dinh}
+Trên báo cáo so sánh ngân sách, Luồng~A (\texttt{ProjectCosts}) cung cấp tổng chi phí thực tế theo từng cặp \textit{Dự án--Tháng}, còn Luồng~B (\texttt{ApprovedBudgets}) cung cấp hạn mức hiệu lực tương ứng. Khi hai luồng hội tụ tại kỳ tháng 11/2026 (Bảng~\ref{tab:converge-m11}), chênh lệch ngân sách lập tức được truy nguyên về từng hóa đơn để ban giám đốc ra quyết định điều hành kịp thời thay vì chỉ dừng ở số tổng cộng.
+\begin{table}[htbp]
+\centering
+\caption[Đối chiếu hai luồng theo dự án và tháng]{Hội tụ Luồng~A và Luồng~B trên khóa Dự án--Tháng tại kỳ tháng 11/2026.}
+\label{tab:converge-m11}
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.65cm} >{\raggedleft\arraybackslash}p{2.45cm} >{\raggedleft\arraybackslash}p{2.45cm} >{\raggedleft\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Dự án} & \textbf{Chi phí (Luồng~A)} & \textbf{Hạn mức (Luồng~B)} & \textbf{Chênh lệch} & \textbf{Quyết định quản trị} \\
+\midrule
+Dự án~A & 9.000.000 & 8.500.000 & $-500.000$ & \textbf{Vượt hạn mức}: truy về \texttt{TB004} (7 triệu VND) và \texttt{TB005} (2 triệu VND) để rà soát giờ Cloud hoặc đề xuất bổ sung ngân sách. \\
+Dự án~B & 3.000.000 & 4.000.000 & $+1.000.000$ & \textbf{Còn hạn mức}: còn 25\% dư địa chi tiêu Cloud và dịch vụ bổ trợ trong tháng. \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,118 @@
+\mucchinh{Hệ thống báo cáo}\label{ch:bao-cao}
+
+Hệ thống báo cáo trên nền tảng 1C:Enterprise được xây dựng bằng công cụ \textit{Data Composition System} (DCS)~\cite{dcs}, tách bạch thành hai nhóm phục vụ hai tầng quyết định khác nhau trong quy trình kiểm soát chi phí trên phiên bản \texttt{v2.1}: báo cáo tác nghiệp cho kế toán đối chiếu hóa đơn và báo cáo quản trị cho lãnh đạo cùng quản lý dự án theo dõi hạn mức ngân sách. Bảng~\ref{tab:tong-hop-bao-cao} tóm tắt sáu thuộc tính thiết kế và kết quả chuẩn của hai báo cáo trên bộ dữ liệu mẫu.
+
+\begin{table}[htbp]
+\centering
+\caption[Hai báo cáo DCS của giải pháp]{Tổng hợp hai nhóm báo cáo DCS trên phiên bản \texttt{v2.1}.}
+\label{tab:tong-hop-bao-cao}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.48cm} >{\raggedright\arraybackslash}p{2.86cm} >{\raggedright\arraybackslash}p{2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.91cm} >{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+\textbf{Nhóm} & \textbf{Báo cáo \& đường dẫn v2.1} & \textbf{Người dùng} & \textbf{Câu hỏi quản trị} & \textbf{Bộ lọc kỳ} & \textbf{Chỉ tiêu \& kết quả (VND)} \\
+\midrule
+Tác nghiệp & \texttt{Bill Reconciliations} (\textit{Billing and Allocation $\rightarrow$ Reports}) & \texttt{Accountant} (và \texttt{Director} xem) & Hóa đơn nào phân bổ đủ, hóa đơn nào còn chênh giữa tiền nguồn và tiền đã phân bổ? & \texttt{ServiceMonth} từ 01/10/2026 đến 01/11/2026 & 5 hóa đơn: Nguồn = 14.400.000; Đã phân bổ = 14.400.000; Chênh lệch = 0 \\
+\addlinespace
+Quản trị & \texttt{Project Budget Comparisons} (\textit{Project Budgeting $\rightarrow$ Reports}) & \texttt{Director} (toàn công ty); \texttt{PMA/B/C} (theo dự án) & Dự án nào, tháng nào còn, hết, vượt hạn mức hay chưa có ngân sách? & \texttt{Period} từ 01/08/2026 đến 01/12/2026 (hoặc riêng 11/2026) & 25 dòng: Hạn mức = 72.500.000; Thực tế = 14.400.000; Còn lại = 58.100.000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Báo cáo tác nghiệp: Bill Reconciliations}\label{sec:bc-bill-reconciliations}
+
+Báo cáo \texttt{Bill Reconciliations} được mở theo đường dẫn \texttt{Billing and Allocation $\rightarrow$ Reports $\rightarrow$ Bill Reconciliations} dưới tài khoản \texttt{Accountant}, với bộ lọc kỳ \texttt{ServiceMonth} từ 01/10/2026 đến 01/11/2026. Báo cáo trả lời câu hỏi tác nghiệp cốt lõi trước khi khóa sổ: hóa đơn nhà cung cấp nào đã được phân bổ trọn vẹn vào chi phí dự án và hóa đơn nào đang phát sinh chênh lệch cần xử lý.
+
+Báo cáo hiển thị ba chỉ tiêu. \textbf{Nguồn} là tổng tiền trên các dòng hóa đơn. \textbf{Đã phân bổ} là tổng chi phí ghi trong \texttt{ProjectCosts} theo chứng từ ghi sổ (\texttt{Recorder}). \textbf{Chênh lệch} bằng Nguồn trừ Đã phân bổ. Bảng~\ref{tab:bill-reconciliations} đối chiếu đủ năm hóa đơn kỳ 10--11/2026. Hai cột Nguồn và Đã phân bổ cùng đạt \textbf{14.400.000~VND}, chênh lệch \textbf{0~VND}.
+
+\begin{table}[htbp]
+\centering
+\caption[Đối chiếu năm hóa đơn kỳ 10–11/2026]{Kết quả đối chiếu năm hóa đơn trên \texttt{Bill Reconciliations} (kỳ 10--11/2026, đơn vị: VND).}
+\label{tab:bill-reconciliations}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2cm} >{\raggedright\arraybackslash}p{1.67cm} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{2.05cm} >{\raggedleft\arraybackslash}p{2.15cm} >{\raggedleft\arraybackslash}p{1.87cm}@{}}
+\toprule
+\textbf{Chứng từ / Số HĐ} & \textbf{Kỳ dịch vụ} & \textbf{Phương pháp \& phạm vi phân bổ} & \textbf{Nguồn} & \textbf{Đã phân bổ} & \textbf{Chênh lệch} \\
+\midrule
+\texttt{TB001 / API-1026} & 10/2026 & \texttt{Direct} $\rightarrow$ Dự án C & 1.000.000 & 1.000.000 & 0 \\
+\texttt{TB002 / LT-1026} & 10/2026 & \texttt{Direct} $\rightarrow$ Dự án D & 800.000 & 800.000 & 0 \\
+\texttt{TB003 / GS-1026} & 10/2026 & \texttt{Direct} $\rightarrow$ Dự án E & 600.000 & 600.000 & 0 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Cộng kỳ 10/2026 (3 hóa đơn)}} & \textit{2.400.000} & \textit{2.400.000} & \textit{0} \\
+\midrule
+\texttt{TB004 / CL-1126} & 11/2026 & \texttt{ByUsage} (\texttt{US-01} 70h, \texttt{US-02} 30h $\rightarrow$ A, B) & 10.000.000 & 10.000.000 & 0 \\
+\texttt{TB005 / IDE-1126} & 11/2026 & \texttt{Direct} $\rightarrow$ Dự án A & 2.000.000 & 2.000.000 & 0 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Cộng kỳ 11/2026 (2 hóa đơn)}} & \textit{12.000.000} & \textit{12.000.000} & \textit{0} \\
+\midrule
+\textbf{Tổng cộng (5 hóa đơn)} & \textbf{10--11/2026} & \textbf{Khớp 100\% nguồn và sổ chi phí} & \textbf{14.400.000} & \textbf{14.400.000} & \textbf{0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Đối với hóa đơn Cloud \texttt{TB004} (\texttt{CL-1126}, kỳ 11/2026), tiền nguồn và tiền đã phân bổ cùng bằng 10.000.000~VND. Hai dòng trong \texttt{ProjectCosts} ghi 7.000.000~VND cho A và 3.000.000~VND cho B, cho phép truy nguyên giá trị đã phân bổ về từng dự án. Kết quả khi thiếu nguồn B được trình bày ở Chương~\ref{sec:ket-qua}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,trim=0 20 0 0,clip]{figures/minh-chung-v21-sach/no-pointer-bill.png}
+\caption[Bill Reconciliations theo tài khoản Accountant]{\textit{Bill Reconciliations}, tài khoản Accountant, kỳ 10--11/2026. Năm hóa đơn có tổng nguồn và tổng phân bổ cùng bằng 14.400.000~VND (v2.1).}
+\label{fig:bc-bill-reconciliations}
+\end{figure}
+
+
+\section{Báo cáo quản trị: Project Budget Comparisons}\label{sec:bc-budget-comparisons}
+
+Báo cáo \texttt{Project Budget Comparisons} được mở theo đường dẫn \texttt{Project Budgeting $\rightarrow$ Reports $\rightarrow$ Project Budget Comparisons} dưới tài khoản \texttt{Director}, bộ lọc kỳ từ 01/08/2026 đến 01/12/2026. Báo cáo trả lời câu hỏi quản trị trọng tâm: trong từng tháng và từng dự án, mức sử dụng chi phí thực tế đang ở ngưỡng nào so với hạn mức đã được ban hành chính thức.
+
+Về cơ chế dữ liệu, công cụ DCS thực hiện phép ghép đầy đủ hai tập khóa \texttt{(Tháng, Dự án)} giữa bảng hạn mức hiệu lực \texttt{ApprovedBudgets} và bảng tổng hợp chi phí phát sinh \texttt{ProjectCosts}, sau đó tính chỉ tiêu \textbf{Còn lại = Hạn mức $-$ Thực tế}. Trên toàn kỳ 08--12/2026 gồm 25 dòng dự án--tháng, tổng hợp cấp công ty cho thấy tổng \textbf{Hạn mức = 72.500.000~VND}, tổng \textbf{Thực tế = 14.400.000~VND} và tổng \textbf{Còn lại = 58.100.000~VND}. Chi phí thực tế 14,4 triệu VND khớp với tổng phân bổ của năm hóa đơn tại Mục~\ref{sec:bc-bill-reconciliations}.
+
+Báo cáo phân loại rõ bốn trạng thái kiểm soát ngân sách theo từng dòng dự án--tháng:
+\begin{itemize}
+\item \textbf{Còn hạn mức} (\texttt{Còn lại > 0}): chi phí phát sinh vẫn nằm trong hạn mức đã ghi sổ, ví dụ Dự án B tháng 11/2026 còn \textbf{1.000.000~VND}.
+\item \textbf{Hết hạn mức} (\texttt{Còn lại = 0}): chi phí thực tế bằng đúng hạn mức được cấp; trạng thái này xuất hiện ngay tại tháng 10/2026 đối với Dự án C (\textit{Đặt lịch}) với Hạn mức 1.000.000~VND, Thực tế 1.000.000~VND và Còn lại 0~VND.
+\item \textbf{Vượt hạn mức} (\texttt{Còn lại < 0}): chi phí thực tế vượt quá hạn mức tháng và được tô nổi để ban giám đốc hành động; thực tế trên bộ dữ liệu gồm tháng 10/2026 Dự án D (\textit{Báo cáo tồn kho}) vượt \textbf{100.000~VND} (Hạn mức 700.000~VND, Thực tế 800.000~VND) và tháng 11/2026 Dự án A (\textit{Cổng bảo hành}) vượt \textbf{500.000~VND}.
+\item \textbf{Chưa có ngân sách}: dự án phát sinh chi phí hoặc nằm trong kỳ truy vấn nhưng chưa tồn tại bản ghi hạn mức hiệu lực trong \texttt{ApprovedBudgets} (ví dụ trước khi ghi sổ \texttt{PB004}). Trạng thái này được phân biệt rạch ròi với trường hợp \textbf{Hạn mức bằng 0}: khi có bản ghi hạn mức \texttt{0~VND} trong \texttt{ApprovedBudgets}, chỉ cần phát sinh một khoản chi phí nhỏ (như 100~VND ở ca kiểm thử \texttt{TC-08}) thì trạng thái lập tức chuyển thành \textbf{Vượt hạn mức} thay vì \textit{Chưa có ngân sách}.
+\end{itemize}
+
+Hình~\ref{fig:bc-director} hiển thị kỳ lọc và số liệu tổng hợp kỳ 08--12/2026 của \texttt{Director}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/minh-chung-v21-sach/no-pointer-budget.png}
+\caption[Project Budget Comparisons theo tài khoản Director]{\textit{Project Budget Comparisons}, tài khoản Director, kỳ 08--12/2026. Dòng tổng cho thấy hạn mức 72.500.000, thực tế 14.400.000 và còn lại 58.100.000~VND (v2.1).}
+\label{fig:bc-director}
+\end{figure}
+
+\section{Cùng báo cáo theo phạm vi vai trò}\label{sec:bc-pham-vi-vai-tro}
+
+Để kiểm chứng phân quyền đọc dữ liệu ngay trên báo cáo quản trị (\texttt{TC-05} và \texttt{TC-07}), báo cáo \texttt{Project Budget Comparisons} được chạy lại với kỳ lọc riêng tháng 11/2026 (tham số đầu kỳ và cuối kỳ đều đặt ngày 01/11/2026) dưới hai phiên đăng nhập quản lý dự án \texttt{PMA} và \texttt{PMB}:
+\begin{itemize}
+\item \textbf{Phiên \texttt{PMA} (phân công Dự án A):} bảng kết quả hiển thị đầy đủ năm cột (\textit{Dự án}, \textit{Trạng thái}, \textit{Hạn mức}, \textit{Thực tế}, \textit{Còn lại}) nhưng chỉ chứa duy nhất một dòng \textit{Cổng bảo hành} với các giá trị \textbf{8.500.000 / 9.000.000 / $-$500.000~VND} ở trạng thái \textbf{Vượt hạn mức}; toàn bộ các dự án B--E bị ẩn hoàn toàn.
+\item \textbf{Phiên \texttt{PMB} (phân công Dự án B):} bảng kết quả hiển thị đầy đủ năm cột và chỉ chứa duy nhất một dòng \textit{Điều phối giao hàng} với các giá trị \textbf{4.000.000 / 3.000.000 / 1.000.000~VND} ở trạng thái \textbf{Còn hạn mức}; các dự án A và C--E không xuất hiện.
+\end{itemize}
+
+Hình~\ref{fig:bc-pm-scope} đối chiếu hai kết quả cùng kỳ 11/2026 của \texttt{PMA} và \texttt{PMB}. Bảng~\ref{tab:truy-nguyen-t11} truy nguyên kết quả về \texttt{TB004}, \texttt{TB005} và \texttt{PB004}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth,height=.33\textheight,keepaspectratio]{figures/minh-chung-v21-sach/no-pointer-pma.png}\par\smallskip
+\includegraphics[width=.96\linewidth,height=.33\textheight,keepaspectratio]{figures/minh-chung-v21-sach/no-pointer-pmb.png}
+\caption[Báo cáo ngân sách theo phạm vi PMA và PMB]{Cùng kỳ 11/2026 trên v2.1. PMA (trên) chỉ thấy dự án A, vượt 500.000~VND. PMB (dưới) chỉ thấy dự án B, còn 1.000.000~VND.}
+\label{fig:bc-pm-scope}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption[Truy nguyên báo cáo tháng 11/2026 về chứng từ gốc]{Truy nguyên số liệu báo cáo tháng 11/2026 về chứng từ gốc (đơn vị: VND).}
+\label{tab:truy-nguyen-t11}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.26cm} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{1.86cm} >{\raggedright\arraybackslash}p{3.95cm}@{}}
+\toprule
+\textbf{Dự án} & \textbf{Hạn mức (\texttt{PB004})} & \textbf{Thực tế (\texttt{TB004}, \texttt{TB005})} & \textbf{Còn lại} & \textbf{Trạng thái \& giải thích} \\
+\midrule
+Dự án A (\textit{Cổng bảo hành}) & 8.500.000 (từ đề xuất \texttt{Approved}) & 7.000.000 (\texttt{TB004} Cloud 70h) + 2.000.000 (\texttt{TB005} IDE \texttt{Direct}) = \textbf{9.000.000} & $-$500.000 & \textbf{Vượt hạn mức}: phát sinh thêm \texttt{TB005} sau phần phân bổ Cloud khiến tổng vượt 500.000~VND \\
+\addlinespace
+Dự án B (\textit{Điều phối giao hàng}) & 4.000.000 (từ đề xuất \texttt{Approved}) & 3.000.000 (\texttt{TB004} Cloud 30h) = \textbf{3.000.000} & 1.000.000 & \textbf{Còn hạn mức}: mới sử dụng 75\% ngân sách tháng cho hạ tầng Cloud \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,89 @@
+\mucchinh{Các đối tượng quản lý}
+\label{ch:doi-tuong}
+
+Kiến trúc dữ liệu của giải pháp được thiết kế trên nền tảng metadata \texttt{1C:Enterprise} xoay quanh bốn nhóm đối tượng chuẩn: \texttt{Catalog} (danh mục), \texttt{Document} (chứng từ), \texttt{Information Register} (sổ thông tin) và \texttt{Accumulation Register} (sổ tích lũy)~\cite{metadata}. Toàn bộ mô hình liên kết chặt chẽ qua hai khóa nghiệp vụ trụ cột: \textbf{khóa Dự án--Tháng} dùng để ghép chi phí thực tế với hạn mức ngân sách trên báo cáo quản trị, và \textbf{khóa Mã bảng đo--Dịch vụ--Tháng} dùng để xác định tập nguồn số đo đầy đủ khi phân bổ hóa đơn dùng chung (\texttt{ByUsage}).
+
+\section{Danh mục và phân công}
+Nhóm danh mục và phân công thiết lập bộ từ điển chuẩn cho dự án, nhà cung cấp, dịch vụ công nghệ và quyền tham gia dự án của từng nhân sự. Bảng~\ref{tab:catalogs} tổng hợp bốn đối tượng nền tảng cùng khóa định danh và lý do lựa chọn loại đối tượng tương ứng trong 1C.
+
+\begin{table}[htbp]
+\centering
+\caption[Danh mục và phân công dự án]{Danh mục và bảng phân công dự án trong kiến trúc 1C:Enterprise}
+\label{tab:catalogs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.65cm}@{}}
+\toprule
+\textbf{Đối tượng 1C} & \textbf{Dữ liệu lưu} & \textbf{Khóa / Định danh} & \textbf{Lý do chọn loại đối tượng} & \textbf{Bước sử dụng} \\
+\midrule
+\texttt{Catalog.\allowbreak{}Projects} & Tên và mã dự án (5 dự án mẫu \texttt{A}–\texttt{E}) & \texttt{Code} (\texttt{A..E}), \texttt{Description} & Danh mục thực thể tham chiếu dài hạn, dùng làm chiều phân tích chi phí và ngân sách. & Toàn bộ quy trình \\
+\texttt{Catalog.\allowbreak{}Vendors} & Thông tin nhà cung cấp dịch vụ công nghệ \texttt{V001}–\texttt{V005} & \texttt{Code} (\texttt{V001..V005}), \texttt{Description} & Chuẩn hóa tên nhà cung cấp để kiểm tra trùng hóa đơn theo cặp chuẩn hóa (\texttt{Vendor}, \texttt{Invoice\allowbreak{}Number}). & Nhập \& đối chiếu hóa đơn \\
+\texttt{Catalog.\allowbreak{}Services} & Dịch vụ công nghệ và đơn vị đo \texttt{UsageUnit} (\texttt{S001}–\texttt{S005}) & \texttt{Code} (\texttt{S001..S005}), thuộc tính \texttt{UsageUnit} & Gắn đơn vị đo (giờ máy, ghế, nghìn lượt gọi, GB-tháng, gói) cố định theo từng dịch vụ. & Ghi số đo \& phân bổ \\
+\texttt{Information\allowbreak{}Register.\allowbreak{}Project\allowbreak{}Assignments} & Phân công nhân sự vào dự án theo vai trò (8 dòng mẫu) & Chiều: \texttt{Project}, \texttt{UserId}, \texttt{Assignment\allowbreak{}Role} & Không có biến động số liệu cộng dồn; chỉ cần tra cứu nhanh cặp người dùng--dự án (độc lập, không định kỳ). & Kiểm soát phạm vi \& quyền \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cơ chế phân quyền theo dự án dựa trên liên kết ba chiều giữa \textbf{Tài khoản} (\texttt{UserId} UUID) -- \textbf{Vai trò} (\texttt{AssignmentRole}) -- \textbf{Dự án} (\texttt{Project}) lưu trong \texttt{Project\allowbreak{}Assignments}. Khi người dùng đăng nhập, hệ thống nạp định danh hiện hành vào tham số phiên \texttt{SessionParameter.\allowbreak{}WorkflowUserId} để các truy vấn dữ liệu và hàm kiểm tra quyền đối chiếu tự động. Trên tập dữ liệu mẫu \texttt{HelloWorld\_v2.1.dt}, 8 dòng phân công phân tách rành mạch: 3 kỹ sư (\texttt{EngineerA/B/C} phụ trách tương ứng dự án \texttt{A/B/C}) và 3 quản lý dự án (\texttt{PMA} phụ trách \texttt{A}, \texttt{PMB} phụ trách \texttt{B}, \texttt{PMC} phụ trách \texttt{C, D, E}).
+\section{Chứng từ và quan hệ truy nguyên}
+Bốn loại chứng từ của hệ thống tách bạch rõ hai lớp nghiệp vụ: lớp \textbf{đề xuất và ghi nhận nguồn} (\texttt{UsageSubmissions}, \texttt{BudgetProposals}) và lớp \textbf{chứng từ ghi sổ chính thức} (\texttt{TechnologyBills}, \texttt{ProjectBudgets}). Bảng~\ref{tab:documents} tóm tắt cấu trúc bốn chứng từ, và Bảng~\ref{tab:enums} liệt kê bốn kiểu liệt kê (\texttt{Enum}) điều phối trạng thái và vai trò, làm nền cho các điểm chặn kiểm soát ở Chương~3 và phân quyền theo trạng thái ở Chương~6.
+
+\begin{table}[htbp]
+\centering
+\caption[Chứng từ và khóa liên kết truy nguyên]{Bốn chứng từ nghiệp vụ và khóa liên kết truy nguyên}
+\label{tab:documents}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Chứng từ 1C} & \textbf{Thuộc tính đầu phiếu} & \textbf{Bảng chi tiết} & \textbf{Vai trò và liên kết truy nguyên} \\
+\midrule
+\texttt{Document.\allowbreak{}Usage\allowbreak{}Submissions} & \texttt{Service\allowbreak{}Month}, \texttt{Service}, \texttt{Usage\allowbreak{}Code}, \texttt{Status} & \texttt{Usage\allowbreak{}Lines}, \texttt{Transitions} & Ghi nhận sản lượng tiêu thụ theo dự án; tạo thành khóa (\texttt{Usage\allowbreak{}Code}, \texttt{Service}, \texttt{Service\allowbreak{}Month}). \\
+\texttt{Document.\allowbreak{}Technology\allowbreak{}Bills} & \texttt{Vendor}, \texttt{Invoice\allowbreak{}Number}, \texttt{Service\allowbreak{}Month}, \texttt{Allocation\allowbreak{}Method}, \texttt{Total\allowbreak{}Amount} & \texttt{Usage\allowbreak{}Lines}, \texttt{Transitions} & Phân bổ và ghi chi phí vào \texttt{Project\allowbreak{}Costs}; cột \texttt{Source\allowbreak{}Usage} (gắn \texttt{LineKey}) truy ngược về \texttt{Usage\allowbreak{}Submissions}. \\
+\texttt{Document.\allowbreak{}Budget\allowbreak{}Proposals} & \texttt{Budget\allowbreak{}Month}, \texttt{Project}, \texttt{Status} & \texttt{Budget\allowbreak{}Lines}, \texttt{Transitions} & Đề xuất hạn mức tháng do PM lập; chỉ trạng thái \texttt{Approved} mới đủ điều kiện đưa vào phiếu ghi sổ ngân sách. \\
+\texttt{Document.\allowbreak{}Project\allowbreak{}Budgets} & \texttt{Budget\allowbreak{}Month}, \texttt{Total\allowbreak{}Budget} & \texttt{Budget\allowbreak{}Lines}, \texttt{Transitions} & Ghi sổ hạn mức vào \texttt{Approved\allowbreak{}Budgets}; cột \texttt{Source\allowbreak{}Proposal} truy ngược về từng \texttt{Budget\allowbreak{}Proposals} đã duyệt. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption[Các tập giá trị trạng thái và phân quyền]{Bốn Enum điều phối luồng trạng thái và phân quyền}
+\label{tab:enums}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tên Enum} & \textbf{Giá trị hợp lệ} & \textbf{Ý nghĩa kiểm soát luồng} \\
+\midrule
+\texttt{Allocation\allowbreak{}Methods} & \texttt{Direct}, \texttt{ByUsage} & Phân biệt hóa đơn trực tiếp 1 dự án và hóa đơn dùng chung chia theo số đo. \\
+\texttt{Usage\allowbreak{}Submission\allowbreak{}Statuses} & \texttt{Draft}, \texttt{Submitted}, \texttt{Returned}, \texttt{Confirmed} & Chỉ phiếu \texttt{Confirmed} mới được Kế toán đọc và lấy làm nguồn phân bổ. \\
+\texttt{Budget\allowbreak{}Proposal\allowbreak{}Statuses} & \texttt{Draft}, \texttt{Submitted}, \texttt{Returned}, \texttt{Approved} & Chỉ đề xuất \texttt{Approved} mới được đưa vào \texttt{ProjectBudgets}. \\
+\texttt{Project\allowbreak{}Assignment\allowbreak{}Roles} & \texttt{Technical\allowbreak{}Employee}, \texttt{Project\allowbreak{}Manager} & Phân vai trò kỹ thuật và quản lý dự án trong bảng phân công dự án. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+
+\begin{tikzpicture}[
+  doc/.style={draw=Accent, fill=Accent!5, rounded corners=4pt, text width=4.8cm, align=center, font=\footnotesize, inner sep=6pt},
+    src/.style={draw=black!50, fill=black!3, rounded corners=4pt, text width=4.8cm, align=center, font=\footnotesize, inner sep=6pt},
+      arr/.style={->, >=stealth, thick, Accent}
+      ]
+      \node[doc] (tb) at (0, 3.4) {\texttt{TechnologyBills}: \texttt{TB004}\\Hóa đơn Cloud tháng 11/2026\\(\texttt{ServiceMonth = 2026-11-01})};
+      \node[src] (us) at (9.6, 3.4) {\texttt{UsageSubmissions}: \texttt{US-01, US-02}\\Bảng đo \texttt{CLOUD-2026-11} (\texttt{Confirmed})\\Dự án A: 70 giờ; Dự án B: 30 giờ};
+      \node[doc] (pb) at (0, 0) {\texttt{ProjectBudgets}: \texttt{PB004}\\Phiếu ghi sổ hạn mức tháng 11/2026\\(\texttt{BudgetMonth = 2026-11-01})};
+      \node[src] (bp) at (9.6, 0) {\texttt{BudgetProposals} (5 đề xuất)\\5 phiếu đề xuất A--E tháng 11/2026\\(trạng thái \texttt{Approved})};
+      \draw[arr] (tb.east) -- node[above=2pt, font=\scriptsize, align=center] {\texttt{UsageLines.SourceUsage}\\(kèm \texttt{LineKey})} (us.west);
+      \draw[arr] (pb.east) -- node[above=2pt, font=\scriptsize, align=center] {\texttt{BudgetLines.SourceProposal}} (bp.west);
+      \end{tikzpicture}
+      \caption[Quan hệ truy nguyên giữa các chứng từ]{Truy nguyên chứng từ về số đo và đề xuất ngân sách. \texttt{ServiceMonth} và \texttt{BudgetMonth} lấy ngày đầu tháng của kỳ tương ứng, độc lập với ngày lập chứng từ (\texttt{Date}).}
+      \label{fig:traceability}
+      \end{figure}
+
+      

@@ -1,0 +1,136 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage[vietnamese]{babel}
+\usepackage[a4paper,left=30mm,right=20mm,top=20mm,bottom=20mm,headheight=18pt,includeheadfoot]{geometry}
+\usepackage{graphicx,xcolor,booktabs,tabularx,array,enumitem,caption}
+\usepackage{titlesec,tocloft,fancyhdr,setspace,tikz}
+\makeatletter
+% Căn đầu trang khi LaTeX dành một trang riêng cho hình hoặc bảng.
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\makeatother
+\usepackage{xurl}
+\usetikzlibrary{calc}
+\usepackage[unicode,colorlinks=true,allcolors=black,hypertexnames=false]{hyperref}
+\definecolor{Accent}{HTML}{234D4D}
+\definecolor{Frame}{HTML}{202020}
+
+% Điền thông tin theo hồ sơ đăng ký. Logo BTC chỉ thêm khi có bản chính thức.
+\newcommand{\TenCuocThi}{Hackathon 2026}
+\newcommand{\VongThi}{Vòng 2}
+\newcommand{\TenDoi}{Tên đội / mã đội}
+\newcommand{\ThanhVien}{Họ và tên các thành viên}
+\newcommand{\PhienBan}{v2.1}
+\newcommand{\ThangNam}{Tháng 12 năm 2026}
+
+\graphicspath{{figures/}}
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{Mục lục}%
+  \renewcommand{\listfigurename}{Danh sách hình vẽ}%
+  \renewcommand{\listtablename}{Danh sách bảng}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\bibname}{Tài liệu tham khảo}}
+% Tên bảng trước nội dung bảng; tên hình sau hình minh họa.
+\captionsetup{font=small,labelfont=bf,labelsep=colon,justification=centering,skip=6pt}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setstretch{1.16}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\setlist[itemize,1]{leftmargin=1.6em,labelsep=0.5em,itemsep=3pt}
+\setlist[enumerate,1]{leftmargin=1.6em,labelsep=0.5em,itemsep=3pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\newcommand{\ReportChapterName}{\chaptername}
+\titleformat{\chapter}[display]
+    {\normalfont\Huge\bfseries\raggedright}
+    {\huge\ReportChapterName\ \thechapter}{16pt}{}
+\titlespacing*{\chapter}{0pt}{25pt}{30pt}
+\titleformat{\section}{\normalfont\large\bfseries\raggedright}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\renewcommand{\cfttoctitlefont}{\normalfont\Huge\bfseries}
+\renewcommand{\cftloftitlefont}{\normalfont\Huge\bfseries}
+\renewcommand{\cftlottitlefont}{\normalfont\Huge\bfseries}
+\setlength{\cftfignumwidth}{3.5em}
+\setlength{\cfttabnumwidth}{3.5em}
+\setlength{\cftchapnumwidth}{1.5em}
+\setlength{\cftsecindent}{1.5em}
+\setlength{\cftsecnumwidth}{2.3em}
+\setlength{\cftsubsecindent}{3.8em}
+\setlength{\cftsubsecnumwidth}{3.2em}
+\setlength{\cftbeforechapskip}{9pt}
+\setlength{\cftbeforetoctitleskip}{30pt}
+\setlength{\cftaftertoctitleskip}{36pt}
+\setlength{\cftbeforeloftitleskip}{30pt}
+\setlength{\cftafterloftitleskip}{36pt}
+\setlength{\cftbeforelottitleskip}{30pt}
+\setlength{\cftafterlottitleskip}{36pt}
+
+\newcommand{\reportstyle}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize Project Cost Control}%
+  \fancyhead[R]{\footnotesize \TenCuocThi{} -- \VongThi}%
+  \fancyfoot[R]{\footnotesize\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0.4pt}}
+\fancypagestyle{mainreport}{\reportstyle}
+\fancypagestyle{plain}{\reportstyle}
+\fancypagestyle{front}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}}
+
+\newcommand{\goiy}[2]{\par\noindent\textcolor{Accent}{\textbf{#1}}\enspace #2\par}
+\newcommand{\mucchinh}[1]{\chapter{#1}}
+\newcommand{\deMucPhu}[1]{\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\makeatletter
+\newcommand{\trangdau}{\let\ps@plain\ps@front\pagestyle{front}}
+\makeatother
+
+\begin{document}
+\input{cover}
+\clearpage
+\pagenumbering{arabic}
+\begingroup
+\trangdau
+\deMucPhu{Lời mở đầu}
+
+Tại doanh nghiệp giả lập \textit{Hello, world!}, một hóa đơn dịch vụ có thể liên quan đến nhiều dự án. Ngay cả khi tổng chi phí phân bổ khớp với hóa đơn, việc bỏ sót số đo của một dự án vẫn có thể làm sai chi phí của các dự án còn lại. Báo cáo xem xét ba yêu cầu: kiểm tra tính đầy đủ của số đo, xác định thời điểm hạn mức có hiệu lực và giới hạn quyền truy cập theo dự án.
+
+Nhóm triển khai \textit{Project Cost Control} v2.1 trên \texttt{1C:Enterprise Training 8.3.25.1560} với ba phân hệ \textit{Usage Tracking}, \textit{Billing and Allocation} và \textit{Project Budgeting}. Đơn vị đối chiếu là từng dự án trong từng tháng. Nhóm sử dụng bộ mẫu \texttt{HelloWorld\_v2.1.dt} và thực hiện các phép thử làm thay đổi dữ liệu trên bản sao riêng.
+
+Trong ca TC-06, hệ thống chặn ghi sổ hóa đơn TB004 khi thiếu số đo của dự án B. Trên bộ mẫu, năm hóa đơn tạo sáu dòng chi phí với tổng giá trị 14,4 triệu VND, bằng tổng giá trị hóa đơn. Từ tháng 8 đến tháng 12 năm 2026, 25 dòng hạn mức có tổng giá trị 72,5 triệu VND. Số dư toàn kỳ là 58,1 triệu VND. Dù còn ngân sách trên toàn kỳ, riêng tháng 11 dự án A vẫn vượt hạn mức 500.000~VND.
+
+Báo cáo giới thiệu bài toán và các đối tượng quản lý ở Chương 1--2, sau đó trình bày quy trình nghiệp vụ, chức năng và hệ thống báo cáo ở Chương 3--5. Chương 6--7 mô tả phân quyền và kết quả kiểm thử. Chương 8 tổng kết kết quả và nêu hướng phát triển. Tài liệu tham khảo và phụ lục cung cấp nguồn tra cứu cùng dữ liệu để tái lập kết quả.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh sách hình vẽ}
+\listoffigures
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh sách bảng}
+\listoftables
+\clearpage
+{\setstretch{1.02}\tableofcontents}
+\clearpage
+\endgroup
+\pagestyle{mainreport}
+\input{sections/01-bai-toan}
+\input{sections/02-doi-tuong}
+\input{sections/03-quy-trinh}
+\input{sections/04-tinh-nang}
+\input{sections/05-bao-cao}
+\input{sections/06-phan-quyen}
+\input{sections/07-kiem-thu}
+\input{sections/08-ket-luan-va-tai-lieu}
+\end{document}

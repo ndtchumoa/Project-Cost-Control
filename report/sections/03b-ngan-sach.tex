@@ -1,0 +1,61 @@
+\section{Đề xuất và ghi hạn mức}\label{sec:ngan-sach}
+Theo khung FinOps, việc theo dõi chênh lệch giữa ngân sách và chi phí thực tế giúp người phụ trách phát hiện sai lệch trong kỳ~\cite{budgeting}. Vanhoucke so sánh các ngưỡng kiểm soát cố định, thống kê và phân tích trong quản lý dự án~\cite{vanhoucke2019}. Nhóm chọn ngưỡng cố định cho từng cặp dự án và tháng. Chẳng hạn, tháng 11/2026, dự án A phát sinh 9 triệu VND so với hạn mức 8,5 triệu VND. Khoản vượt 0,5 triệu VND phản ánh tình trạng chi tiêu của riêng tháng đó.
+
+Batselier và Vanhoucke đánh giá độ chính xác của các phương pháp dự báo thời gian và chi phí hoàn thành dựa trên quản lý giá trị thu được (EVM) với dữ liệu từ 51 dự án thực tế~\cite{batselier2015}. Phiên bản v2.1 chưa đo giá trị khối lượng công việc đã hoàn thành nên chưa thể dùng mức vượt ngân sách tháng để kết luận về chi phí cuối dự án.
+
+Luồng~B kiểm soát ngân sách theo hai lớp tách biệt nhằm bảo đảm chỉ những hạn mức được Giám đốc (CFO) chính thức ban hành mới có hiệu lực trên báo cáo quản trị. Hình~\ref{fig:flow-budget} phân biệt rạch ròi hai mốc thời điểm: mốc duyệt đề xuất (\texttt{Approved}) và mốc ghi sổ phiếu ngân sách tháng (\texttt{ProjectBudgets} $\to$ \texttt{ApprovedBudgets}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+lane/.style={draw=Frame, fill=Frame!12, rounded corners=2pt, font=\footnotesize\bfseries, text width=1.95cm, align=center, minimum height=1.2cm},
+stepbox/.style={draw=Accent, fill=white, rounded corners=3pt, font=\scriptsize, text width=3.55cm, align=center, inner sep=4pt, minimum height=1.05cm},
+mile1/.style={draw=Accent, dashed, fill=Accent!6, rounded corners=3pt, font=\scriptsize, text width=3.55cm, align=center, inner sep=4pt, minimum height=1.05cm},
+mile2/.style={draw=Frame, thick, fill=Accent!14, rounded corners=3pt, font=\scriptsize, text width=3.65cm, align=center, inner sep=4pt, minimum height=1.05cm},
+arr/.style={->, >=stealth, thick, draw=Accent!85!black}
+]
+\draw[Frame!45, dashed] (0.0,2.01) -- (15.3,2.01);
+\node[lane] at (1.1,3.30) {Quản lý dự án\\(\texttt{PMA/B/C})};
+\node[lane] at (1.1,0.75) {Giám đốc\\(\texttt{Director})};
+\node[stepbox] (pm1) at (4.4,3.30) {Lập 25 \texttt{BudgetProposals}\\Ghi căn cứ, gửi (\texttt{Submitted})};
+\node[stepbox] (pm2) at (9.0,3.30) {Trả lại (\texttt{Returned})\\Ghi lý do vào \texttt{Transitions} (\texttt{BP-X02})};
+\node[mile1] (d1) at (4.4,0.75) {\textbf{Mốc 1:} Duyệt (\texttt{Approved})\\Chưa sinh hạn mức trên báo cáo};
+\node[stepbox] (d2) at (8.9,0.75) {Lập \texttt{PB001}--\texttt{PB005}\\Gắn \texttt{SourceProposal} đã duyệt};
+\node[mile2] (d3) at (13.4,0.75) {\textbf{Mốc 2:} Ghi sổ \texttt{PB004}\\Ghi \texttt{ApprovedBudgets} (có hiệu lực)};
+\draw[arr] (pm1.south) -- node[right, font=\scriptsize, fill=white, inner sep=1pt]{Gửi duyệt} (d1.north);
+\draw[arr] (d1.north east) -- node[right, font=\scriptsize, fill=white, inner sep=1pt]{Từ chối} (pm2.south west);
+\draw[arr, dashed] (pm2.north) -- (9.0,4.50) -- node[above, font=\scriptsize]{Sửa gửi lại} (4.4,4.50) -- (pm1.north);
+\draw[arr] (d1.east) -- (d2.west);
+\draw[arr] (d2.east) -- (d3.west);
+\end{tikzpicture}
+\caption[Luồng B – Đề xuất và ghi hạn mức]{Luồng đề xuất, phê duyệt và ban hành hạn mức ngân sách tháng (Luồng~B).}
+\label{fig:flow-budget}
+\end{figure}
+Quy trình ngân sách vận hành qua bốn bước chặt chẽ giữa \texttt{ProjectManager} và \texttt{Director}:
+\begin{enumerate}
+\item \textbf{Lập và duyệt đề xuất ngân sách:} Các PM (\texttt{PMA}, \texttt{PMB}, \texttt{PMC}) lập đủ 25 chứng từ \texttt{BudgetProposals} theo ma trận 5~dự án $\times$ 5~tháng (08--12/2026), ghi rõ căn cứ đề xuất và gửi duyệt (\texttt{Draft} $\to$ \texttt{Submitted}). \texttt{Director} phê duyệt (\texttt{Approved}) hoặc trả lại (\texttt{Returned}) kèm lý do lưu vào bảng \texttt{Transitions} (ví dụ ca trả lại \texttt{BP-X02}). Ở mốc \texttt{Approved}, \texttt{ApprovedBudgets} vẫn chưa có bản ghi.
+\item \textbf{Tạo và kiểm khớp phiếu ngân sách tháng:} \texttt{Director} lập năm phiếu tổng hợp \texttt{ProjectBudgets} (\texttt{PB001}--\texttt{PB005}); mỗi dòng chọn một đề xuất \texttt{Approved} làm \texttt{SourceProposal}. Máy chủ kiểm tra khớp đúng dự án, kỳ tháng và số tiền với đề xuất gốc, đồng thời chặn ghi sổ nếu tồn tại một phiếu \texttt{ProjectBudgets} khác đã ghi sổ trong cùng \texttt{BudgetMonth}.
+\item \textbf{Hiệu lực hạn mức trước và sau ghi sổ \texttt{PB004}:} Tại tháng 11/2026 (\texttt{PB004}, số \texttt{000000004}), trước khi ghi sổ, \texttt{ProjectCosts} đã có 9.000.000~VND cho Dự án~A và 3.000.000~VND cho Dự án~B nhưng báo cáo hiển thị trạng thái \textit{Chưa có ngân sách}. Ngay khi ghi sổ \texttt{PB004}, 5~dòng hạn mức tháng 11 được ghi vào \texttt{ApprovedBudgets} (nâng tổng sổ từ 20 lên 25~dòng): Dự án~A nhận hạn mức 8.500.000~VND (vượt 500.000~VND) và Dự án~B nhận 4.000.000~VND (còn 1.000.000~VND). Khi hủy ghi sổ \texttt{PB004}, chỉ 5~dòng có \texttt{SourceBudget = PB004} bị xóa (25 $\to$ 20~dòng), và ghi sổ lại sẽ khôi phục đủ 25~dòng (Hình~\ref{fig:tc09-pb004}).
+\item \textbf{Tách tình huống ngoại lệ sang kiểm thử:} Ba tình huống ngoại lệ gồm (i) trùng hai phiếu \texttt{ProjectBudgets} trong cùng tháng, (ii) dự án phát sinh chi phí khi chưa có hạn mức (\textit{Chưa có ngân sách}), và (iii) dự án có hạn mức bằng \texttt{0~VND} phát sinh chi phí \texttt{100~VND} (\textit{Vượt hạn mức}) được tách riêng để kiểm chứng tại \texttt{TC-04}, \texttt{TC-08} và \texttt{TC-09} ở Chương~7; ảnh chuỗi thao tác dài được đưa vào phụ lục.
+\end{enumerate}
+
+Bảng~\ref{tab:budget-pb001-005} tổng hợp năm phiếu ngân sách tháng tạo nên 25 bản ghi \texttt{ApprovedBudgets} với tổng hạn mức toàn kỳ 72.500.000~VND.
+\begin{table}[htbp]
+\centering
+\caption[Năm phiếu ngân sách tháng PB001–PB005]{Tổng hợp năm phiếu ngân sách tháng \texttt{PB001}--\texttt{PB005} (kỳ 08--12/2026).}
+\label{tab:budget-pb001-005}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2.1cm}p{3.1cm}r>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Phiếu tháng} & \textbf{Kỳ tháng} & \textbf{Nguồn đề xuất} & \textbf{Tổng hạn mức} & \textbf{Ghi chú đối chiếu kỳ} \\
+\midrule
+\texttt{PB001} (\texttt{001}) & 08/2026 & 5 phiếu \texttt{Approved} (A--E) & 12.900.000 & Khởi tạo hạn mức giai đoạn mở đầu \\
+\texttt{PB002} (\texttt{002}) & 09/2026 & 5 phiếu \texttt{Approved} (A--E) & 13.400.000 & Tăng dung lượng lưu trữ và dịch vụ nền \\
+\texttt{PB003} (\texttt{003}) & 10/2026 & 5 phiếu \texttt{Approved} (A--E) & 14.500.000 & Kỳ đối chiếu C (Hết hạn mức) và D (Vượt 100.000) \\
+\texttt{PB004} (\texttt{004}) & 11/2026 & 5 phiếu \texttt{Approved} (A--E) & 15.100.000 & Trọng tâm \texttt{TC-04/05}: A: 8,5 triệu, B: 4 triệu, tổng C--E: 2,6 triệu VND \\
+\texttt{PB005} (\texttt{005}) & 12/2026 & 5 phiếu \texttt{Approved} (A--E) & 16.600.000 & Dự phòng cao điểm phát hành cuối năm \\
+\midrule
+\textbf{Tổng cộng} & \textbf{08--12/2026} & \textbf{25 dòng \texttt{ApprovedBudgets}} & \textbf{72.500.000} & Khớp tổng hạn mức toàn kỳ trên báo cáo (\texttt{TC-04}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
