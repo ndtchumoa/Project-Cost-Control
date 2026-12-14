@@ -1,0 +1,44 @@
+TC-01 | Project Cost Control | 1C Training 8.3.25.1560
+Tệp chia sẻ HelloWorld_v2.1.dt (tên kiểm cục bộ Project-Cost-Control-v2.1-icons.dt)
+SHA-256: 4F836F9AC93AD1793D0FC76E28529DB26F0A04ACC86CAB27901BDEC538E1E5B5
+Commit cấu hình: 7d487569e613645578f7b72018bff44d8cdd4490
+Phục hồi tệp đối chiếu: Infobase successfully restored
+CheckConfig trên bản vừa phục hồi: No errors found
+Kiểm kê dữ liệu trước và sau cập nhật icon: 225/225 dòng giống nhau.
+Lần kiểm kê mới qua Enterprise: Bị chặn (Training version limitation reached / Infobase connections limitation reached).
+Chi tiết bên dưới lấy từ log kiểm kê v2.1 sau cập nhật icon của lần kiểm trước.
+
+[Projects]=5
+Code	Description
+A	Cổng bảo hành
+B	Điều phối giao hàng
+C	Đặt lịch
+D	Báo cáo tồn kho
+E	Xử lý hồ sơ
+
+[Vendors]=5
+Code	Description
+V001	Hạ tầng Sao Bắc
+V002	Công cụ Lạc Việt
+V003	Dịch vụ API Nét
+V004	Lưu trữ Mộc
+V005	Giám sát Neo
+
+[Services]=5
+Code	Description	UsageUnit
+S001	Cloud	giờ máy
+S002	IDE	ghế
+S003	API	nghìn lượt gọi
+S004	Lưu trữ	GB-tháng
+S005	Giám sát	gói
+
+[ProjectAssignments]=8
+Project|Account|AssignmentRole
+A|EngineerA|technical employee
+A|PMA|project manager
+B|EngineerB|technical employee
+B|PMB|project manager
+C|EngineerC|technical employee
+C|PMC|project manager
+D|PMC|project manager
+E|PMC|project manager
