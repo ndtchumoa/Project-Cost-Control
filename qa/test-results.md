@@ -4,7 +4,7 @@ Bản dùng để viết báo cáo là **v2.1 có icon**, tệp `HelloWorld_v2.1
 
 Xem [kịch bản kiểm thử TC-00–09](test-scenarios.md) để thực hiện từng ca theo đúng tài khoản, dữ liệu và kết quả mong đợi.
 
-Đợt rà soát ngày 14/12/2026 đã đủ bằng chứng kỹ thuật cho TC-00–09. Bước đối chiếu PDF cuối thuộc TC-09 đang chờ tệp PDF nộp. Xem [Kiểm chốt v2.1 trên 8.3.25.1560](evidence/kiem-chot-v2.1-2026-12-14.md).
+Đợt rà soát ngày 14/12/2026 đã đủ bằng chứng kỹ thuật cho TC-00–09. Ngày 15/12/2026, hai báo cáo trong bản PDF Prism đã được đối chiếu với bản phục hồi `HelloWorld_v2.1.dt`. TC-09 đã đóng. Xem [Kiểm chốt v2.1 trên 8.3.25.1560](evidence/kiem-chot-v2.1-2026-12-14.md).
 
 ## Kết quả theo ca
 
@@ -19,7 +19,7 @@ Xem [kịch bản kiểm thử TC-00–09](test-scenarios.md) để thực hiệ
 | TC-06 | TV2, TV5 | Bản sao v2.1 có icon · Accountant, TB004 / CL-1126 · Training 8.3.25.1445 | Thiếu B bị chặn khi xem trước và ghi sổ, TB004 có 0 phát sinh (toàn sổ 4 dòng). Phục hồi B rồi ghi/ghi lại cho đúng 2 dòng 7/3 triệu VND, toàn sổ 6 dòng, lệch 0. Mã bảng đo sai bị chặn (TV5 xác nhận). | **Đạt** | [Phiếu TV2 v2.1](evidence/TC-06/tv2/ket-qua.md) · [Phiếu TV5 v2.1](evidence/TC-06/tv5/ket-qua.md) · [Hồi quy v2.1](evidence/kiem-ky-thuat-v2-v2.1.md#tc-05-07) · [Phiếu TV1 bản sao v1](evidence/TC-06/tv1/ket-qua.md) |
 | TC-07 | TV5, TV4 | Bản sao v2.1 có icon · vai trò mẫu, BP-X02 · Training 8.3.25.1445 | EngineerA/PMA bị chặn với B. Accountant đọc phiếu Confirmed, bị chặn với phiếu chưa xác nhận. Director bị chặn ghi hóa đơn và trả lại BP-X02 đúng người thao tác, lý do. Báo cáo PMA chỉ A và PMB chỉ B. | **Đạt** | [Phiếu TV5 v2.1](evidence/TC-07/tv5/ket-qua.md) · [Phiếu TV4 v2.1](evidence/TC-07/tv4/ket-qua.md) · [Hồi quy v2.1](evidence/kiem-ky-thuat-v2-v2.1.md#tc-05-07) · [Phiếu v1](evidence/TC-07/tv1/ket-qua-v1.md) |
 | TC-08 | TV2, TV3, TV5 | Bản sao v2.1 có icon · Accountant, PMA, Director · Training 8.3.25.1560 | Chặn CL-1126 trùng sau chuẩn hóa và chặn phiếu ngân sách trùng tháng 11. A thiếu hạn mức vẫn có 9 triệu chi phí. Hạn mức 0 có chi phí 100 VND hiện **Vượt hạn mức**. | **Đạt** | [Kiểm chốt v2.1 trên 8.3.25.1560](evidence/kiem-chot-v2.1-2026-12-14.md) · [Phiếu TV3 v2.1](evidence/TC-08/tv3/ket-qua.md) · [Chi tiết TC-08](evidence/kiem-ky-thuat-v2-v2.1.md#tc-08-09) |
-| TC-09 | TV1, TV2, TV3, TV5 | Bản sao và phục hồi v2.1 có icon · Training 8.3.25.1560 | 100 VND chia 34/33/33. TB004 có 2 → 0 → 2 dòng (toàn sổ 6 → 4 → 6). PB004 có 25 → 20 → 25 hạn mức. Phục hồi, CheckConfig, kiểm kê và hai báo cáo đều khớp. Đang chờ PDF cuối để đối chiếu. | **Đạt phần kỹ thuật** · **Bị chặn ở bước đối chiếu PDF** | [Kiểm chốt v2.1 trên 8.3.25.1560](evidence/kiem-chot-v2.1-2026-12-14.md) · [Phiếu TV3 v2.1](evidence/TC-09/tv3/ket-qua.md) · [Chi tiết TC-09](evidence/kiem-ky-thuat-v2-v2.1.md#tc-08-09) · [Hồ sơ v2.1](../docs/submission/index.md) |
+| TC-09 | TV1, TV2, TV3, TV5 | Bản sao và phục hồi v2.1 có icon · Training 8.3.25.1560 | 100 VND chia 34/33/33. TB004 có 2 → 0 → 2 dòng (toàn sổ 6 → 4 → 6). PB004 có 25 → 20 → 25 hạn mức. Phục hồi, CheckConfig và kiểm kê đều đạt. Hai báo cáo trong PDF Prism khớp tại trang in **17–21** (trang **22–26** của tệp PDF). | **Đạt · Đã đóng 15/12/2026** | [Đối chiếu PDF](evidence/kiem-chot-v2.1-2026-12-14.md#đối-chiếu-pdf-ngày-15122026) · [Kiểm chốt v2.1 trên 8.3.25.1560](evidence/kiem-chot-v2.1-2026-12-14.md) · [Phiếu TV3 v2.1](evidence/TC-09/tv3/ket-qua.md) · [Chi tiết TC-09](evidence/kiem-ky-thuat-v2-v2.1.md#tc-08-09) · [Hồ sơ v2.1](../docs/submission/index.md) |
 
 ## Bản v1 dùng để kiểm TC-05 và TC-07
 

@@ -1,6 +1,6 @@
 # Hồ sơ bàn giao v2.1
 
-**Người chốt:** TV5, phối hợp TV1. Cả nhóm dùng v2.1 có icon để chạy báo cáo, chụp ảnh và viết PDF. Tệp đã qua phục hồi kỹ thuật và `CheckConfig`. TV5 còn bước kiểm độc lập và đối chiếu PDF trước khi chốt hồ sơ. Xem [phân công](../03-phan-cong-va-ban-giao.md).
+**Người chốt:** TV5, phối hợp TV1. Cả nhóm dùng v2.1 có icon để chạy báo cáo, chụp ảnh và viết PDF. Tệp đã qua phục hồi kỹ thuật và `CheckConfig`. Hai báo cáo đã khớp bản PDF Prism theo [phiếu đối chiếu TC-09](../../qa/evidence/kiem-chot-v2.1-2026-12-14.md#đối-chiếu-pdf-ngày-15122026). Xem [phân công](../03-phan-cong-va-ban-giao.md).
 
 ## Danh mục tệp
 
@@ -10,7 +10,7 @@
 | Nền tảng | 1C:Enterprise Training `8.3.25.1560`. |
 | SHA-256 của .dt | `4F836F9AC93AD1793D0FC76E28529DB26F0A04ACC86CAB27901BDEC538E1E5B5` |
 | Cấu hình trên GitHub | [Commit `7d48756`](https://github.com/ndtchumoa/Project-Cost-Control/commit/7d487569e613645578f7b72018bff44d8cdd4490) chứa ba phân hệ, icon và quyền tương ứng. |
-| PDF báo cáo | TV5 điền tên tệp PDF cuối và ngày chốt sau khi đối chiếu. Chia sẻ PDF và .dt qua kênh riêng của đội. |
+| PDF báo cáo | **Project Cost Control**, bản PDF biên dịch trên Prism (42 trang), đã đối chiếu ngày 15/12/2026. Xem trang in 17–21, tương ứng trang 22–26 của tệp PDF. Chia sẻ PDF và .dt qua kênh riêng của đội. |
 | Xác nhận nộp | TV5 điền ngày giờ, người nộp, tên hai tệp và mã xác nhận của BTC khi có. |
 
 ## Số liệu đối chiếu
@@ -28,6 +28,7 @@ TC-06 và TC-07 đã được kiểm hồi quy trên v2.1 trước khi thêm ico
 - [ ] Nhận `HelloWorld_v2.1.dt` và PDF qua kênh riêng. Chạy `Get-FileHash -Algorithm SHA256 .\HelloWorld_v2.1.dt` rồi so với bảng trên.
 - [ ] [Phục hồi v2.1 vào infobase riêng](../04-huong-dan-thanh-vien.md#phục-hồi-bản-viết-báo-cáo). Ghi ngày, người kiểm, kết quả phục hồi và `CheckConfig`.
 - [ ] Kiểm 5 dự án, 5 nhà cung cấp, 5 dịch vụ, 8 phân công, 5 phiếu số đo, 5 hóa đơn, 6 phát sinh, 25 đề xuất đã duyệt, 5 phiếu ngân sách tháng và 25 hạn mức.
-- [ ] Chụp menu v2.1 theo vai trò và chạy lại hai báo cáo. Đối chiếu bộ lọc kỳ và số liệu PDF với bảng trên. Chụp PMA chỉ thấy A và PMB chỉ thấy B.
+- [x] Chạy hai báo cáo và đối chiếu bộ lọc, số liệu với PDF. Kiểm phạm vi PMA chỉ thấy A và PMB chỉ thấy B bằng kết xuất DCS. [Phiếu đối chiếu và số trang](../../qa/evidence/kiem-chot-v2.1-2026-12-14.md#đối-chiếu-pdf-ngày-15122026).
+- [ ] Hoàn thiện ảnh menu và ảnh PMA/PMB cho hồ sơ. Hình 5.3 trong bản PDF đã đối chiếu hiển thị tài khoản và kỳ lọc, phần dòng dữ liệu có trong Bảng 5.3 và kết xuất DCS.
 - [ ] Rà chứng từ trong PDF. TB004 có A 7 triệu và B 3 triệu VND. TB005 có 2 triệu VND cho A. PB004 có hạn mức A 8,5 triệu và B 4 triệu VND. Dùng bản sao riêng để kiểm PB-01 và quyền chéo, rồi cập nhật [sổ QA](../../qa/test-results.md) theo lần chạy.
 - [ ] TV1 và TV5 đối chiếu PDF theo [bảy phần của tài liệu bài toán](../01-bai-toan-va-quy-trinh-nghiep-vu.md). Ghi tên cặp tệp đã chốt, ca còn mở nếu có và xác nhận nộp của BTC.
