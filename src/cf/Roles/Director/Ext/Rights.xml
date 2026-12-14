@@ -77,7 +77,15 @@
 			<value>true</value>
 		</right>
 		<right>
+			<name>InteractivePostingRegular</name>
+			<value>true</value>
+		</right>
+		<right>
 			<name>InteractiveUndoPosting</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>InteractiveChangeOfPosted</name>
 			<value>true</value>
 		</right>
 	</object>
@@ -87,13 +95,6 @@
 			<name>Use</name>
 			<value>true</value>
 		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
-		<name>Subsystem.TechnologyCosts</name>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -116,6 +117,13 @@
 			<name>Use</name>
 			<value>true</value>
 		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Subsystem.ProjectBudgeting</name>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -168,6 +176,13 @@
 			<name>Read</name>
 			<value>true</value>
 		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Subsystem.BillingAndAllocation</name>
 		<right>
 			<name>View</name>
 			<value>true</value>

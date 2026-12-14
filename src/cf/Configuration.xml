@@ -245,7 +245,12 @@
 		</Properties>
 		<ChildObjects>
 			<Language>English</Language>
-			<Subsystem>TechnologyCosts</Subsystem>
+			<Subsystem>UsageTracking</Subsystem>
+			<Subsystem>BillingAndAllocation</Subsystem>
+			<Subsystem>ProjectBudgeting</Subsystem>
+			<CommonPicture>UsageTrackingIcon</CommonPicture>
+			<CommonPicture>BillingAndAllocationIcon</CommonPicture>
+			<CommonPicture>ProjectBudgetingIcon</CommonPicture>
 			<SessionParameter>WorkflowUserId</SessionParameter>
 			<Role>Administrator</Role>
 			<Role>Accountant</Role>

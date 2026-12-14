@@ -39,13 +39,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Subsystem.TechnologyCosts</name>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>InformationRegister.ProjectAssignments</name>
 		<right>
 			<name>Read</name>
@@ -64,6 +57,13 @@
 				<condition>WHERE Ref IN (SELECT A.Project FROM InformationRegister.ProjectAssignments AS A WHERE A.UserId = &amp;WorkflowUserId AND A.AssignmentRole = VALUE(Enum.ProjectAssignmentRoles.TechnicalEmployee))</condition>
 			</restrictionByCondition>
 		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Subsystem.UsageTracking</name>
 		<right>
 			<name>View</name>
 			<value>true</value>

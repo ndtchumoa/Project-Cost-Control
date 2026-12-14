@@ -50,13 +50,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Subsystem.TechnologyCosts</name>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>InformationRegister.ApprovedBudgets</name>
 		<right>
 			<name>Read</name>
@@ -65,6 +58,13 @@
 				<condition>WHERE Project IN (SELECT A.Project FROM InformationRegister.ProjectAssignments AS A WHERE A.UserId = &amp;WorkflowUserId AND A.AssignmentRole = VALUE(Enum.ProjectAssignmentRoles.ProjectManager))</condition>
 			</restrictionByCondition>
 		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Subsystem.ProjectBudgeting</name>
 		<right>
 			<name>View</name>
 			<value>true</value>
@@ -139,6 +139,13 @@
 				<condition>WHERE Project IN (SELECT A.Project FROM InformationRegister.ProjectAssignments AS A WHERE A.UserId = &amp;WorkflowUserId AND A.AssignmentRole = VALUE(Enum.ProjectAssignmentRoles.ProjectManager))</condition>
 			</restrictionByCondition>
 		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>Subsystem.UsageTracking</name>
 		<right>
 			<name>View</name>
 			<value>true</value>
