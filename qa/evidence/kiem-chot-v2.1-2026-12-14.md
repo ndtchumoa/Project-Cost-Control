@@ -44,7 +44,7 @@ PASS TC-09 A=34; B=33; C=33; total=100; 3 records
 
 ## Đối chiếu PDF ngày 15/12/2026
 
-- Bản đối chiếu là PDF thuyết minh **Project Cost Control** biên dịch trên Prism sau khi sửa Hình 5.3, 45 trang A4. SHA-256 của PDF `0E7188D16C54A640F3C370EE2C4757040229E7A60BD9D75A245A248C1940FC79`.
+- Bản đối chiếu là PDF thuyết minh **Project Cost Control** biên dịch trên Prism sau khi sửa Hình 5.3 và nhãn Phụ lục A–C trong mục lục, 45 trang A4. SHA-256 của PDF `AFCE3D676A5A097313FBBFF7B53A18865F18F3E2EC88699593A92A815600F7C7`.
 - Đã tính lại SHA-256 của `HelloWorld_v2.1.dt` và xác nhận khớp mã ở đầu phiếu. Đối chiếu với log kết xuất DCS trước khi sửa dữ liệu thử, từ infobase phục hồi riêng trên 1C Training 8.3.25.1560. Log phục hồi và `CheckConfig` đều thành công.
 - Trang in là số ở chân trang. Số trang của tệp PDF tính từ trang bìa là trang 1.
 

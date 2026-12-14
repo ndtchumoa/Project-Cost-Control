@@ -11,7 +11,7 @@
 | SHA-256 của .dt | `4F836F9AC93AD1793D0FC76E28529DB26F0A04ACC86CAB27901BDEC538E1E5B5` |
 | Cấu hình trên GitHub | [Commit `7d48756`](https://github.com/ndtchumoa/Project-Cost-Control/commit/7d487569e613645578f7b72018bff44d8cdd4490) chứa ba phân hệ, icon và quyền tương ứng. |
 | PDF báo cáo | **Project Cost Control**, bản PDF cuối biên dịch trên Prism ngày 15/12/2026, 45 trang. Hai báo cáo được đối chiếu ở trang in 17–22, tương ứng trang 23–28 của tệp PDF. Hình 5.3 ở trang in 21, tương ứng trang 27 của tệp PDF. Chia sẻ PDF và .dt qua kênh riêng của đội. |
-| SHA-256 của PDF cuối | `0E7188D16C54A640F3C370EE2C4757040229E7A60BD9D75A245A248C1940FC79` |
+| SHA-256 của PDF cuối | `AFCE3D676A5A097313FBBFF7B53A18865F18F3E2EC88699593A92A815600F7C7` |
 | Xác nhận nộp | TV5 điền ngày giờ, người nộp, tên hai tệp và mã xác nhận của BTC khi có. |
 
 ## Số liệu đối chiếu
