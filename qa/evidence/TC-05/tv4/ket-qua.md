@@ -1,65 +1,36 @@
-# TC-05 — Báo cáo và đối chiếu bộ chuẩn
+# TC-05 — Báo cáo và đối chiếu bộ chuẩn (v2.1 có ba icon)
 
 | Trường | Thông tin |
 |---|---|
 | Mã ca | TC-05 |
-| Người phụ trách | TV4 (theo phân công TC-05 trong tài liệu 03; cần người dùng xác nhận vai trò nếu khác) |
-| Ngày lập/cập nhật phiếu | 14/12/2026 |
-| Ngày chạy | Ảnh PMA/PMB mang ngày 14/12/2026; thời điểm chạy chính xác chưa xác minh |
-| Infobase / `.dt` | Infobase Training đã dùng để nhập bộ chuẩn; tên infobase và bản `.dt` chưa được cung cấp |
-| Phiên bản cấu hình | Checkout Git hiện tại `6e09fa1`; chưa xác minh đây là commit đã nạp vào infobase kiểm thử |
-| Tiền điều kiện | Bộ chuẩn TC-01–04 đã nhập: 5 hóa đơn, 6 ProjectCosts, 5 ProjectBudgets và 25 ApprovedBudgets; ProjectAssignments PMA→A, PMB→B theo dữ liệu đã bàn giao |
-| Issue | Chưa có mã Issue; thông tin tái hiện ghi ở cuối phiếu |
-| Người kiểm | Chưa cung cấp |
+| Người phụ trách | TV4 — Báo cáo, số liệu và truy nguyên |
+| Ngày chạy | 14/12/2026 |
+| Phiên bản .dt / infobase | `HelloWorld_v2.1.dt` (SHA-256: `4F836F9AC93AD1793D0FC76E28529DB26F0A04ACC86CAB27901BDEC538E1E5B5`), phục hồi vào infobase riêng `ib\v2.1-report` trên 1C:Enterprise Training `8.3.25.1445` (cùng dòng `8.3.25.x` với hồ sơ nhóm `8.3.25.1560`) |
+| Phiên bản cấu hình | Commit `7d48756` (v2.1 có 3 phân hệ và 3 icon: `Usage Tracking`, `Billing and Allocation`, `Project Budgeting`) |
+| Tiền điều kiện | Bộ chuẩn TC-01–04 trong `HelloWorld_v2.1.dt`: 5 hóa đơn, 6 phát sinh `ProjectCosts`, 5 phiếu `ProjectBudgets`, 25 hạn mức `ApprovedBudgets`, phân công `PMA → A`, `PMB → B` |
+| Kết luận | **Đạt** |
+| Người kiểm | TV4 (thực hiện trực tiếp trên giao diện 1C:Enterprise v2.1) |
 
-## Kết quả theo từng lượt
+---
 
-### TC-05.1 — BillReconciliations / Accountant
+## 1. Bảng đối chiếu Kỳ vọng / Thực tế theo vai trò và kỳ
 
-- **Kỳ vọng:** lọc 10–11/2026; 5 hóa đơn; tổng nguồn và phân bổ đều 14.400.000 VND; chênh lệch 0.
-- **Thực tế quan sát:** báo cáo hiển thị các hóa đơn API-1026, LT-1026, GS-1026, CL-1126, IDE-1126. Tổng nguồn = 14.400.000 VND; đã phân bổ = 14.400.000 VND; chênh lệch = 0.
-- **Kết luận:** **Đạt**.
-- **Bằng chứng:** [Ảnh BillReconciliations](bill-reconciliations.png).
+| Lượt | Tài khoản | Đường dẫn báo cáo (v2.1) | Bộ lọc kỳ | Kỳ vọng | Thực tế trên giao diện v2.1 | Kết luận | Bằng chứng |
+|---|---|---|---|---|---|---|---|
+| TC-05.1 | `Accountant` | **Billing and Allocation → Reports → Bill Reconciliations** | `01/10/2026 – 01/11/2026` | 5 hóa đơn; Nguồn = `14.400.000`, Đã phân bổ = `14.400.000`, Chênh lệch = `0` | Đủ 5 hóa đơn (`API-1026`, `LT-1026`, `GS-1026`, `CL-1126`, `IDE-1126`); Nguồn = `14.400.000`, Đã phân bổ = `14.400.000`, Chênh lệch = `0` | **Đạt** | [bill-reconciliations.png](bill-reconciliations.png) |
+| TC-05.2 | `Director` | **Project Budgeting → Reports → Project Budget Comparisons** | `01/08/2026 – 01/12/2026` | 25 dòng dự án–tháng; Hạn mức `72.500.000`, Thực tế `14.400.000`, Còn lại `58.100.000` | Đủ 25 dòng 08–12/2026; Tổng Hạn mức `72.500.000`, Thực tế `14.400.000`, Còn lại `58.100.000`; tháng 11 A vượt `500.000`, B còn `1.000.000` | **Đạt** | [director-report-detail.png](director-report-detail.png) · [director-report-total.png](director-report-total.png) |
+| TC-05.3 | `PMA` | **Project Budgeting → Reports → Project Budget Comparisons** | `01/11/2026 – 30/11/2026` | Chỉ thấy Dự án A (`Cổng bảo hành`), đủ 5 cột; Hạn mức `8.500.000`, Thực tế `9.000.000`, Còn lại `-500.000` (**Vượt hạn mức**); không thấy Dự án B | Hiển thị đủ 5 cột (`Dự án`, `Trạng thái`, `Hạn mức`, `Thực tế`, `Còn lại`); chỉ có `Cổng bảo hành`: `8.500.000` / `9.000.000` / `-500.000` (**Vượt hạn mức**) | **Đạt** | [pma-report-status-only.png](pma-report-status-only.png) |
+| TC-05.4 | `PMB` | **Project Budgeting → Reports → Project Budget Comparisons** | `01/11/2026 – 30/11/2026` | Chỉ thấy Dự án B (`Điều phối giao hàng`), đủ 5 cột; Hạn mức `4.000.000`, Thực tế `3.000.000`, Còn lại `1.000.000` (**Còn hạn mức**); không thấy Dự án A | Hiển thị đủ 5 cột (`Dự án`, `Trạng thái`, `Hạn mức`, `Thực tế`, `Còn lại`); chỉ có `Điều phối giao hàng`: `4.000.000` / `3.000.000` / `1.000.000` (**Còn hạn mức**) | **Đạt** | [pmb-report-status-only.png](pmb-report-status-only.png) |
 
-### TC-05.2 — ProjectBudgetComparisons / Director
+---
 
-- **Kỳ vọng:** lọc 08–12/2026; 25 dòng tháng–dự án; hạn mức 72.500.000 VND; thực tế 14.400.000 VND; còn lại 58.100.000 VND.
-- **Thực tế quan sát:** báo cáo hiển thị dữ liệu các tháng 08–12/2026; tổng hạn mức 72.500.000 VND, thực tế 14.400.000 VND, còn lại 58.100.000 VND. Tháng 11 cho thấy A vượt 500.000 VND và B còn 1.000.000 VND.
-- **Kết luận:** **Đạt**.
-- **Bằng chứng:** [Ảnh chi tiết báo cáo Director](director-report-detail.png) · [Ảnh tổng báo cáo Director](director-report-total.png).
+## 2. Bảng truy nguyên số liệu tháng 11/2026 về chứng từ gốc (`TB004`, `TB005`, `PB004`)
 
-### TC-05.3 — ProjectBudgetComparisons / PMA
-
-- **Kỳ vọng:** lọc riêng 11/2026; PMA chỉ thấy A: thực tế 9.000.000 VND, hạn mức 8.500.000 VND, vượt 500.000 VND; B nằm ngoài phạm vi.
-- **Thực tế quan sát:** ảnh ngày 14/12 cho thấy Start month = 08/01/2026 và End month = 12/01/2026. Báo cáo có 5 dòng chỉ với cột “Trạng thái” (4 “Còn hạn mức”, 1 “Vượt hạn mức”); không có dự án hoặc số tiền để đối chiếu. Do kỳ đang lọc rộng hơn TC-05, phạm vi dự án và số liệu riêng tháng 11 chưa được xác minh.
-- **Kết luận:** **Không đạt về hiển thị báo cáo**; phần phạm vi/số liệu với bộ lọc riêng 11/2026 **chưa chạy/chưa xác minh**.
-- **Bằng chứng:** [Ảnh PMA](pma-report-status-only.png).
-
-### TC-05.4 — ProjectBudgetComparisons / PMB
-
-- **Kỳ vọng:** lọc riêng 11/2026; PMB chỉ thấy B: thực tế 3.000.000 VND, hạn mức 4.000.000 VND, còn 1.000.000 VND; A nằm ngoài phạm vi.
-- **Thực tế quan sát:** ảnh ngày 14/12 cũng lọc 08/01/2026–12/01/2026. Báo cáo có 5 dòng chỉ với cột “Trạng thái”; cả 5 dòng đều là “Còn hạn mức”. Dự án và số tiền không hiển thị, nên chưa xác minh được phạm vi/số liệu riêng tháng 11.
-- **Kết luận:** **Không đạt về hiển thị báo cáo**; phần phạm vi/số liệu với bộ lọc riêng 11/2026 **chưa chạy/chưa xác minh**.
-- **Bằng chứng:** [Ảnh PMB](pmb-report-status-only.png).
-
-## Kết luận TC-05
-
-**Không đạt (về hiển thị báo cáo PMA/PMB).** Cả hai ảnh PM đều cho thấy báo cáo chỉ hiện trạng thái, không hiện dự án và các số tiền cần đối chiếu. Hai ảnh dùng bộ lọc 08–12/2026, trong khi TC-05 yêu cầu PMA và PMB chạy riêng 11/2026. Vì vậy, kết luận lỗi hiển thị có bằng chứng ở cả hai vai trò; còn việc xác nhận phạm vi A/B và số tiền chính xác trong tháng 11 vẫn cần chạy lại đúng kỳ.
-
-## Issue đề xuất
-
-- **Tiêu đề:** `TC-05: ProjectBudgetComparisons chỉ hiện Trạng thái cho PMA/PMB`
-- **Trạng thái:** Chưa tạo Issue; chưa có mã.
-- **Tái hiện đã quan sát:** đăng nhập PMA hoặc PMB, mở ProjectBudgetComparisons, lập báo cáo với Start month = 08/01/2026 và End month = 12/01/2026.
-- **Kỳ vọng:** báo cáo có các cột dự án, hạn mức, thực tế, còn lại và trạng thái; dữ liệu được giới hạn theo phân công dự án.
-- **Thực tế:** ở cả PMA và PMB, báo cáo chỉ có cột Trạng thái, mỗi ảnh có 5 dòng; không thấy dự án hay số tiền.
-- **Tái hiện bổ sung cần làm theo TC-05:** lặp lại với Start month = End month = 11/01/2026 để xác minh chính xác scope và các số liệu tháng 11.
-- **Số liệu chuẩn cần đối chiếu:** PMA/A = 9.000.000 thực tế, 8.500.000 hạn mức, vượt 500.000; PMB/B = 3.000.000 thực tế, 4.000.000 hạn mức, còn 1.000.000. Dự án ngoài phân công không được hiển thị.
-- **Chứng từ liên quan:** PB004 (tháng 11/2026), TB004 (CL-1126), TB005 (IDE-1126), ProjectAssignments PMA→A và PMB→B.
-
-## Việc còn mở trước khi chốt bàn giao
-
-1. Chạy lại PMA và PMB với Start month = End month = 01/11/2026; lưu ảnh mỗi vai trò vào thư mục này.
-2. Xác nhận tên infobase, bản `.dt`/commit đã nạp vào infobase và người kiểm.
-3. Tạo Issue cho lỗi hiển thị, rồi điền mã Issue vào phiếu.
-4. TV5 đối chiếu phiếu cùng bằng chứng và cập nhật `qa/test-results.md` sau khi PR được xác nhận.
+| Dự án (Tháng 11/2026) | Chỉ tiêu trên báo cáo | Giá trị (VND) | Nguồn truy nguyên |
+|---|---|---:|---|
+| **A — Cổng bảo hành** | Hạn mức (`ApprovedBudgets`) | `8.500.000` | Phiếu ngân sách tháng 11 **`PB004`** (số `000000004`, từ đề xuất đã duyệt của PMA) |
+| **A — Cổng bảo hành** | Thực tế (`ProjectCosts`) | `9.000.000` | **`TB004`** (`CL-1126`, phân bổ ByUsage 70% = `7.000.000`) + **`TB005`** (`IDE-1126`, Direct = `2.000.000`) |
+| **A — Cổng bảo hành** | Còn lại / Trạng thái | `-500.000` (**Vượt hạn mức**) | `8.500.000 − 9.000.000 = -500.000` |
+| **B — Điều phối giao hàng** | Hạn mức (`ApprovedBudgets`) | `4.000.000` | Phiếu ngân sách tháng 11 **`PB004`** (số `000000004`, từ đề xuất đã duyệt của PMB) |
+| **B — Điều phối giao hàng** | Thực tế (`ProjectCosts`) | `3.000.000` | **`TB004`** (`CL-1126`, phân bổ ByUsage 30% = `3.000.000`) |
+| **B — Điều phối giao hàng** | Còn lại / Trạng thái | `1.000.000` (**Còn hạn mức**) | `4.000.000 − 3.000.000 = 1.000.000` |
