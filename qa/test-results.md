@@ -2,6 +2,8 @@
 
 Bản dùng để viết báo cáo là **v2.1 có icon**, tệp `HelloWorld_v2.1.dt` do TV1 chia sẻ qua kênh riêng. SHA-256 `4F836F9AC93AD1793D0FC76E28529DB26F0A04ACC86CAB27901BDEC538E1E5B5`. Xem [hồ sơ bàn giao](../docs/submission/index.md) và [phiếu tổng hợp kiểm kỹ thuật](evidence/kiem-ky-thuat-v2-v2.1.md).
 
+Xem [kịch bản kiểm thử TC-00–09](test-scenarios.md) để thực hiện từng ca theo đúng tài khoản, dữ liệu và kết quả mong đợi.
+
 ## Kết quả theo ca
 
 | TC | Phụ trách | Mốc kiểm | Thực tế | Kết luận | Bằng chứng |
