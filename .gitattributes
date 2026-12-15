@@ -5,12 +5,5 @@
 # Giữ nguyên byte của file xuất từ Designer (BOM, xuống dòng) để nạp lại không bị lỗi
 src/** -text
 
-# GitHub Linguist: count application code, exclude documentation and tooling.
-report/** linguist-documentation -linguist-detectable
-docs/** linguist-documentation
-qa/** linguist-documentation
-scripts/** -linguist-detectable
+# Exclude only TeX sources from GitHub language statistics.
 *.tex linguist-documentation -linguist-detectable
-*.cls linguist-documentation
-*.sty linguist-documentation
-src/cf/**/*.bsl linguist-detectable
