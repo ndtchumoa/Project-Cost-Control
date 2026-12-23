@@ -2,9 +2,15 @@
 
 **Kiểm soát chi phí công nghệ và ngân sách theo dự án trên nền tảng 1C:Enterprise**
 
-[Đọc báo cáo v2.1 (PDF, 45 trang)](report/Project-Cost-Control-v2.1.pdf) · [Mã nguồn LaTeX và hướng dẫn biên dịch](report/README.md)
+[Đọc báo cáo](report/Project-Cost-Control-v2.1.pdf) · [Kết quả](#kết-quả-kiểm-thử) · [Chạy trên máy](#chạy-trên-máy) · [Hướng dẫn biên dịch](report/README.md)
 
-Dự án 1C:Enterprise của đội Hackathon 2026 mô phỏng cách doanh nghiệp phần mềm **Hello, world!** theo dõi chi phí công nghệ và ngân sách theo dự án.
+Project Cost Control giúp doanh nghiệp phần mềm phân bổ chi phí dịch vụ công nghệ cho từng dự án theo mức sử dụng đã được xác nhận. Trên 1C:Enterprise, quản lý dự án có thể đối chiếu chi phí thực tế với hạn mức từng tháng.
+
+Trong bộ dữ liệu kiểm thử, tổng chi phí là **14,4 triệu đồng** trên ngân sách **72,5 triệu đồng**. Phần ngân sách còn lại là **58,1 triệu đồng**.
+
+![Đối chiếu ngân sách và chi phí theo dự án trên 1C:Enterprise](qa/evidence/TC-04/tv5/budget-comparison-oct-dec-total.png)
+
+## Chức năng
 
 | Phân hệ v2.1 | Công việc chính |
 | --- | --- |
@@ -12,18 +18,23 @@ Dự án 1C:Enterprise của đội Hackathon 2026 mô phỏng cách doanh nghi�
 | **Billing and Allocation** | Kế toán ghi sổ hóa đơn, chọn số đo đã xác nhận, phân bổ chi phí và chạy **Bill Reconciliations**. |
 | **Project Budgeting** | PM lập đề xuất, Director duyệt và ghi hạn mức tháng. **Project Budget Comparisons** đối chiếu hạn mức với chi phí thực tế. Admin quản lý **Project Assignments** tại đây. |
 
-## Bản v2.1 dùng để viết báo cáo
+## Kết quả kiểm thử
 
-Cả nhóm dùng **v2.1 có ba icon phân hệ** để chạy báo cáo, chụp ảnh và viết PDF. TV1 chia sẻ **`HelloWorld_v2.1.dt`** qua kênh riêng của đội. GitHub lưu cấu hình và tài liệu. Tệp `.dt` được giữ ngoài Git và ngoài GitHub Releases.
+Nhóm kiểm tra việc phân bổ chi phí và đối chiếu ngân sách trên **5 hóa đơn**, **6 phát sinh chi phí** và **25 dòng hạn mức**. Các số liệu trên thuộc tình huống mô phỏng của doanh nghiệp Hello, world! trong Hackathon 2026.
+
+[Xem kết quả TC-00–09](qa/test-results.md) · [Hồ sơ bàn giao v2.1](docs/submission/index.md)
+
+## Chạy trên máy
+
+Nhóm dùng bản v2.1 để lập báo cáo. Kho mã có cấu hình và tài liệu. Tệp sao lưu `HelloWorld_v2.1.dt` được chia sẻ riêng trong nhóm.
 
 - **Nền tảng:** 1C:Enterprise Training `8.3.25.1560`.
 - **SHA-256:** `4F836F9AC93AD1793D0FC76E28529DB26F0A04ACC86CAB27901BDEC538E1E5B5`.
 - **Cấu hình:** [commit `7d48756`](https://github.com/ndtchumoa/Project-Cost-Control/commit/7d487569e613645578f7b72018bff44d8cdd4490).
-- **Kết quả kỹ thuật:** 5 hóa đơn, 6 phát sinh chi phí, 25 dòng hạn mức. Tổng hạn mức/thực tế/còn lại là **72,5 / 14,4 / 58,1 triệu VND**. Xem [sổ TC-00–09](qa/test-results.md) và [hồ sơ bàn giao v2.1](docs/submission/index.md) để biết phiên bản của từng kết quả và phần TV5 cần kiểm độc lập.
 
 Thành viên viết báo cáo làm theo [hướng dẫn phục hồi v2.1](docs/04-huong-dan-thanh-vien.md#phục-hồi-bản-viết-báo-cáo) vào infobase riêng. Thành viên tái lập dữ liệu từ đầu dùng V0 Root và cấu hình từ Git theo [hướng dẫn thành viên](docs/04-huong-dan-thanh-vien.md). [Release v1.0.0](https://github.com/ndtchumoa/Project-Cost-Control/releases/tag/v1.0.0) lưu ghi chú của mốc trước.
 
-## Tài liệu dự án
+## Tài liệu và mã nguồn
 
 | Tài liệu | Nội dung |
 | --- | --- |
@@ -34,7 +45,7 @@ Thành viên viết báo cáo làm theo [hướng dẫn phục hồi v2.1](docs/
 | [05 — Bộ dữ liệu mẫu và bàn giao kiểm thử](docs/05-du-lieu-mau-va-ban-giao.md) | Dữ liệu TC-01–05 và tình huống kiểm thử trên bản sao TC-06–09 |
 | [Tài liệu tham khảo](docs/references/) | Hướng dẫn của starter về cài đặt, đồng bộ 1C, Git, VS Code và Antigravity |
 
-## Cấu trúc lưu trữ
+### Cấu trúc lưu trữ
 
 | Đường dẫn | Nội dung |
 | --- | --- |
