@@ -1,5 +1,7 @@
 # Project Cost Control
 
+**Kiểm soát chi phí công nghệ và ngân sách theo dự án trên nền tảng 1C:Enterprise**
+
 [Đọc báo cáo v2.1 (PDF, 45 trang)](report/Project-Cost-Control-v2.1.pdf) · [Mã nguồn LaTeX và hướng dẫn biên dịch](report/README.md)
 
 Dự án 1C:Enterprise của đội Hackathon 2026 mô phỏng cách doanh nghiệp phần mềm **Hello, world!** theo dõi chi phí công nghệ và ngân sách theo dự án.
